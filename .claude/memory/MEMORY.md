@@ -1,1 +1,0 @@
-- [Goyal Silver Art website build](goyal-silver-art-website.md) — ongoing catalog/inquiry site for a Jaipur B2B silver jewellery components wholesaler; plan written, build not started, blocked on client contact info
