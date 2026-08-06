@@ -1,12 +1,27 @@
+import type { Metadata } from "next";
+
+import { ProductGrid } from "@/components/product-grid";
+import { CATEGORY_META, getProductsByCategory } from "@/lib/products";
+
+export const metadata: Metadata = {
+  title: CATEGORY_META.chains.name,
+  description: CATEGORY_META.chains.description,
+};
+
 export default function ChainsPage() {
+  const products = getProductsByCategory("chains");
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">Silver Chain</h1>
-      <p className="mt-2 text-muted-foreground">
-        Full catalog with photos coming shortly — Ball Chain, Mangal Sootra
-        Chain, Adjustable Chain, Snake Chain, Curve Chain, Anchor Chain, Box
-        Chain.
+      <h1 className="text-2xl font-semibold tracking-tight">
+        {CATEGORY_META.chains.name}
+      </h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        {CATEGORY_META.chains.description}
       </p>
+      <div className="mt-8">
+        <ProductGrid products={products} />
+      </div>
     </div>
   );
 }
