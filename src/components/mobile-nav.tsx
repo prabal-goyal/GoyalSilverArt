@@ -23,7 +23,9 @@ export function MobileNav() {
         variant="ghost"
         size="icon"
         className="md:hidden"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setOpen(true);
+        }}
       >
         <MenuIcon />
         <span className="sr-only">Open menu</span>
@@ -37,7 +39,9 @@ export function MobileNav() {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+              }}
               className="rounded-md px-2 py-2 text-sm font-medium text-foreground hover:bg-muted"
             >
               {item.label}
