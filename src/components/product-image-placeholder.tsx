@@ -7,7 +7,7 @@ export function ProductImagePlaceholder({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-1 bg-muted text-muted-foreground",
+        "flex flex-col items-center justify-center gap-1 bg-muted text-foreground/70",
         className
       )}
     >

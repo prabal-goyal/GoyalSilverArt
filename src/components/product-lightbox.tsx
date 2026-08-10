@@ -60,6 +60,8 @@ function ProductLightboxBody({ product }: { product: Product }) {
             <button
               key={thumb}
               type="button"
+              aria-label={`View photo ${(index + 1).toString()} of ${product.title}`}
+              aria-pressed={index === activeImage}
               onClick={() => {
                 setActiveImage(index);
               }}

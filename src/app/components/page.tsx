@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { ProductGrid } from "@/components/product-grid";
 import { CATEGORY_META, getProductsByCategory } from "@/lib/products";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: CATEGORY_META.components.name,
   description: CATEGORY_META.components.description,
-};
+  path: "/components",
+});
 
 export default function ComponentsPage() {
   const products = getProductsByCategory("components");
