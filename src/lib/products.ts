@@ -31,7 +31,7 @@ export const CATEGORY_META: Record<
     name: "Jewellery Components",
     slug: "components",
     description:
-      "925 sterling silver findings — ear posts, hooks, caps, rings, wire, and beads for jewellery assembly.",
+      "925 sterling silver findings: ear posts, hooks, caps, rings, wire, and beads for jewellery assembly.",
   },
   chains: {
     name: "Silver Chain",

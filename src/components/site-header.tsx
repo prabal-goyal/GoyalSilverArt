@@ -18,7 +18,7 @@ export function SiteHeader() {
             priority
             className="h-10 w-10 object-contain"
           />
-          <span className="hidden text-sm font-semibold sm:inline">
+          <span className="hidden font-heading text-sm font-semibold tracking-tight sm:inline">
             {siteConfig.name}
           </span>
         </Link>

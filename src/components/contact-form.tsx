@@ -153,7 +153,7 @@ export function ContactForm({ initialProduct }: ContactFormProps) {
       {submitted ? (
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <CheckCircle2Icon className="size-4 shrink-0" />
-          Opening your email app with this message pre-filled — send it from
+          Opening your email app with this message pre-filled. Send it from
           there to complete your inquiry.
         </p>
       ) : null}

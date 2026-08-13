@@ -80,6 +80,10 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 
 
+## Content style rules
+
+- **No em dashes (—) anywhere in shipped content or metadata** (confirmed 2026-08-10): not in page copy, not in meta titles/descriptions, not in OpenGraph/Twitter card text, not in FAQ or product copy. Applies to real site content and to the homepage mockups being iterated in this phase. Use a period, comma, colon, or a middle dot (`·`, already used as a separator in title templates, e.g. `src/lib/seo.ts` and `layout.tsx`) instead. Code comments are unaffected, this is about text a visitor or a search engine actually sees.
+
 ## Still needed from the client
 
 - Nothing blocking the build — client explicitly authorized proceeding on assumptions, to be corrected later (2026-08-06).

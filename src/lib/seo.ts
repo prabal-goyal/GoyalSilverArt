@@ -23,7 +23,7 @@ export function pageMetadata({
   path,
 }: PageMetadataInput): Metadata {
   const url = `${siteConfig.url}${path}`;
-  const ogTitle = `${title} — ${siteConfig.name}`;
+  const ogTitle = `${title} · ${siteConfig.name}`;
 
   return {
     title,

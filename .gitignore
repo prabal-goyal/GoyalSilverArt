@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local design mockups (static HTML, iterated outside the Next.js app)
+/mockup/
+
 # OS / editor junk
 Thumbs.db
 ehthumbs.db

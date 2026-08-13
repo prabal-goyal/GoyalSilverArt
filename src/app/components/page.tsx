@@ -15,7 +15,10 @@ export default function ComponentsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">
+      <p className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
+        {products.length} products
+      </p>
+      <h1 className="mt-2 font-heading text-2xl font-semibold tracking-tight">
         {CATEGORY_META.components.name}
       </h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">

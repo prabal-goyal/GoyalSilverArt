@@ -32,10 +32,10 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
           <ProductImagePlaceholder className="absolute inset-0" />
         )}
       </div>
-      <div className="p-3">
-        <h3 className="text-sm font-semibold">{product.title}</h3>
+      <div className="border-t border-border p-3">
+        <h3 className="font-heading text-sm font-semibold">{product.title}</h3>
         {product.variants && product.variants.length > 0 && (
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 font-mono text-xs tabular-nums text-muted-foreground">
             {product.variants.map((variant) => variant.label).join(" · ")}
           </p>
         )}

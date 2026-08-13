@@ -82,16 +82,23 @@ function ProductLightboxBody({ product }: { product: Product }) {
       </DialogHeader>
 
       {product.variants && product.variants.length > 0 && (
-        <dl className="flex flex-col gap-1 text-sm">
-          {product.variants.map((variant) => (
-            <div key={variant.label} className="flex justify-between gap-4">
-              <dt className="font-medium">{variant.label}</dt>
-              {variant.spec && (
-                <dd className="text-right text-muted-foreground">{variant.spec}</dd>
-              )}
-            </div>
-          ))}
-        </dl>
+        <div className="border-t border-border pt-3">
+          <p className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase">
+            Specifications
+          </p>
+          <dl className="mt-2 flex flex-col gap-1 text-sm">
+            {product.variants.map((variant) => (
+              <div key={variant.label} className="flex justify-between gap-4">
+                <dt className="font-mono tabular-nums font-medium">{variant.label}</dt>
+                {variant.spec && (
+                  <dd className="text-right font-mono text-xs tabular-nums text-muted-foreground">
+                    {variant.spec}
+                  </dd>
+                )}
+              </div>
+            ))}
+          </dl>
+        </div>
       )}
 
       <div className="flex flex-col gap-2 sm:flex-row">

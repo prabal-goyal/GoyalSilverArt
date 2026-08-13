@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Goyal Silver Art for 925 sterling silver jewellery component and chain inquiries — WhatsApp, phone, email, or the contact form.",
+    "Get in touch with Goyal Silver Art for 925 sterling silver jewellery component and chain inquiries: WhatsApp, phone, email, or the contact form.",
   path: "/contact",
 });
 
@@ -24,7 +24,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight">Contact</h1>
+      <h1 className="font-heading text-2xl font-semibold tracking-tight">Contact</h1>
       <p className="mt-2 text-muted-foreground">
         Tell us what you need and we&apos;ll get back to you, or reach us
         directly on WhatsApp for the fastest response.
@@ -39,7 +39,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <div className="flex flex-col gap-2 text-sm">
             <Link
               href={`tel:${siteConfig.phone.e164}`}
-              className="hover:underline"
+              className="font-mono tabular-nums hover:underline"
             >
               {siteConfig.phone.display}
             </Link>
