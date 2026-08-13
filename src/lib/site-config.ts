@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "925 Sterling Silver Jewellery Components & Chain",
   description:
     "Manufacturer and supplier of 925 sterling silver jewellery components and chain, based in Jaipur. B2B, bulk/wholesale only, GST-registered, serving buyers across India.",
-  url: "https://goyalsilverart.vercel.app",
+  url: "https://goyal-silver-art.vercel.app",
 
   phone: {
     e164: "+919413205506",
