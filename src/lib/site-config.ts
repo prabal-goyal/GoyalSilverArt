@@ -37,6 +37,9 @@ export const siteConfig = {
 
   gstNumber: "08ACOPG8093R1ZJ",
 
+  // Google Tag Manager container (public ID, safe in client code).
+  gtmId: "GTM-TBMX2QWP",
+
   social: {
     indiamart: "https://www.indiamart.com/goyalsilverart/profile.html",
   },

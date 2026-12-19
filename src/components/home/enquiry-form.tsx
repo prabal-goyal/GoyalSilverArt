@@ -10,6 +10,7 @@ import { WhatsappIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackEvent } from "@/lib/analytics";
 import { products } from "@/lib/products";
 import { whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -84,6 +85,7 @@ export function EnquiryForm({ initialProduct }: EnquiryFormProps) {
       onSubmit={(event) => {
         void handleSubmit((values) => {
           setWhatsappHref(whatsappLink(buildWhatsappMessage(values)));
+          trackEvent("generate_lead", { form: "enquiry", product: values.product || "none" });
         })(event);
       }}
       className="flex flex-1 flex-col"
