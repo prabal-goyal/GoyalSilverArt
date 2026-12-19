@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
 import { siteConfig } from "@/lib/site-config";
@@ -52,14 +52,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-19 w-[min(1240px,100%-40px)] items-center gap-7">
         <Link href="/" className="mr-auto flex items-center" aria-label={`${siteConfig.name}, home`}>
-          <Image
-            src="/logo.png"
-            alt={siteConfig.name}
-            width={566}
-            height={387}
-            priority
-            className="w-21"
-          />
+          <Logo />
         </Link>
 
         <nav

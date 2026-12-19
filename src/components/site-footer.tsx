@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+
+import { Logo } from "@/components/logo";
 
 import { defaultWhatsappMessage, siteConfig, whatsappLink } from "@/lib/site-config";
 
@@ -14,13 +15,7 @@ export function SiteFooter() {
       <div className="mx-auto w-[min(1240px,100%-40px)]">
         <div className="grid grid-cols-1 gap-9 min-[481px]:grid-cols-2 min-[821px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Image
-              src="/logo.png"
-              alt={siteConfig.name}
-              width={566}
-              height={387}
-              className="mb-3.5 w-28"
-            />
+            <Logo className="mb-4" />
             <p className="max-w-[60ch] text-[15px] text-muted-foreground">
               Manufacturer and supplier of 925 sterling silver jewellery components and chain.
               B2B and wholesale only.

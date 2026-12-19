@@ -18,7 +18,7 @@ export function businessJsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.jpeg`,
+    logo: `${siteConfig.url}/logo-mark.png`,
     image: `${siteConfig.url}/og-image.jpg`,
     telephone: siteConfig.phones.map((phone) => phone.e164),
     email: siteConfig.email,
