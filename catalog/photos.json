@@ -18,18 +18,10 @@
     "02-closeup-PXL_20261207_102924498.jpg",
     "04-closeup-PXL_20261207_103100955.jpg"
   ],
-  "mogra-wire": [
-    "WhatsApp Image 2026-07-06 at 10.10.40 PM (23).jpeg",
-    "WhatsApp Image 2026-07-06 at 10.10.41 PM.jpeg"
-  ],
   "rudraksh-cap": [
     "01-closeup-PXL_20261207_103408051.jpg",
     "02-closeup-PXL_20261207_103702570.jpg",
     "03-closeup-PXL_20261207_103506574.jpg"
-  ],
-  "jump-ring": [
-    "WhatsApp Image 2026-07-06 at 10.10.39 PM (18).jpeg",
-    "WhatsApp Image 2026-07-06 at 10.10.39 PM (20).jpeg"
   ],
   "ashtpelu": [
     "01-closeup-PXL_20261207_111006856.jpg",
@@ -55,18 +47,85 @@
     "03-closeup-PXL_20261207_094906486.jpg"
   ],
   "ball-chain": [
-    {
-      "file": "02-stand-PXL_20261218_092542114.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_092527349.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_092546016.jpg",
-      "style": "photo"
-    }
+    "01-closeup-PXL_20261218_092527349.jpg",
+    "02-stand-PXL_20261218_092542114.jpg",
+    "03-stand-PXL_20261218_092546016.jpg"
+  ],
+  "snake-chain": [
+    "01-stand-PXL_20261218_092056706.jpg",
+    "02-stand-PXL_20261218_092102961.jpg"
+  ],
+  "curb-chain": [
+    "01-closeup-PXL_20261218_085913603.jpg",
+    "02-stand-PXL_20261218_090211233.jpg",
+    "03-stand-PXL_20261218_085951807.jpg"
+  ],
+  "anchor-chain": [
+    "01-closeup-PXL_20261218_090354860.jpg",
+    "02-stand-PXL_20261218_090727088.jpg",
+    "04-stand-PXL_20261218_090439866.jpg"
+  ],
+  "box-chain": [
+    "01-closeup-PXL_20261218_085014489.jpg",
+    "02-closeup-PXL_20261218_085515956.jpg",
+    "05-stand-PXL_20261218_085038040.jpg"
+  ],
+  "dev-shree-chain": [
+    "01-closeup-PXL_20261218_091549400.jpg",
+    "02-stand-PXL_20261218_091631141.jpg"
+  ],
+  "figaro-chain": [
+    "01-closeup-PXL_20261218_092723204.jpg",
+    "02-stand-PXL_20261218_092743526.jpg",
+    "03-stand-PXL_20261218_092746369.jpg"
+  ],
+  "fox-chain": [
+    "01-closeup-PXL_20261218_092903557.MACRO_FOCUS.jpg",
+    "02-stand-PXL_20261218_092922835.jpg",
+    "03-stand-PXL_20261218_092925849.jpg"
+  ],
+  "gori-chain": [
+    "01-closeup-PXL_20261218_091327999.jpg",
+    "02-stand-PXL_20261218_091354445.jpg"
+  ],
+  "hardik-chain": [
+    "01-closeup-PXL_20261218_083926906.jpg",
+    "02-stand-PXL_20261218_084116933.jpg"
+  ],
+  "pndc-chain": [
+    "01-closeup-PXL_20261218_092359972.jpg",
+    "02-stand-PXL_20261218_092416322.jpg"
+  ],
+  "rassa-chain": [
+    "01-closeup-PXL_20261218_090854318.MP.jpg",
+    "02-stand-PXL_20261218_090912014.MP.jpg"
+  ],
+  "s-chain": [
+    "01-closeup-PXL_20261218_091811854.jpg",
+    "02-stand-PXL_20261218_091826003.MP.jpg",
+    "03-stand-PXL_20261218_091828766.jpg"
+  ],
+  "sachin-chain": [
+    "01-closeup-PXL_20261218_083516358.jpg",
+    "02-stand-PXL_20261218_083658824.jpg"
+  ],
+  "sitara-chain": [
+    "01-closeup-PXL_20261218_091936327.jpg",
+    "02-closeup-PXL_20261218_084548521.jpg",
+    "03-stand-PXL_20261218_091951504.MP.jpg"
+  ],
+  "tb-gol-chain": [
+    "01-closeup-PXL_20261218_084245710.jpg",
+    "02-stand-PXL_20261218_091130489.jpg",
+    "03-stand-PXL_20261218_091158344.jpg"
+  ],
+  "mogra-wire": [
+    "WhatsApp Image 2026-07-06 at 10.10.40 PM (23).jpeg",
+    "WhatsApp Image 2026-07-06 at 10.10.41 PM.jpeg"
+  ],
+  "jump-ring": [
+    "WhatsApp Image 2026-07-06 at 10.10.39 PM (18).jpeg",
+    "WhatsApp Image 2026-07-06 at 10.10.39 PM (20).jpeg"
   ],
   "mangal-sootra-chain": [
     "WhatsApp Image 2026-07-06 at 10.10.39 PM (13).jpeg",
@@ -75,187 +134,5 @@
   "adjustable-chain": [
     "WhatsApp Image 2026-07-06 at 10.10.40 PM (4).jpeg",
     "WhatsApp Image 2026-07-06 at 10.10.40 PM (2).jpeg"
-  ],
-  "snake-chain": [
-    {
-      "file": "01-stand-PXL_20261218_092056706.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "02-stand-PXL_20261218_092102961.jpg",
-      "style": "photo"
-    }
-  ],
-  "curb-chain": [
-    {
-      "file": "02-stand-PXL_20261218_090211233.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_085913603.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_085951807.jpg",
-      "style": "photo"
-    }
-  ],
-  "anchor-chain": [
-    {
-      "file": "02-stand-PXL_20261218_090727088.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_090354860.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "04-stand-PXL_20261218_090439866.jpg",
-      "style": "photo"
-    }
-  ],
-  "box-chain": [
-    {
-      "file": "05-stand-PXL_20261218_085038040.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_085014489.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "02-closeup-PXL_20261218_085515956.jpg",
-      "style": "photo"
-    }
-  ],
-  "dev-shree-chain": [
-    {
-      "file": "02-stand-PXL_20261218_091631141.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_091549400.jpg",
-      "style": "photo"
-    }
-  ],
-  "figaro-chain": [
-    {
-      "file": "02-stand-PXL_20261218_092743526.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_092723204.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_092746369.jpg",
-      "style": "photo"
-    }
-  ],
-  "fox-chain": [
-    {
-      "file": "02-stand-PXL_20261218_092922835.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_092903557.MACRO_FOCUS.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_092925849.jpg",
-      "style": "photo"
-    }
-  ],
-  "gori-chain": [
-    {
-      "file": "02-stand-PXL_20261218_091354445.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_091327999.jpg",
-      "style": "photo"
-    }
-  ],
-  "hardik-chain": [
-    {
-      "file": "02-stand-PXL_20261218_084116933.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_083926906.jpg",
-      "style": "photo"
-    }
-  ],
-  "pndc-chain": [
-    {
-      "file": "02-stand-PXL_20261218_092416322.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_092359972.jpg",
-      "style": "photo"
-    }
-  ],
-  "rassa-chain": [
-    {
-      "file": "02-stand-PXL_20261218_090912014.MP.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_090854318.MP.jpg",
-      "style": "photo"
-    }
-  ],
-  "s-chain": [
-    {
-      "file": "02-stand-PXL_20261218_091826003.MP.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_091811854.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_091828766.jpg",
-      "style": "photo"
-    }
-  ],
-  "sachin-chain": [
-    {
-      "file": "02-stand-PXL_20261218_083658824.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_083516358.jpg",
-      "style": "photo"
-    }
-  ],
-  "sitara-chain": [
-    {
-      "file": "03-stand-PXL_20261218_091951504.MP.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_091936327.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "02-closeup-PXL_20261218_084548521.jpg",
-      "style": "photo"
-    }
-  ],
-  "tb-gol-chain": [
-    {
-      "file": "02-stand-PXL_20261218_091130489.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "01-closeup-PXL_20261218_084245710.jpg",
-      "style": "photo"
-    },
-    {
-      "file": "03-stand-PXL_20261218_091158344.jpg",
-      "style": "photo"
-    }
   ]
 }

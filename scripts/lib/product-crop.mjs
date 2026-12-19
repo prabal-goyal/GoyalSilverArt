@@ -1,11 +1,13 @@
-// Finds the product on a velvet close-up photo and returns a square crop
-// around it. Shared by the website pipeline (scripts/process-images.mjs) and
-// the PDF catalogue (catalog/prepare-photos.mjs).
+// Frames a velvet close-up photo consistently: finds the silver product, turns
+// it to run left to right if it was laid out top to bottom, and crops around it
+// to the requested shape. The photo itself is otherwise untouched. Shared by the
+// website pipeline (scripts/process-images.mjs) and the PDF catalogue
+// (catalog/build-catalog.mjs).
 
 import sharp from "sharp";
 
-// Product detection on close-ups runs on a small copy for speed; the blur
-// smooths out velvet lint specks so they don't read as silver.
+// Product detection runs on a small copy for speed; the blur smooths out
+// velvet lint specks so they don't read as silver.
 const DETECT_SIZE = 300;
 const DETECT_BLUR = 1.2;
 // Silver reads as bright green-channel pixels; the magenta velvet is red-heavy
@@ -16,6 +18,9 @@ const SILVER_MAX_RED_MINUS_GREEN = 60;
 // specks far from the product can't stretch the crop.
 const OUTLIER_FRACTION = 0.02;
 const CROP_PADDING = 0.15;
+// A product this much taller than wide (a hanging chain, a column of parts)
+// is turned a quarter so every close-up runs the same way.
+const TURN_RATIO = 1.5;
 // Never zoom in tighter than this share of the photo's short side: a very
 // tight crop of a phone photo looks soft.
 const MIN_CROP_SHARE = 0.45;
@@ -31,19 +36,15 @@ function percentile(sorted, fraction) {
   return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * fraction))];
 }
 
-/**
- * Square crop region (in original pixels) around the silver product on a velvet close-up.
- * @param {string} sourcePath
- * @param {{ isChain: boolean }} options
- */
-export async function productCropRegion(sourcePath, { isChain }) {
+/** Upright photo size and the bounding box of the silver in it, in original pixels. */
+async function detectProduct(sourcePath) {
   const image = sharp(sourcePath).rotate();
-  const { width, height } = await image.clone().metadata().then((meta) =>
-    // EXIF orientations 5-8 swap width and height after rotate().
-    (meta.orientation ?? 1) >= 5
-      ? { width: meta.height, height: meta.width }
-      : { width: meta.width, height: meta.height }
-  );
+  const meta = await image.clone().metadata();
+  // EXIF orientations 5-8 swap width and height after rotate().
+  const swapped = (meta.orientation ?? 1) >= 5;
+  const width = swapped ? meta.height : meta.width;
+  const height = swapped ? meta.width : meta.height;
+
   const { data, info } = await image
     .resize(DETECT_SIZE, DETECT_SIZE, { fit: "inside" })
     .blur(DETECT_BLUR)
@@ -56,38 +57,79 @@ export async function productCropRegion(sourcePath, { isChain }) {
   for (let y = 0; y < info.height; y++) {
     for (let x = 0; x < info.width; x++) {
       const i = (y * info.width + x) * 3;
-      const red = data[i];
-      const green = data[i + 1];
-      if (green >= SILVER_MIN_GREEN && red - green <= SILVER_MAX_RED_MINUS_GREEN) {
+      if (data[i + 1] >= SILVER_MIN_GREEN && data[i] - data[i + 1] <= SILVER_MAX_RED_MINUS_GREEN) {
         xs.push(x);
         ys.push(y);
       }
     }
   }
   if (xs.length === 0) {
-    throw new Error(`No product found in close-up ${sourcePath}; rename it without "-closeup-" to skip cropping.`);
+    throw new Error(`No product found in close-up ${sourcePath}; rename it without "-closeup-" to skip framing.`);
   }
   xs.sort((a, b) => a - b);
   ys.sort((a, b) => a - b);
 
   const scale = width / info.width;
-  const left = percentile(xs, OUTLIER_FRACTION) * scale;
-  const right = (percentile(xs, 1 - OUTLIER_FRACTION) + 1) * scale;
-  const top = percentile(ys, OUTLIER_FRACTION) * scale;
-  const bottom = (percentile(ys, 1 - OUTLIER_FRACTION) + 1) * scale;
-
-  const shortSide = Math.min(width, height);
-  const productLong = Math.max(right - left, bottom - top);
-  const productShort = Math.min(right - left, bottom - top);
-  const isElongated = isChain && productLong >= productShort * ELONGATED_RATIO;
-  const productSide = (isElongated ? productShort : productLong) * (1 + CROP_PADDING * 2);
-  const minShare = isElongated ? MIN_ELONGATED_CROP_SHARE : MIN_CROP_SHARE;
-  const side = Math.round(Math.min(shortSide, Math.max(productSide, shortSide * minShare)));
-  const clamp = (value, max) => Math.round(Math.min(Math.max(value, 0), max));
   return {
-    left: clamp((left + right) / 2 - side / 2, width - side),
-    top: clamp((top + bottom) / 2 - side / 2, height - side),
-    width: side,
-    height: side,
+    width,
+    height,
+    left: percentile(xs, OUTLIER_FRACTION) * scale,
+    right: (percentile(xs, 1 - OUTLIER_FRACTION) + 1) * scale,
+    top: percentile(ys, OUTLIER_FRACTION) * scale,
+    bottom: (percentile(ys, 1 - OUTLIER_FRACTION) + 1) * scale,
   };
+}
+
+/**
+ * A close-up framed around its product: turned to run left to right if needed and
+ * cropped to `aspect` (width / height of the result).
+ * Returns a sharp pipeline for the caller to resize and encode.
+ * @param {string} sourcePath
+ * @param {{ isChain: boolean, aspect: number }} options
+ */
+export async function frameCloseup(sourcePath, { isChain, aspect }) {
+  const box = await detectProduct(sourcePath);
+  const productWidth = box.right - box.left;
+  const productHeight = box.bottom - box.top;
+  const turn = productHeight > productWidth * TURN_RATIO;
+  // Work in the upright photo's coordinates: after a quarter turn, the
+  // result's width comes from the photo's height.
+  const cropAspect = turn ? 1 / aspect : aspect;
+
+  const isElongated =
+    isChain && Math.max(productWidth, productHeight) >= Math.min(productWidth, productHeight) * ELONGATED_RATIO;
+  const runsAcross = productWidth >= productHeight;
+  // An elongated chain only needs its thickness in frame, not its full run.
+  const needWidth = (isElongated && runsAcross ? 0 : productWidth) * (1 + CROP_PADDING * 2);
+  const needHeight = (isElongated && !runsAcross ? 0 : productHeight) * (1 + CROP_PADDING * 2);
+
+  const minSide = Math.min(box.width, box.height) * (isElongated ? MIN_ELONGATED_CROP_SHARE : MIN_CROP_SHARE);
+  // minSide applies to the crop's shorter side.
+  const minHeight = cropAspect >= 1 ? minSide : minSide / cropAspect;
+  let cropHeight = Math.max(needHeight, needWidth / cropAspect, minHeight);
+  let cropWidth = cropHeight * cropAspect;
+  if (cropWidth > box.width) {
+    cropWidth = box.width;
+    cropHeight = cropWidth / cropAspect;
+  }
+  if (cropHeight > box.height) {
+    cropHeight = box.height;
+    cropWidth = cropHeight * cropAspect;
+  }
+  cropWidth = Math.floor(cropWidth);
+  cropHeight = Math.floor(cropHeight);
+
+  const clamp = (value, max) => Math.round(Math.min(Math.max(value, 0), max));
+  const region = {
+    left: clamp((box.left + box.right) / 2 - cropWidth / 2, box.width - cropWidth),
+    top: clamp((box.top + box.bottom) / 2 - cropHeight / 2, box.height - cropHeight),
+    width: cropWidth,
+    height: cropHeight,
+  };
+
+  // Crop in its own pass: sharp would otherwise apply the quarter turn before the
+  // crop, and only allows one rotation per pipeline besides the EXIF one.
+  const { data, info } = await sharp(sourcePath).rotate().extract(region).raw().toBuffer({ resolveWithObject: true });
+  const framed = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
+  return turn ? framed.rotate(270) : framed;
 }

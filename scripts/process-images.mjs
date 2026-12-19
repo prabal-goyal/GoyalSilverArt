@@ -6,9 +6,9 @@
 //
 // Only files directly inside each product folder are used (subfolders such as
 // old/ are ignored), in filename order. A filename containing "-closeup-" is a
-// product shot on the velvet backdrop and gets cropped square around the
-// product, which is often small and off-centre in the frame; every other photo
-// is only resized.
+// product shot on the velvet backdrop: it is turned to run left to right and
+// cropped square around the product (see scripts/lib/product-crop.mjs), so the
+// cards look consistent. Every other photo is only resized.
 //
 // Usage (from the repo root): node scripts/process-images.mjs
 
@@ -17,7 +17,7 @@ import { extname, join } from "node:path";
 import sharp from "sharp";
 
 import { products } from "../src/lib/products.ts";
-import { productCropRegion } from "./lib/product-crop.mjs";
+import { frameCloseup } from "./lib/product-crop.mjs";
 
 const MAX_DIMENSION = 1600;
 const JPEG_QUALITY = 80;
@@ -27,11 +27,13 @@ const SORTED_DIR = "images/sorted";
 const OUTPUT_DIR = "public/images/products";
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
 
+// Product cards and the pop-up show square images.
+const CARD_ASPECT = 1;
+
 async function processPhoto(sourcePath, outputPath, isChain) {
-  let pipeline = sharp(sourcePath).rotate(); // respect EXIF orientation
-  if (sourcePath.includes("-closeup-")) {
-    pipeline = pipeline.extract(await productCropRegion(sourcePath, { isChain }));
-  }
+  const pipeline = sourcePath.includes("-closeup-")
+    ? await frameCloseup(sourcePath, { isChain, aspect: CARD_ASPECT })
+    : sharp(sourcePath).rotate(); // respect EXIF orientation
   await pipeline
     .resize(MAX_DIMENSION, MAX_DIMENSION, { fit: "inside", withoutEnlargement: true })
     .jpeg({ quality: JPEG_QUALITY })

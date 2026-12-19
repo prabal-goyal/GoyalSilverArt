@@ -1,27 +1,32 @@
 // Builds the WhatsApp-shareable PDF catalogue.
 //
 // Inputs:
-//   - src/lib/products.ts           item names, sizes, descriptions (same data as the website)
-//   - catalog/photos.json           which photos appear, in order (see photo-selection.mjs)
-//   - catalog/build/photos/<id>/    prepared photos from catalog/prepare-photos.mjs
-//   - catalog/build/cutouts/<id>/   transparent PNGs from catalog/remove-bg.py
+//   - src/lib/products.ts           item names, sizes, descriptions and order (same data as the website)
+//   - catalog/photos.json           { productId: [filename, ...] } from images/sorted/<productId>/,
+//                                   in page order: the first is the large photo, the next two thumbnails
 //   - public/logo.jpeg
 // Output:
 //   - catalog/dist/Goyal-Silver-Art-Catalogue.pdf
+//
+// Photos are shown as taken (client asked for no background removal). Close-ups on the velvet
+// ("-closeup-" in the filename) are turned and cropped around the product to fill their tile
+// (scripts/lib/product-crop.mjs); other photos are fitted whole.
 //
 // Usage (from the repo root): node catalog/build-catalog.mjs
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
+import { frameCloseup } from "../scripts/lib/product-crop.mjs";
 import { CATEGORY_META, products } from "../src/lib/products.ts";
 import { ganeshSvg, jharokhaArchSvg, butiBorderSvg } from "./ornaments.mjs";
-import { CUTOUT_DIR, PREPARED_DIR, REPO_ROOT, readSelection } from "./photo-selection.mjs";
 
+const REPO_ROOT = resolve(import.meta.dirname, "..");
+const SORTED_DIR = join(REPO_ROOT, "images/sorted");
 const BUILD_DIR = join(REPO_ROOT, "catalog/build/site");
 const DIST_DIR = join(REPO_ROOT, "catalog/dist");
 const PDF_PATH = join(DIST_DIR, "Goyal-Silver-Art-Catalogue.pdf");
@@ -47,15 +52,13 @@ const HERO_TILE = { width: 1700, height: 1250 };
 // With no thumbnails underneath, the lone photo gets the extra height.
 const SOLO_HERO_TILE = { width: 1700, height: 1650 };
 const THUMB_TILE = { width: 900, height: 900 };
-// Share of the tile the product may fill, leaving breathing room on all sides.
-const PRODUCT_FILL = 0.82;
-// Photos shown as-is sit a little larger than cutouts, as a print with rounded corners.
-// Must leave room for the shadow margin (SHADOW_BLUR * 3 on each side) inside the tile.
+// Share of the tile the photo fills, as a print with rounded corners. Must leave room
+// for the shadow margin (SHADOW_BLUR * 3 on each side) inside the tile.
 const PHOTO_FILL = 0.88;
 const PHOTO_CORNER_RADIUS = 28;
-const CUTOUT_SATURATION = 0.25;
-// WhatsApp photos are low resolution; stretching a small crop further than this looks smeared.
-const MAX_UPSCALE = 1.5;
+// Velvet texture compresses poorly; 75 keeps the PDF small enough to send on WhatsApp
+// with no visible loss at print size.
+const TILE_JPEG_QUALITY = 75;
 // Titles longer than this drop to a smaller size so they stay on one line.
 const LONG_TITLE_LENGTH = 22;
 const TILE_COLOR = { r: 250, g: 234, b: 225 }; // blush peach, matches --tile in the CSS
@@ -74,49 +77,31 @@ function escapeHtml(text) {
     .replaceAll('"', "&quot;");
 }
 
-/** Source image for one photos.json entry: its cutout, or the prepared photo itself. */
-function entrySource(productId, entry) {
-  const path =
-    entry.style === "cutout"
-      ? join(CUTOUT_DIR, productId, `${entry.stem}.png`)
-      : join(PREPARED_DIR, productId, `${entry.stem}.jpg`);
-  if (!existsSync(path)) {
-    const step =
-      entry.style === "cutout"
-        ? "catalog/.venv/Scripts/python catalog/remove-bg.py"
-        : "node catalog/prepare-photos.mjs";
-    throw new Error(`Missing ${path}: run ${step} first`);
+/** @returns {Promise<Record<string, string[]>>} */
+async function readPhotoSelection() {
+  const selection = JSON.parse(await readFile(join(REPO_ROOT, "catalog/photos.json"), "utf8"));
+  for (const [productId, files] of Object.entries(selection)) {
+    if (!products.some((product) => product.id === productId)) {
+      throw new Error(`photos.json has an id not in products.ts: ${productId}`);
+    }
+    for (const file of files) {
+      const path = join(SORTED_DIR, productId, file);
+      if (!existsSync(path)) throw new Error(`photos.json lists a missing photo: ${path}`);
+    }
   }
-  return path;
+  return selection;
 }
 
-/** A cutout trimmed to the product and scaled to fit the tile. */
-async function sizedCutout(cutoutPath, tile) {
-  const { data: trimmed, info: trimmedInfo } = await sharp(cutoutPath)
-    .trim()
-    .toBuffer({ resolveWithObject: true });
-  return sharp(trimmed)
-    .resize({
-      width: Math.round(Math.min(tile.width * PRODUCT_FILL, trimmedInfo.width * MAX_UPSCALE)),
-      height: Math.round(Math.min(tile.height * PRODUCT_FILL, trimmedInfo.height * MAX_UPSCALE)),
-      fit: "inside",
-    })
-    // Polished silver mirrors the pink velvet it was shot on; silver is neutral, so most
-    // colour can go without changing how the metal looks.
-    .modulate({ saturation: CUTOUT_SATURATION })
-    .ensureAlpha()
-    .png()
-    .toBuffer({ resolveWithObject: true });
-}
-
-/** A photo scaled to fit the tile, with rounded corners as transparency. */
-async function sizedPhoto(photoPath, tile) {
-  const { data: photo, info } = await sharp(photoPath)
-    .resize({
-      width: Math.round(tile.width * PHOTO_FILL),
-      height: Math.round(tile.height * PHOTO_FILL),
-      fit: "inside",
-    })
+/** The photo scaled to fill its share of the tile, with rounded corners as transparency. */
+async function sizedPhoto(product, file, tile) {
+  const source = join(SORTED_DIR, product.id, file);
+  const box = { width: Math.round(tile.width * PHOTO_FILL), height: Math.round(tile.height * PHOTO_FILL) };
+  const pipeline = file.includes("-closeup-")
+    ? await frameCloseup(source, { isChain: product.category === "chains", aspect: box.width / box.height })
+    : sharp(source).rotate();
+  const { data: photo, info } = await pipeline
+    .resize({ ...box, fit: "inside" })
+    .png() // framed close-ups arrive as raw pixels, which the next step can't read back
     .toBuffer({ resolveWithObject: true });
   const corners = Buffer.from(
     `<svg width="${info.width.toString()}" height="${info.height.toString()}"><rect width="100%" height="100%" rx="${PHOTO_CORNER_RADIUS.toString()}" ry="${PHOTO_CORNER_RADIUS.toString()}"/></svg>`
@@ -128,13 +113,11 @@ async function sizedPhoto(photoPath, tile) {
     .toBuffer({ resolveWithObject: true });
 }
 
-/** Places a cutout or photo on a blush tile with a soft drop shadow, so every image shares one look. */
-async function composeTile(productId, entry, tile, outputPath) {
-  const source = entrySource(productId, entry);
-  const { data: product, info } =
-    entry.style === "cutout" ? await sizedCutout(source, tile) : await sizedPhoto(source, tile);
+/** Places a photo on a blush tile with a soft drop shadow, so every image shares one look. */
+async function composeTile(product, file, tile, outputPath) {
+  const { data: photo, info } = await sizedPhoto(product, file, tile);
 
-  const shadowAlpha = await sharp(product)
+  const shadowAlpha = await sharp(photo)
     .extractChannel(3)
     .linear(SHADOW_OPACITY, 0)
     .raw()
@@ -158,9 +141,9 @@ async function composeTile(productId, entry, tile, outputPath) {
   await sharp({ create: { width: tile.width, height: tile.height, channels: 3, background: TILE_COLOR } })
     .composite([
       { input: blurredShadow, left: left - pad, top: top - pad + SHADOW_OFFSET_Y },
-      { input: product, left, top },
+      { input: photo, left, top },
     ])
-    .jpeg({ quality: 85 })
+    .jpeg({ quality: TILE_JPEG_QUALITY })
     .toFile(outputPath);
 }
 
@@ -289,21 +272,19 @@ async function main() {
   await mkdir(DIST_DIR, { recursive: true });
   await prepareLogo();
 
-  const selection = await readSelection();
-  const unknownIds = [...selection.keys()].filter((id) => !products.some((product) => product.id === id));
-  if (unknownIds.length > 0) throw new Error(`photos.json has ids not in products.ts: ${unknownIds.join(", ")}`);
+  const selection = await readPhotoSelection();
 
   // Cover is page 1, the item list page 2, so item pages start at 3.
   let nextPage = 3;
   const entries = [];
   for (const product of products) {
-    const photos = selection.get(product.id) ?? [];
+    const photos = selection[product.id] ?? [];
     const tiles = [];
     for (const [index, photo] of photos.entries()) {
       const isHero = index === 0;
       const heroTile = photos.length === 1 ? SOLO_HERO_TILE : HERO_TILE;
       const name = `tiles/${product.id}-${(index + 1).toString()}.jpg`;
-      await composeTile(product.id, photo, isHero ? heroTile : THUMB_TILE, join(BUILD_DIR, name));
+      await composeTile(product, photo, isHero ? heroTile : THUMB_TILE, join(BUILD_DIR, name));
       tiles.push(name);
     }
     entries.push({ product, tiles, pageNumber: tiles.length ? nextPage++ : null });
