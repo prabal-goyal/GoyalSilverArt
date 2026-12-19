@@ -60,7 +60,8 @@ Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client'
 - **Contact person**: Vishnu Kumar Goyal
 - **WhatsApp/phone**: `+91 9413205506` (WhatsApp + calls)
 - **Second phone (calls)**: `+91 9079363736`
-- **Email**: `goyalvishnu194@gmail.com`
+- **Email (shown on site)**: `info@goyalsilverart.in` (GoDaddy email, set up 2026-12-19; replaced `goyalvishnu194@gmail.com` on the site)
+- **Enquiry inbox**: `goyalsilverart@gmail.com` receives enquiry-form emails; the same Gmail owns Search Console, GTM (`GTM-TBMX2QWP`) and GA4 (`G-7FW5PKM1DK`, configured inside GTM)
 - **Address** (updated 2026-12-19 from the client's new business card; replaces the old S7 Bichoon Market, Kishanpole Bazaar address): Goyal Silver Art, 1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur-302003, Rajasthan
 - **GST number**: `08ACOPG8093R1ZJ` — display on About/footer
 - **Social**: IndiaMART listing only, no other social profiles to link
@@ -85,7 +86,7 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 ## Key decisions already made (don't re-litigate without asking)
 
-- **Contact mechanism**: WhatsApp click-to-chat links (`wa.me/919413205506`) as the primary CTA everywhere. The enquiry form (home page and `/contact`) builds a WhatsApp message from the fields instead of posting anywhere (replaced the earlier `mailto:` form on 2026-12-19, following the approved mockup). No email API/account exists; that's a deliberate v1 simplification.
+- **Contact mechanism**: WhatsApp click-to-chat links (`wa.me/919413205506`) as the primary CTA everywhere. The enquiry form (home page and `/contact`) emails the enquiry via a server action, sending through the `info@` mailbox over GoDaddy SMTP (`nodemailer`, password in the `SMTP_PASSWORD` env var, see `.env.example`) to `goyalsilverart@gmail.com`, then offers WhatsApp; if sending fails it falls back to a prefilled WhatsApp message. Spam: hidden honeypot field + minimum fill time; reCAPTCHA v3 not added yet.
 - **Product detail UI**: a modal/dialog on the category grid, not per-product routes — keeps v1 to routes given placeholder data. Product `id`s are stable so this can migrate to `/products/[slug]` later if needed.
 - **Hosting**: Vercel. Custom domain `goyalsilverart.in` (bought by the client on GoDaddy, 2026-12-19); `www.goyalsilverart.in` is the canonical URL (`siteConfig.url`); Vercel 308-redirects the bare `goyalsilverart.in` to it (Vercel's default, set up by the client 2026-12-19). Keep the two in sync if either changes. DNS lives at GoDaddy (A `@` + CNAME `www` pointing at Vercel); the old `goyal-silver-art.vercel.app` URL keeps working.
 - **Product data**: lives in `src/lib/products.ts` as a plain typed TS array (not JSON, not a CMS/DB) — deliberately simple so the client can hand-edit titles/descriptions later with compiler-checked shape.

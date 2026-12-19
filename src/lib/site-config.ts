@@ -24,7 +24,11 @@ export const siteConfig = {
 
   whatsappNumber: "919413205506",
 
-  email: "goyalvishnu194@gmail.com",
+  // Shown on the site; also the mailbox the enquiry form sends from (GoDaddy SMTP).
+  email: "info@goyalsilverart.in",
+
+  // Where enquiry-form submissions are delivered.
+  enquiryInbox: "goyalsilverart@gmail.com",
 
   address: {
     line1: "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar",
