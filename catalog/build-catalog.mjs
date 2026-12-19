@@ -39,6 +39,7 @@ const BUSINESS = {
   whatsappDisplay: "+91 94132 05506",
   callDisplay: "+91 90793 63736",
   email: "info@goyalsilverart.in",
+  website: "www.goyalsilverart.in",
   addressLines: [
     "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex,",
     "Johari Bazar, Jaipur-302003 (Raj.) India",
@@ -189,7 +190,7 @@ function omMark() {
 
 function footer(pageNumber) {
   return `<footer class="page-footer">
-    <span>Goyal Silver Art · WhatsApp ${BUSINESS.whatsappDisplay} · Call ${BUSINESS.callDisplay}</span>
+    <span>Goyal Silver Art · <a href="https://${BUSINESS.website}">${BUSINESS.website}</a> · WhatsApp ${BUSINESS.whatsappDisplay} · Call ${BUSINESS.callDisplay}</span>
     <span>${pageNumber.toString()}</span>
   </footer>`;
 }
@@ -211,7 +212,7 @@ function coverPage() {
     <div class="cover-details">
       <p class="cover-name">${escapeHtml(BUSINESS.contactName)}</p>
       <p class="cover-whatsapp">WhatsApp <strong>${BUSINESS.whatsappDisplay}</strong> · Call <strong>${BUSINESS.callDisplay}</strong></p>
-      <p>${escapeHtml(BUSINESS.email)}</p>
+      <p><a href="https://${BUSINESS.website}">${BUSINESS.website}</a> · ${escapeHtml(BUSINESS.email)}</p>
       ${BUSINESS.addressLines.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}
       <p>GSTIN ${BUSINESS.gstin}</p>
     </div>

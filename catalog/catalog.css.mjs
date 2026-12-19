@@ -77,6 +77,12 @@ body {
   color: var(--muted);
 }
 
+/* The website address is a tappable link in the PDF, styled like the text around it. */
+.page a {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* ---------- Cover ---------- */
 
 .buti-border {
