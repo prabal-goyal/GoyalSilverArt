@@ -1,88 +1,79 @@
-// One-off image pipeline: resize/compress photos from images/sorted/<product>/
+// Image pipeline: resize/compress photos from images/sorted/<product>/
 // into public/images/products/<category>/<product>-<n>.jpg.
 //
-// Originals in images/sorted/ are never modified — this only ever reads from
+// Originals in images/sorted/ are never modified: this only ever reads from
 // there and writes into public/. Safe to re-run any time new photos land.
 //
-// Usage: node scripts/process-images.mjs
+// Only files directly inside each product folder are used (subfolders such as
+// old/ are ignored), in filename order. A filename containing "-closeup-" is a
+// product shot on the velvet backdrop and gets cropped square around the
+// product, which is often small and off-centre in the frame; every other photo
+// is only resized.
+//
+// Usage (from the repo root): node scripts/process-images.mjs
 
 import { readdir, mkdir, rm } from "node:fs/promises";
 import { extname, join } from "node:path";
 import sharp from "sharp";
 
+import { products } from "../src/lib/products.ts";
+import { productCropRegion } from "./lib/product-crop.mjs";
+
 const MAX_DIMENSION = 1600;
 const JPEG_QUALITY = 80;
-const MAX_IMAGES_PER_PRODUCT = 5;
+const MAX_IMAGES_PER_PRODUCT = 8;
 
 const SORTED_DIR = "images/sorted";
 const OUTPUT_DIR = "public/images/products";
-
-/** @type {Record<string, "components" | "chains">} */
-const PRODUCT_CATEGORY = {
-  "seamless-ball": "components",
-  "ear-post": "components",
-  "ear-hook-rawa-spring": "components",
-  "ear-push": "components",
-  "mogra-wire": "components",
-  "rudraksh-cap": "components",
-  "jump-ring": "components",
-  ashtpelu: "components",
-  "ball-chain": "chains",
-  "mangal-sootra-chain": "chains",
-  "adjustable-chain": "chains",
-  "snake-chain": "chains",
-  "curve-chain": "chains",
-  "anchor-chain": "chains",
-  "box-chain": "chains",
-};
-
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png"]);
+
+async function processPhoto(sourcePath, outputPath, isChain) {
+  let pipeline = sharp(sourcePath).rotate(); // respect EXIF orientation
+  if (sourcePath.includes("-closeup-")) {
+    pipeline = pipeline.extract(await productCropRegion(sourcePath, { isChain }));
+  }
+  await pipeline
+    .resize(MAX_DIMENSION, MAX_DIMENSION, { fit: "inside", withoutEnlargement: true })
+    .jpeg({ quality: JPEG_QUALITY })
+    .toFile(outputPath);
+}
+
+async function listPhotos(productId) {
+  let entries;
+  try {
+    entries = await readdir(join(SORTED_DIR, productId), { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  return entries
+    .filter((entry) => entry.isFile() && IMAGE_EXTENSIONS.has(extname(entry.name).toLowerCase()))
+    .map((entry) => entry.name)
+    .sort()
+    .slice(0, MAX_IMAGES_PER_PRODUCT);
+}
 
 async function main() {
   await rm(OUTPUT_DIR, { recursive: true, force: true });
   await mkdir(join(OUTPUT_DIR, "components"), { recursive: true });
   await mkdir(join(OUTPUT_DIR, "chains"), { recursive: true });
 
-  /** @type {Record<string, number>} */
-  const counts = {};
-
-  for (const [slug, category] of Object.entries(PRODUCT_CATEGORY)) {
-    const sourceDir = join(SORTED_DIR, slug);
-    let entries;
-    try {
-      entries = await readdir(sourceDir, { withFileTypes: true });
-    } catch {
-      counts[slug] = 0;
-      continue;
+  const mismatches = [];
+  console.log("Processed image counts:");
+  for (const product of products) {
+    const files = await listPhotos(product.id);
+    for (const [index, file] of files.entries()) {
+      const outPath = join(OUTPUT_DIR, product.category, `${product.id}-${(index + 1).toString()}.jpg`);
+      await processPhoto(join(SORTED_DIR, product.id, file), outPath, product.category === "chains");
     }
-
-    const files = entries
-      .filter(
-        (e) => e.isFile() && IMAGE_EXTENSIONS.has(extname(e.name).toLowerCase())
-      )
-      .map((e) => e.name)
-      .sort()
-      .slice(0, MAX_IMAGES_PER_PRODUCT);
-
-    let n = 0;
-    for (const file of files) {
-      n += 1;
-      const outPath = join(OUTPUT_DIR, category, `${slug}-${n}.jpg`);
-      await sharp(join(sourceDir, file))
-        .rotate() // respect EXIF orientation
-        .resize(MAX_DIMENSION, MAX_DIMENSION, {
-          fit: "inside",
-          withoutEnlargement: true,
-        })
-        .jpeg({ quality: JPEG_QUALITY })
-        .toFile(outPath);
+    console.log(`  ${product.id}: ${files.length.toString()}`);
+    if (files.length !== product.images.length) {
+      mismatches.push(`${product.id}: products.ts lists ${product.images.length.toString()}, processed ${files.length.toString()}`);
     }
-    counts[slug] = n;
   }
 
-  console.log("Processed image counts:");
-  for (const [slug, count] of Object.entries(counts)) {
-    console.log(`  ${slug}: ${count}`);
+  if (mismatches.length > 0) {
+    console.error(`\nUpdate the image counts in src/lib/products.ts:\n  ${mismatches.join("\n  ")}`);
+    process.exitCode = 1;
   }
 }
 

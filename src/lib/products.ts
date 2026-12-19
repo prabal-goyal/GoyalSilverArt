@@ -3,7 +3,8 @@
 //
 // Images are populated by scripts/process-images.mjs from
 // images/sorted/<id>/ into public/images/products/<category>/<id>-<n>.jpg.
-// Re-run that script after adding new photos, then update the counts below.
+// Re-run that script after adding new photos, then update the counts below
+// (the script reports any count that doesn't match).
 
 export type ProductCategory = "components" | "chains";
 
@@ -31,7 +32,7 @@ export const CATEGORY_META: Record<
     name: "Jewellery Components",
     slug: "components",
     description:
-      "925 sterling silver findings: ear posts, hooks, caps, rings, wire, and beads for jewellery assembly.",
+      "925 sterling silver findings: ear posts, hooks, caps, rings, clasps, wire, and beads for jewellery assembly.",
   },
   chains: {
     name: "Silver Chain",
@@ -62,7 +63,7 @@ export const products: Product[] = [
       { label: "4mm", spec: "~10 / ~9 pcs per gram" },
       { label: "5mm", spec: "~5 / ~3-4 pcs per gram" },
     ],
-    images: images("components", "seamless-ball", 0),
+    images: images("components", "seamless-ball", 3),
     alt: "925 sterling silver seamless balls",
   },
   {
@@ -71,7 +72,7 @@ export const products: Product[] = [
     title: "Ear Post",
     description: "Straight silver ear posts for stud earrings.",
     variants: [{ label: "11mm" }, { label: "13mm" }],
-    images: images("components", "ear-post", 5),
+    images: images("components", "ear-post", 2),
     alt: "925 sterling silver ear posts",
   },
   {
@@ -80,7 +81,7 @@ export const products: Product[] = [
     title: "Ear Hook (Rawa/Spring)",
     description:
       "Fish-hook style ear wires with a spring coil detail, for drop and dangle earrings.",
-    images: images("components", "ear-hook-rawa-spring", 5),
+    images: images("components", "ear-hook-rawa-spring", 3),
     alt: "925 sterling silver ear hooks with spring coil detail",
   },
   {
@@ -90,7 +91,7 @@ export const products: Product[] = [
     description:
       "Silver earring backs (butterfly clutches) that secure posts in place.",
     variants: [{ label: "4mm – 8mm" }],
-    images: images("components", "ear-push", 5),
+    images: images("components", "ear-push", 4),
     alt: "925 sterling silver earring backs",
   },
   {
@@ -109,7 +110,7 @@ export const products: Product[] = [
     title: "Rudraksh Cap",
     description: "Flower-shaped silver caps designed to sit over rudraksha beads.",
     variants: [{ label: "4mm – 8mm" }],
-    images: images("components", "rudraksh-cap", 2),
+    images: images("components", "rudraksh-cap", 4),
     alt: "925 sterling silver flower-shaped rudraksh caps",
   },
   {
@@ -128,8 +129,40 @@ export const products: Product[] = [
     description:
       "Faceted, octagonal-cut silver beads for decorative stringing.",
     variants: [{ label: "4mm" }, { label: "6mm" }],
-    images: images("components", "ashtpelu", 5),
+    images: images("components", "ashtpelu", 2),
     alt: "925 sterling silver faceted octagonal ashtpelu beads",
+  },
+  {
+    id: "fourpehlu",
+    category: "components",
+    title: "Fourpehlu",
+    description: "Four-sided cut silver beads for decorative stringing.",
+    images: images("components", "fourpehlu", 2),
+    alt: "925 sterling silver four-sided fourpehlu beads",
+  },
+  {
+    id: "fish-lock",
+    category: "components",
+    title: "Fish Lock (Imported)",
+    description: "Imported silver fish lock clasps for finishing chains and necklaces.",
+    images: images("components", "fish-lock", 3),
+    alt: "925 sterling silver imported fish lock clasps",
+  },
+  {
+    id: "lobster-lock",
+    category: "components",
+    title: "Lobster Lock",
+    description: "Silver lobster claw clasps for finishing chains and necklaces.",
+    images: images("components", "lobster-lock", 3),
+    alt: "925 sterling silver lobster lock clasps",
+  },
+  {
+    id: "spring-lock",
+    category: "components",
+    title: "Spring Lock",
+    description: "Round silver spring ring clasps for finishing chains and bracelets.",
+    images: images("components", "spring-lock", 4),
+    alt: "925 sterling silver spring ring clasps",
   },
 
   // ---- Silver Chain ----
@@ -138,7 +171,7 @@ export const products: Product[] = [
     category: "chains",
     title: "Ball Chain",
     description: "Classic silver ball chain, sold by weight, custom lengths available.",
-    images: images("chains", "ball-chain", 2),
+    images: images("chains", "ball-chain", 3),
     alt: "925 sterling silver ball chain",
   },
   {
@@ -163,24 +196,24 @@ export const products: Product[] = [
     id: "snake-chain",
     category: "chains",
     title: "Snake Chain",
-    description: "Smooth, flexible silver snake chain with a rounded profile.",
-    images: images("chains", "snake-chain", 1),
+    description: "Smooth, flexible silver snake chain in round and flat profiles.",
+    images: images("chains", "snake-chain", 2),
     alt: "925 sterling silver snake chain",
   },
   {
-    id: "curve-chain",
+    id: "curb-chain",
     category: "chains",
-    title: "Curve Chain",
-    description: "Silver chain with a gently curved link profile.",
-    images: images("chains", "curve-chain", 1),
-    alt: "925 sterling silver curve chain",
+    title: "Curb Chain",
+    description: "Silver curb chain with flattened, interlocking links.",
+    images: images("chains", "curb-chain", 6),
+    alt: "925 sterling silver curb chain",
   },
   {
     id: "anchor-chain",
     category: "chains",
     title: "Anchor Chain",
     description: "Classic oval-link silver anchor/cable chain.",
-    images: images("chains", "anchor-chain", 1),
+    images: images("chains", "anchor-chain", 6),
     alt: "925 sterling silver anchor chain",
   },
   {
@@ -188,8 +221,96 @@ export const products: Product[] = [
     category: "chains",
     title: "Box Chain",
     description: "Silver chain with a square-profile, interlocking box link.",
-    images: images("chains", "box-chain", 0),
+    images: images("chains", "box-chain", 8),
     alt: "925 sterling silver box chain",
+  },
+  {
+    id: "dev-shree-chain",
+    category: "chains",
+    title: "Dev Shree Chain",
+    description: "Silver Dev Shree chain with a braided-look link.",
+    images: images("chains", "dev-shree-chain", 2),
+    alt: "925 sterling silver Dev Shree chain",
+  },
+  {
+    id: "figaro-chain",
+    category: "chains",
+    title: "Figaro Chain",
+    description: "Silver figaro chain, sold by weight.",
+    images: images("chains", "figaro-chain", 3),
+    alt: "925 sterling silver figaro chain",
+  },
+  {
+    id: "fox-chain",
+    category: "chains",
+    title: "Fox Chain",
+    description: "Silver fox chain with a dense, woven link.",
+    images: images("chains", "fox-chain", 3),
+    alt: "925 sterling silver fox chain",
+  },
+  {
+    id: "gori-chain",
+    category: "chains",
+    title: "Gori Chain",
+    description: "Silver Gori chain, sold by weight.",
+    images: images("chains", "gori-chain", 2),
+    alt: "925 sterling silver Gori chain",
+  },
+  {
+    id: "hardik-chain",
+    category: "chains",
+    title: "Hardik Chain",
+    description: "Silver Hardik chain with large oval links.",
+    images: images("chains", "hardik-chain", 2),
+    alt: "925 sterling silver Hardik chain with large oval links",
+  },
+  {
+    id: "pndc-chain",
+    category: "chains",
+    title: "PNDC Chain",
+    description: "Silver PNDC chain, sold by weight.",
+    images: images("chains", "pndc-chain", 2),
+    alt: "925 sterling silver PNDC chain",
+  },
+  {
+    id: "rassa-chain",
+    category: "chains",
+    title: "Rassa Chain",
+    description: "Silver rassa (rope) chain with a twisted link.",
+    images: images("chains", "rassa-chain", 2),
+    alt: "925 sterling silver rassa rope chain",
+  },
+  {
+    id: "s-chain",
+    category: "chains",
+    title: "S Chain",
+    description: "Silver S chain, sold by weight.",
+    images: images("chains", "s-chain", 5),
+    alt: "925 sterling silver S chain",
+  },
+  {
+    id: "sachin-chain",
+    category: "chains",
+    title: "Sachin Chain",
+    description: "Silver Sachin chain, sold by weight.",
+    images: images("chains", "sachin-chain", 2),
+    alt: "925 sterling silver Sachin chain",
+  },
+  {
+    id: "sitara-chain",
+    category: "chains",
+    title: "Sitara Chain",
+    description: "Silver Sitara chain, sold by weight.",
+    images: images("chains", "sitara-chain", 4),
+    alt: "925 sterling silver Sitara chain",
+  },
+  {
+    id: "tb-gol-chain",
+    category: "chains",
+    title: "TB Gol Chain",
+    description: "Silver TB Gol chain, sold by weight.",
+    images: images("chains", "tb-gol-chain", 4),
+    alt: "925 sterling silver TB Gol chain",
   },
 ];
 

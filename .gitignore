@@ -52,3 +52,15 @@ Desktop.ini
 # Claude Code local-only settings (machine-specific, not shared)
 .claude/settings.local.json
 .claude/settings.local.json.tmp.*
+
+# PDF catalogue: Python venv, intermediate images and the generated PDF (all rebuildable)
+/catalog/.venv/
+/catalog/build/
+/catalog/dist/
+
+# Full-size product photos stay local (client decision 2026-12-19: ~200 MB, the site only
+# needs the resized copies in public/images/products). Back them up outside git.
+/catalog/photos/
+/images/incoming-*/
+/images/sorted/*/[0-9][0-9]-closeup-*
+/images/sorted/*/[0-9][0-9]-stand-*

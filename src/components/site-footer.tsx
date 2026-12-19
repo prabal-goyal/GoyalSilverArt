@@ -25,13 +25,16 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-col gap-2 text-sm">
-            <Link
-              href={`tel:${siteConfig.phone.e164}`}
-              className="flex items-center gap-2 font-mono tabular-nums hover:text-background"
-            >
-              <PhoneIcon className="size-4 shrink-0" />
-              {siteConfig.phone.display}
-            </Link>
+            {siteConfig.phones.map((phone) => (
+              <Link
+                key={phone.e164}
+                href={`tel:${phone.e164}`}
+                className="flex items-center gap-2 font-mono tabular-nums hover:text-background"
+              >
+                <PhoneIcon className="size-4 shrink-0" />
+                {phone.display}
+              </Link>
+            ))}
             <Link
               href={`mailto:${siteConfig.email}`}
               className="flex items-center gap-2 hover:text-background"

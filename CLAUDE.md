@@ -17,7 +17,7 @@ Two product lines shipping in v1 (gemstone necklace line dropped — no photos e
 
 One catalog card per product (not per size variant); sizes/variants listed within the card. Pieces-per-gram figures are displayed as a spec, since B2B buyers order by weight.
 
-**Jewellery Components** (8):
+**Jewellery Components** (12):
 
 1. Seamless Ball — 3mm (~31-32 pcs/gm, ~26 pcs/gm, ~15-16 pcs/gm variants), 4mm (~10 pcs/gm, ~9 pcs/gm), 5mm (~5 pcs/gm, ~3-4 pcs/gm)
 2. Ear Post — 11mm, 13mm
@@ -27,24 +27,41 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 6. Rudraksh Cap — 4mm to 8mm
 7. Jump Ring — 3mm to 8mm
 8. Ashtpelu — faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
+9. Fourpehlu (added 2026-12-19)
+10. Fish Lock (Imported) (added 2026-12-19)
+11. Lobster Lock (added 2026-12-19)
+12. Spring Lock (added 2026-12-19)
 
-**Silver Chain** (7):
+**Silver Chain** (18):
 
 1. Ball Chain
 2. Mangal Sootra Chain (MS Chain)
 3. Adjustable Chain
 4. Snake Chain
-5. Curve Chain
+5. Curb Chain (was "Curve Chain"; renamed 2026-12-19 when the client's "Curb guffing" photos confirmed it, id is now `curb-chain`)
 6. Anchor Chain
-7. Box Chain
+7. Box Chain (one item covering the client's Box chain, Box chain 3mm, Box chain 28mtr and Box patta chilai chain photo folders; variant specs to come)
+8. Dev Shree Chain
+9. Figaro Chain
+10. Fox Chain
+11. Gori Chain
+12. Hardik Chain
+13. PNDC Chain
+14. Rassa Chain
+15. S Chain
+16. Sachin Chain
+17. Sitara Chain (one item covering the client's Sitara chain and Sitara oval folders)
+18. TB Gol Chain (client folder said "TB Gol 24mtr"; the 24mtr is a spec, to come)
 
-Catalog scope is these 15 products only — photos in `images/` that don't match one of these get set aside during triage, not cataloged under generic titles.
+Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client's photo batch (`catalog/photos/*.zip`, extracted to `images/incoming-2026-12-18/`). **Rule from the client: when one item arrives as several folders for different specifications, it stays one catalog item; the client will supply the specs separately.** Their descriptions are placeholder one-liners and they have no sizes/specs yet. Catalog scope is these 30 products only — photos that don't match one of these get set aside during triage, not cataloged under generic titles.
 
 ### Confirmed business info
 
-- **WhatsApp/phone**: `+91 9413205506`
+- **Contact person**: Vishnu Kumar Goyal
+- **WhatsApp/phone**: `+91 9413205506` (WhatsApp + calls)
+- **Second phone (calls)**: `+91 9079363736`
 - **Email**: `goyalvishnu194@gmail.com`
-- **Address**: Goyal Silver Art, S7, Bichoon Market, Kishanpole Bazaar, Jaipur
+- **Address** (updated 2026-12-19 from the client's new business card; replaces the old S7 Bichoon Market, Kishanpole Bazaar address): Goyal Silver Art, 1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur-302003, Rajasthan
 - **GST number**: `08ACOPG8093R1ZJ` — display on About/footer
 - **Social**: IndiaMART listing only, no other social profiles to link
 - **About copy (raw, to be lightly edited into page prose)**: B2B buyers only; established 2024; works with multiple clients across India; deals in 925 sterling silver; GST-registered; bulk/wholesale; manufacturer and supplier.
@@ -59,8 +76,9 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 ## Assets on hand
 
 - `images/` — 90 raw WhatsApp-exported product photos (unlabeled, no EXIF/metadata) + `images/ashtpelu.jpeg` (a client-added duplicate of one existing photo, used only to identify the Ashtpelu product — same content as `WhatsApp Image 2026-07-06 at 10.10.40 PM (24).jpeg`, so dedupe accordingly). 3 of the original 90 are exact MD5 duplicates. Many show a handwritten label card in frame (e.g. "LOBSTER LOCK 16MM") — use these as real product titles where legible; generic placeholder titles otherwise.
-- `images/sorted/` — one folder per product name, originals in `images/` left untouched. **Client has since curated this by hand** (pruned near-duplicates, removed the `not-in-catalog/` folder entirely, renamed `anchor-chain-guess` → `anchor-chain` confirming that guess) — treat folder contents as the source of truth over any earlier photo counts mentioned in chat history. **`snake-chain`, `curve-chain`, `box-chain` are Claude's best-guess identifications, not yet client-confirmed** (client said "assume yourself, I will correct you later if needed" on 2026-08-06, so the `-guess` suffix was dropped and `products.ts` built against these assumptions) — if the client corrects one, re-run `scripts/process-images.mjs` after fixing the folder name/contents and update the matching entry in `products.ts`. `box-chain` is currently empty (0 photos) regardless of the identity question.
-- **Photos are arriving incrementally** — client will keep adding to `images/sorted/<product>/` as more come in; this is an ongoing side-channel, not a one-time delivery. Target is a minimum of 3 photos per product (hero + backup/angle shots) so the product modal always has a good option and room for a small thumbnail gallery later. As of 2026-08-06, below target: **Seamless Ball (0), Box Chain (0)**, Anchor/Curve/Snake Chain (1 each), Adjustable Chain / Ball Chain / Mangal Sootra Chain / Rudraksh Cap (2 each).
+- `images/sorted/` — one folder per product name, originals in `images/` left untouched. **Client has since curated this by hand** (pruned near-duplicates, removed the `not-in-catalog/` folder entirely, renamed `anchor-chain-guess` → `anchor-chain` confirming that guess) — treat folder contents as the source of truth over any earlier photo counts mentioned in chat history. Snake, curb and box chain identities were confirmed by the client's own labelled photo folders on 2026-12-19.
+- **Photo naming in `images/sorted/<product>/` (since 2026-12-19)**: only files directly in the folder are used, in filename order, by both the website (`scripts/process-images.mjs`, max 8) and the catalogue (`catalog/photos.json`). New photos are named `NN-closeup-<original>.jpg` (product on the pink velvet, auto-cropped around the product by `scripts/lib/product-crop.mjs`) or `NN-stand-<original>.jpg` (chain on a display bust, only resized). The first photo is the card cover. For the 11 items the client re-photographed, the old WhatsApp photos were moved (not deleted) into `images/sorted/<product>/old/`, which the pipelines ignore; client chose to show only the new photos.
+- **Photos are arriving incrementally** — client will keep adding to `images/sorted/<product>/` as more come in; this is an ongoing side-channel, not a one-time delivery. Target is a minimum of 3 photos per product (hero + backup/angle shots) so the product modal always has a good option and room for a small thumbnail gallery later. Still on the old WhatsApp photos (no new batch yet): Mogra Wire, Jump Ring, Mangal Sootra Chain, Adjustable Chain.
 - `public/logo.jpeg` — real logo supplied by client (circular "GS" monogram + "GOYAL SILVER ART" wordmark, black/white/silver, transparent-ish light background). Use this instead of a text wordmark placeholder in header/footer. Also copied to `src/app/icon.jpeg` so Next.js auto-generates the favicon from it (no separate crop done — the source is already a square canvas with the mark centered, so it reads fine shrunk down; a properly optimized/cropped favicon derivative is a nice-to-have, not blocking). Former `assets/` folder and the duplicate root `LOGO.jpg` were removed — this is now the single canonical copy.
 
 
@@ -69,12 +87,12 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 - **Contact mechanism**: WhatsApp click-to-chat links (`wa.me/919413205506`) as the primary CTA everywhere; a `/contact` form as secondary, submitting via `mailto:` fallback (no transactional email API/account exists yet — that's a deliberate v1 simplification, not an oversight).
 - **Product detail UI**: a modal/dialog on the category grid, not per-product routes — keeps v1 to routes given placeholder data. Product `id`s are stable so this can migrate to `/products/[slug]` later if needed.
-- **Hosting**: Vercel, default `*.vercel.app` URL. Custom domain decision deferred — client will decide later; don't buy/configure one without being asked.
+- **Hosting**: Vercel. Custom domain `goyalsilverart.in` (bought by the client on GoDaddy, 2026-12-19); `www.goyalsilverart.in` is the canonical URL (`siteConfig.url`); Vercel 308-redirects the bare `goyalsilverart.in` to it (Vercel's default, set up by the client 2026-12-19). Keep the two in sync if either changes. DNS lives at GoDaddy (A `@` + CNAME `www` pointing at Vercel); the old `goyal-silver-art.vercel.app` URL keeps working.
 - **Product data**: lives in `src/lib/products.ts` as a plain typed TS array (not JSON, not a CMS/DB) — deliberately simple so the client can hand-edit titles/descriptions later with compiler-checked shape.
 - **Gemstone Necklace category dropped from v1**: no photos exist and client confirmed removing it rather than shipping a "coming soon" page. Site ships with 2 categories only. Revisit if the client supplies photos later.
 - **Logo**: real logo provided (`public/logo.jpeg`, also at `src/app/icon.jpeg` for the favicon) — use it in header/footer instead of a text wordmark. Brand colors follow the logo's black/white/silver palette rather than a picked accent color; confirm exact palette during scaffold/design pass.
 - **SEO/content approach (confirmed 2026-08-06)**: target India-wide B2B search (not Jaipur-only) — e.g. "silver jewellery findings wholesale supplier India", "925 silver components manufacturer". No real keyword data from the client (IndiaMART leads, ads) exists yet, so keywords are Claude's inferred best-effort, not research-backed — revisit once real search/analytics data exists. Tone: plain, direct, trade-language copy — no marketing fluff.
-- **Build sequencing**: not a strict "photos → content → design → build" waterfall. Two parallel tracks instead — (1) scaffold + real content go in now, independent of photo completeness; (2) photos keep arriving incrementally into `images/sorted/`. Pages get built with real copy from the start so design gets reviewed against near-final content, not lorem ipsum, avoiding a late big-bang rework. No dedicated "content writer" subagent — the site is small enough (~5 routes, 15 one-line product descriptions) that a fresh subagent would cost more (re-deriving context) than it saves; Claude writes content directly as part of each milestone.
+- **Build sequencing**: not a strict "photos → content → design → build" waterfall. Two parallel tracks instead — (1) scaffold + real content go in now, independent of photo completeness; (2) photos keep arriving incrementally into `images/sorted/`. Pages get built with real copy from the start so design gets reviewed against near-final content, not lorem ipsum, avoiding a late big-bang rework. No dedicated "content writer" subagent — the site is small enough (~5 routes, 30 one-line product descriptions) that a fresh subagent would cost more (re-deriving context) than it saves; Claude writes content directly as part of each milestone.
 - **Strict, type-checked ESLint.** `typescript-eslint`'s `strictTypeChecked` + `stylisticTypeChecked` configs are layered on top of `eslint-config-next` in `eslint.config.mjs` (needs real type info — `parserOptions.projectService: true`, scoped to `**/*.ts`/`**/*.tsx`). Catches unsafe `any`, unhandled promises, unnecessary type assertions/conditions, etc. `src/components/ui/**` (shadcn-generated, vendored) is exempted from the type-checked layer via `tseslint.configs.disableTypeChecked` — hand-tuning generated code to satisfy our own strictness would fight every future `shadcn add`/update; it still gets the base Next.js + TS rules.
 - **No raw `<a>` or `<img>` tags — ever.** Enforced by an ESLint `no-restricted-syntax` rule in `eslint.config.mjs` (errors on `<a>`; `<img>` is also caught by `eslint-config-next`'s built-in `@next/next/no-img-element`). Always use `next/link`'s `Link` and `next/image`'s `Image` instead — `Link` works fine for external URLs, `tel:`, and `mailto:` hrefs too, it just renders a plain `<a>` under the hood without SPA client-navigation for those cases. For non-native-button elements rendered via a shadcn `Button`'s `render` prop (e.g. `render={<Link .../>}`), pass `nativeButton={false}` or Base UI logs a console warning.
 
@@ -87,5 +105,5 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 ## Still needed from the client
 
 - Nothing blocking the build — client explicitly authorized proceeding on assumptions, to be corrected later (2026-08-06).
-- Open/ongoing: custom domain (deferred by client), full per-product descriptions vs. v1 placeholder one-liners, photos trickling in for under-photographed products, and **unconfirmed identity of `snake-chain`/`curve-chain`/`box-chain`** (see Assets section above) — these are live in `products.ts` as assumptions, not verified facts.
+- Open/ongoing: custom domain (deferred by client), full per-product descriptions vs. v1 placeholder one-liners, photos trickling in for under-photographed products, and **sizes/specs for the items added 2026-12-19** (and for the merged Box Chain / Sitara Chain / Snake Chain variants), which the client will send separately.
 

@@ -90,7 +90,7 @@ export const products: Product[] = [ ... ]; // exactly 15 entries: 8 components 
 6. **Deploy to Vercel** — connect repo, no env vars needed for v1 (mailto-based). Follow-ups for later: custom domain (client deciding), swap mailto → email API, consider per-product routes if SEO becomes a priority, revisit gemstone necklace category if photos ever arrive.
 
 ## Known gaps to close before/alongside execution
-- Custom domain deferred by the client — deploy to default `*.vercel.app` for now.
+- Custom domain: `goyalsilverart.in` (GoDaddy DNS pointed at Vercel, added 2026-12-19).
 - Product descriptions beyond titles are placeholder one-liners by design for v1.
 - Image quality is WhatsApp-compressed macro shots on inconsistent backgrounds — acceptable for v1, flag as a future professional-photo-pass candidate, especially for hero/OG images.
 

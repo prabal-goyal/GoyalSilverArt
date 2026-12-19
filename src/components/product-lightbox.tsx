@@ -55,7 +55,7 @@ function ProductLightboxBody({ product }: { product: Product }) {
       </div>
 
       {product.images.length > 1 && (
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {product.images.map((thumb, index) => (
             <button
               key={thumb}

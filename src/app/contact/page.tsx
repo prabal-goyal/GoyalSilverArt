@@ -37,12 +37,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <WhatsappCtaButton className="w-full" />
 
           <div className="flex flex-col gap-2 text-sm">
-            <Link
-              href={`tel:${siteConfig.phone.e164}`}
-              className="font-mono tabular-nums hover:underline"
-            >
-              {siteConfig.phone.display}
-            </Link>
+            <p className="font-medium">{siteConfig.contactName}</p>
+            {siteConfig.phones.map((phone) => (
+              <Link
+                key={phone.e164}
+                href={`tel:${phone.e164}`}
+                className="font-mono tabular-nums hover:underline"
+              >
+                {phone.display}
+              </Link>
+            ))}
             <Link href={`mailto:${siteConfig.email}`} className="hover:underline">
               {siteConfig.email}
             </Link>

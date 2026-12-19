@@ -56,6 +56,10 @@ export default function AboutPage() {
               <dd className="font-mono tabular-nums">2024</dd>
             </div>
             <div className="flex gap-2">
+              <dt className="font-medium text-foreground">Contact:</dt>
+              <dd>{siteConfig.contactName}</dd>
+            </div>
+            <div className="flex gap-2">
               <dt className="font-medium text-foreground">Address:</dt>
               <dd>{siteConfig.address.full}</dd>
             </div>

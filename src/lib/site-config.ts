@@ -10,23 +10,27 @@ export const siteConfig = {
   tagline: "925 Sterling Silver Jewellery Components & Chain",
   description:
     "Manufacturer and supplier of 925 sterling silver jewellery components and chain, based in Jaipur. B2B, bulk/wholesale only, GST-registered, serving buyers across India.",
-  url: "https://goyal-silver-art.vercel.app",
+  url: "https://www.goyalsilverart.in",
 
-  phone: {
-    e164: "+919413205506",
-    display: "+91 94132 05506",
-  },
+  contactName: "Vishnu Kumar Goyal",
+
+  // First entry is also the WhatsApp number; both take normal calls.
+  phones: [
+    { e164: "+919413205506", display: "+91 94132 05506" },
+    { e164: "+919079363736", display: "+91 90793 63736" },
+  ],
 
   whatsappNumber: "919413205506",
 
   email: "goyalvishnu194@gmail.com",
 
   address: {
-    line1: "S7, Bichoon Market, Kishanpole Bazaar",
+    line1: "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar",
     city: "Jaipur",
+    postalCode: "302003",
     state: "Rajasthan",
     country: "India",
-    full: "Goyal Silver Art, S7, Bichoon Market, Kishanpole Bazaar, Jaipur, Rajasthan, India",
+    full: "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur 302003, Rajasthan, India",
   },
 
   gstNumber: "08ACOPG8093R1ZJ",
