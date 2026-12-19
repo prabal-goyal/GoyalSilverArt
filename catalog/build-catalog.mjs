@@ -38,7 +38,7 @@ const BUSINESS = {
   contactName: "Vishnu Kumar Goyal",
   whatsappDisplay: "+91 94132 05506",
   callDisplay: "+91 90793 63736",
-  email: "goyalvishnu194@gmail.com",
+  email: "info@goyalsilverart.in",
   addressLines: [
     "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex,",
     "Johari Bazar, Jaipur-302003 (Raj.) India",
