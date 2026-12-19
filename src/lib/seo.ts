@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "@/lib/site-config";
 
+/** 1200x630 link-preview image (WhatsApp, social), shared by every route. */
+export const ogImage = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${siteConfig.name}: 925 silver findings and chains, wholesale from Jaipur`,
+};
+
 interface PageMetadataInput {
   title: string;
   description: string;
@@ -36,13 +44,13 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: "en_IN",
       type: "website",
-      images: [{ url: "/logo.jpeg", width: 1024, height: 1024, alt: siteConfig.name }],
+      images: [ogImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: ogTitle,
       description,
-      images: ["/logo.jpeg"],
+      images: [ogImage.url],
     },
   };
 }

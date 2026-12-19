@@ -1,15 +1,36 @@
 import type { MetadataRoute } from "next";
 
+import { getProductsByCategory, type ProductCategory } from "@/lib/products";
 import { siteConfig } from "@/lib/site-config";
 
-// Static route list, kept in sync by hand — product detail is a modal on
-// the category pages, not its own route, so there's nothing to generate
-// here beyond these five.
-const routes = ["", "/components", "/chains", "/about", "/contact"];
+// Product detail is a modal on the category pages, not its own route, so the
+// category pages carry their products' photos as sitemap images: that is how
+// those photos get found in Google Images ("silver lobster lock" and so on).
+function categoryImages(category: ProductCategory): string[] {
+  return getProductsByCategory(category).flatMap((product) =>
+    product.images.map((image) => `${siteConfig.url}${image}`)
+  );
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `${siteConfig.url}${route}`,
-    lastModified: new Date(),
-  }));
+  const lastModified = new Date();
+  return [
+    { url: siteConfig.url, lastModified, changeFrequency: "weekly", priority: 1 },
+    {
+      url: `${siteConfig.url}/components`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: categoryImages("components"),
+    },
+    {
+      url: `${siteConfig.url}/chains`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      images: categoryImages("chains"),
+    },
+    { url: `${siteConfig.url}/about`, lastModified, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteConfig.url}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+  ];
 }
