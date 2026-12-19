@@ -1,69 +1,79 @@
-import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { WhatsappFab } from "@/components/whatsapp-fab";
+import { ogImage } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import { businessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
-// Display face for headings — geometric and technical, used with restraint.
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Serif headings and a plain sans body: reads as established and trustworthy.
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
 });
 
-// Body face — IBM Plex has an engineering/spec-sheet heritage that fits a
-// trade catalog's plain, direct tone better than a generic UI sans.
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-// Set with tabular figures for every genuinely numeric spec — gauge sizes,
-// mm, pieces-per-gram, GSTIN — so columns of numbers stay scannable, the
-// way a real parts catalog sets them.
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} · ${siteConfig.tagline}`,
+    default: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  category: "Jewellery manufacturing",
+  other: { "geo.region": "IN-RJ", "geo.placename": "Jaipur" },
   openGraph: {
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/logo.jpeg", width: 1024, height: 1024, alt: siteConfig.name }],
+    images: [ogImage],
   },
   twitter: {
-    card: "summary",
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    card: "summary_large_image",
+    title: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
     description: siteConfig.description,
-    images: ["/logo.jpeg"],
+    images: [ogImage.url],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fbfaf8",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      lang="en-IN"
+      className={`${sourceSerif.variable} ${inter.variable} antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body>
+        <JsonLd data={businessJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main>{children}</main>
         <SiteFooter />
+        <WhatsappFab />
+        <SmoothScroll />
       </body>
     </html>
   );

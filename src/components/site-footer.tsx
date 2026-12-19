@@ -1,78 +1,86 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
-import { ChainLinkDivider } from "@/components/chain-link-divider";
-import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
-import { siteConfig } from "@/lib/site-config";
+import { defaultWhatsappMessage, siteConfig, whatsappLink } from "@/lib/site-config";
+
+const linkClass = "[overflow-wrap:anywhere] hover:text-ruby";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const [whatsappPhone, otherPhone] = siteConfig.phones;
 
   return (
-    <footer className="bg-graphite text-silver">
-      <ChainLinkDivider className="text-silver/30" />
-
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <div className="grid gap-8 sm:grid-cols-3">
+    <footer className="border-t bg-card pt-16 pb-25">
+      <div className="mx-auto w-[min(1240px,100%-40px)]">
+        <div className="grid grid-cols-1 gap-9 min-[481px]:grid-cols-2 min-[821px]:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-heading text-sm font-semibold text-background">
-              {siteConfig.name}
-            </p>
-            <p className="mt-2 text-sm">{siteConfig.tagline}</p>
-            <p className="mt-4 font-mono text-xs tabular-nums">
-              GSTIN: {siteConfig.gstNumber}
+            <Image
+              src="/logo.png"
+              alt={siteConfig.name}
+              width={566}
+              height={387}
+              className="mb-3.5 w-28"
+            />
+            <p className="max-w-[60ch] text-[15px] text-muted-foreground">
+              Manufacturer and supplier of 925 sterling silver jewellery components and chain.
+              B2B and wholesale only.
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 text-sm">
-            {siteConfig.phones.map((phone) => (
-              <Link
-                key={phone.e164}
-                href={`tel:${phone.e164}`}
-                className="flex items-center gap-2 font-mono tabular-nums hover:text-background"
-              >
-                <PhoneIcon className="size-4 shrink-0" />
-                {phone.display}
-              </Link>
-            ))}
+          <FooterColumn title="Products">
+            <Link className={linkClass} href="/components">Jewellery components</Link>
+            <Link className={linkClass} href="/chains">Silver chain</Link>
+            <Link className={linkClass} href="/#catalogue">Full catalogue</Link>
+          </FooterColumn>
+
+          <FooterColumn title="Company">
+            <Link className={linkClass} href="/about">About us</Link>
+            <Link className={linkClass} href="/#process">How to order</Link>
+            <Link className={linkClass} href="/#faq">FAQ</Link>
             <Link
-              href={`mailto:${siteConfig.email}`}
-              className="flex items-center gap-2 hover:text-background"
+              className={linkClass}
+              href={siteConfig.social.indiamart}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <MailIcon className="size-4 shrink-0" />
+              IndiaMART listing
+            </Link>
+          </FooterColumn>
+
+          <FooterColumn title="Contact">
+            <Link
+              className={linkClass}
+              href={whatsappLink(defaultWhatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp {whatsappPhone.display}
+            </Link>
+            <Link className={linkClass} href={`tel:${otherPhone.e164}`}>
+              {otherPhone.display}
+            </Link>
+            <Link className={linkClass} href={`mailto:${siteConfig.email}`}>
               {siteConfig.email}
             </Link>
-            <span className="flex items-start gap-2">
-              <MapPinIcon className="size-4 shrink-0 translate-y-0.5" />
-              {siteConfig.address.full}
-            </span>
-          </div>
-
-          <div className="flex flex-col items-start gap-3 sm:items-end">
-            <nav className="flex flex-col gap-1 text-sm sm:items-end">
-              {siteConfig.nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="hover:text-background"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-            <WhatsappCtaButton
-              size="sm"
-              className="bg-background text-foreground hover:bg-background/90"
-            />
-          </div>
+          </FooterColumn>
         </div>
 
-        <div className="my-6 border-t border-silver/20" />
-
-        <p className="font-mono text-xs tabular-nums text-silver/70">
-          &copy; {year} {siteConfig.name}. All rights reserved.
-        </p>
+        <div className="mt-11 flex flex-wrap justify-between gap-2.5 border-t pt-5.5 text-sm text-muted-foreground">
+          <span>
+            &copy; {year} {siteConfig.name}, Johari Bazar, Jaipur · GSTIN {siteConfig.gstNumber}
+          </span>
+          <span>B2B only · Rates on enquiry</span>
+        </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="mb-3.5 text-sm font-semibold">{title}</p>
+      <div className="grid gap-2.5 text-[15px] text-muted-foreground">{children}</div>
+    </div>
   );
 }

@@ -7,9 +7,11 @@ export interface NavItem {
 
 export const siteConfig = {
   name: "Goyal Silver Art",
-  tagline: "925 Sterling Silver Jewellery Components & Chain",
+  tagline: "925 Silver Findings and Chain, Wholesale from Jaipur",
+  // Kept under ~155 characters so Google shows it whole in search results.
   description:
-    "Manufacturer and supplier of 925 sterling silver jewellery components and chain, based in Jaipur. B2B, bulk/wholesale only, GST-registered, serving buyers across India.",
+    "925 sterling silver findings, jewellery components and chain, made and sold wholesale from Johari Bazar, Jaipur. B2B only, GST invoice, pan-India supply.",
+  foundingYear: "2024",
   url: "https://www.goyalsilverart.in",
 
   contactName: "Vishnu Kumar Goyal",
@@ -39,11 +41,14 @@ export const siteConfig = {
     indiamart: "https://www.indiamart.com/goyalsilverart/profile.html",
   },
 
+  // Main navigation. Section links point at the home page so they work from
+  // every route; the two category pages are real routes for search.
   nav: [
-    { label: "Home", href: "/" },
-    { label: "Jewellery Components", href: "/components" },
+    { label: "Components", href: "/components" },
     { label: "Silver Chain", href: "/chains" },
+    { label: "How to order", href: "/#process" },
     { label: "About", href: "/about" },
+    { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
 } as const;
@@ -56,4 +61,14 @@ export function whatsappLink(message?: string): string {
 
 /** Default prefilled message for generic (non-product) WhatsApp CTAs. */
 export const defaultWhatsappMessage =
-  "Hi, I'm interested in your silver jewellery products. Could you share more details?";
+  "Hi, I'm interested in your 925 silver jewellery components and chains. Please share details.";
+
+/** Prefilled WhatsApp message for one product. */
+export function productWhatsappMessage(productTitle: string): string {
+  return `Hi, I'm interested in ${productTitle} (925 silver). Please share sizes, availability and rate.`;
+}
+
+/** Google Maps search link for the shop address. */
+export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  "Jadiyon Ka Rasta, Johari Bazar, Jaipur 302003"
+)}`;
