@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 import { GoogleTagManager } from "@/components/google-tag-manager";
@@ -12,16 +12,26 @@ import { ogImage } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import { businessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
-// Serif headings and a plain sans body: reads as established and trustworthy.
+// Serif headings (Source Serif's optical-size axis gives large headings its
+// crisper, higher-contrast display cut), IBM Plex Sans for body text, and
+// Plex Mono for sizes and specs so they read like a manufacturer's spec sheet.
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: "variable",
+  axes: ["opsz"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: "variable",
+});
+
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -65,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${sourceSerif.variable} ${inter.variable} antialiased`}
+      className={`${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
     >
       <body>
         <JsonLd data={businessJsonLd()} />

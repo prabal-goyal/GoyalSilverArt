@@ -25,9 +25,9 @@ export function SectionHeading({
       className={cn("mb-11 flex flex-wrap items-end justify-between gap-x-10 gap-y-5", className)}
     >
       <div className="max-w-165">
-        <p className="text-sm font-semibold text-ruby">{eyebrow}</p>
-        <Heading className="my-3 text-[clamp(30px,4vw,44px)]">{title}</Heading>
-        {lede ? <p className="max-w-[60ch] text-[17px] text-muted-foreground">{lede}</p> : null}
+        <p className="eyebrow">{eyebrow}</p>
+        <Heading className="my-3 text-[clamp(26px,2.6vw,34px)]">{title}</Heading>
+        {lede ? <p className="max-w-[60ch] text-[15.5px] text-muted-foreground">{lede}</p> : null}
       </div>
       {children}
     </div>

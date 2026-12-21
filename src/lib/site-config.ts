@@ -53,7 +53,7 @@ export const siteConfig = {
   nav: [
     { label: "Components", href: "/components" },
     { label: "Silver Chain", href: "/chains" },
-    { label: "How to order", href: "/#process" },
+    { label: "How to order", href: "/how-to-order" },
     { label: "About", href: "/about" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" },

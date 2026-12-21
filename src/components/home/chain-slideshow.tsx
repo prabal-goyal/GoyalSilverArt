@@ -101,7 +101,7 @@ export function ChainSlideshow() {
           </text>
         </svg>
         <span>
-          <b className="block font-serif text-[32px] leading-none font-semibold text-ruby">925</b>
+          <b className="block font-serif text-[32px] leading-none font-medium text-ruby">925</b>
           purity
         </span>
       </div>

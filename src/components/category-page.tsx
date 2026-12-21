@@ -35,7 +35,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
 
         <div className="mt-[clamp(56px,7vw,88px)] grid gap-10 min-[861px]:grid-cols-[1fr_1.2fr]">
           <div>
-            <h2 className="text-[clamp(26px,3vw,34px)]">{meta.guide.heading}</h2>
+            <h2 className="text-[clamp(22px,2.2vw,28px)]">{meta.guide.heading}</h2>
             {meta.guide.paragraphs.map((paragraph) => (
               <p key={paragraph} className="mt-4 max-w-[60ch] text-[16.5px] text-muted-foreground">
                 {paragraph}
@@ -45,7 +45,7 @@ export function CategoryPage({ category }: { category: ProductCategory }) {
           <div className="grid gap-6 min-[541px]:grid-cols-2">
             {CATEGORY_GROUPS[category].map((group) => (
               <div key={group.heading}>
-                <h3 className="text-lg">{group.heading}</h3>
+                <h3 className="text-base">{group.heading}</h3>
                 <ul className="mt-2 space-y-1.5 text-[15.5px]">
                   {getProductsByIds(group.ids).map((product) => (
                     <li key={product.id}>

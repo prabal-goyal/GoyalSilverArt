@@ -50,7 +50,7 @@ export function Collections() {
             >
               <div className="flex flex-col justify-between gap-5 px-7 py-8">
                 <div>
-                  <h3 className="text-[30px]">{collection.title}</h3>
+                  <h3 className="text-[24px]">{collection.title}</h3>
                   <p className="mt-2.5 text-[15.5px] text-muted-foreground">{collection.text}</p>
                 </div>
                 <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-ruby">

@@ -17,7 +17,7 @@ export function Marquee() {
         {[...items, ...items].map((item, index) => (
           <span
             key={`${item}-${index.toString()}`}
-            className="flex items-center gap-10 pr-10 font-serif text-xl font-medium whitespace-nowrap text-[#46423d] after:size-1.5 after:rotate-45 after:bg-ruby after:content-['']"
+            className="flex items-center gap-10 pr-10 font-serif text-[17px] whitespace-nowrap text-[#46423d] after:size-1.5 after:rotate-45 after:bg-ruby after:content-['']"
           >
             {item}
           </span>

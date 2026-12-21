@@ -49,15 +49,15 @@ export function ProductPage({ product }: { product: Product }) {
             <p className="text-sm font-medium text-ruby">
               {CATEGORY_LABEL[product.category]} · 925 sterling silver
             </p>
-            <h1 className="mt-2 mb-4 text-[clamp(32px,4vw,46px)] leading-[1.12]">
+            <h1 className="mt-2 mb-4 text-[clamp(28px,2.8vw,36px)] leading-[1.12]">
               {product.title}
             </h1>
-            <p className="max-w-[60ch] text-[17px] text-muted-foreground">{product.description}</p>
+            <p className="max-w-[60ch] text-[15.5px] text-muted-foreground">{product.description}</p>
 
-            <h2 className="mt-8 text-2xl">Sizes and specifications</h2>
+            <h2 className="mt-8 text-xl">Sizes and specifications</h2>
             <ProductSpecTable product={product} />
 
-            <h2 className="mt-8 text-2xl">How to order</h2>
+            <h2 className="mt-8 text-xl">How to order</h2>
             <p className="mt-3 max-w-[60ch] text-[16px] text-muted-foreground">
               Priced by weight. Send the size and quantity you need on
               WhatsApp or by phone and we reply with a quote. Wholesale and B2B buyers only, billed

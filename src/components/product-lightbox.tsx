@@ -50,7 +50,7 @@ function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps
         <p className="text-sm font-medium text-ruby">
           {CATEGORY_LABEL[product.category]} · 925 sterling silver
         </p>
-        <DialogTitle className="mt-2 mb-3.5 font-serif text-4xl leading-[1.12] font-semibold">
+        <DialogTitle className="mt-2 mb-3.5 font-serif text-[28px] leading-[1.15] font-medium">
           {product.title}
         </DialogTitle>
         <DialogDescription className="text-base text-muted-foreground">

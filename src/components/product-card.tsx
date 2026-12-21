@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 
 import { WhatsappIcon } from "@/components/icons";
 import { ProductImagePlaceholder } from "@/components/product-image-placeholder";
-import { buttonVariants } from "@/components/ui/button";
 import { CATEGORY_LABEL, type Product, productPath, sizeSummary } from "@/lib/products";
 import { productWhatsappMessage, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,7 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
     <article
       id={anchor ? product.id : undefined}
       hidden={hidden}
-      className="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-soft"
+      className="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card transition-colors duration-300 hover:border-foreground/60"
     >
       {/* A real link to the product page, so search engines and new-tab
           clicks reach it; a plain click opens the quick view instead. */}
@@ -65,16 +65,25 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
               className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             />
           ) : null}
-          <span className="absolute top-3 right-3 -translate-y-1 rounded-sm border bg-card px-2.5 py-1 text-[12.5px] font-semibold opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 max-[560px]:hidden">
+          <span className="absolute bottom-3 left-3 rounded-sm bg-foreground/85 px-2 py-1 text-[11px] font-semibold tracking-[0.1em] text-background uppercase opacity-0 transition-opacity duration-300 group-hover:opacity-100 max-[560px]:hidden">
             Quick view
           </span>
         </span>
-        <span className="block px-4 pt-4 pb-3 max-[560px]:px-3 max-[560px]:pt-3 max-[560px]:pb-2.5">
-          <span className="block text-[13px] font-medium text-ruby">
+        <span className="block px-4 pt-3.5 pb-3 max-[560px]:px-3 max-[560px]:pt-3 max-[560px]:pb-2.5">
+          <span className="block text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
             {CATEGORY_LABEL[product.category]}
           </span>
-          <h3 className="my-1 text-xl leading-tight max-[560px]:text-[17px]">{product.title}</h3>
-          <span className="block text-sm text-muted-foreground max-[560px]:text-[13px]">
+          <h3 className="mt-1 mb-1.5 text-[17px] leading-snug max-[560px]:text-[15.5px]">
+            {product.title}
+          </h3>
+          <span
+            className={cn(
+              "block text-muted-foreground",
+              product.variants?.length
+                ? "font-mono text-[12.5px] max-[560px]:text-[11.5px]"
+                : "text-[13px] max-[560px]:text-[12px]"
+            )}
+          >
             {sizeSummary(product)}
           </span>
         </span>
@@ -83,15 +92,14 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
         href={whatsappLink(productWhatsappMessage(product.title))}
         target="_blank"
         rel="noopener noreferrer"
-        className={cn(
-          buttonVariants({ variant: "outline" }),
-          "mx-4 mt-1 mb-4 max-[560px]:mx-3 max-[560px]:mb-3 max-[560px]:px-2"
-        )}
+        aria-label={`Enquire about ${product.title} on WhatsApp`}
+        className="flex items-center justify-between border-t px-4 py-2.5 text-[13px] font-semibold text-ruby transition-colors hover:bg-ruby hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ruby max-[560px]:px-3"
       >
-        <WhatsappIcon />
-        <span>
+        <span className="inline-flex items-center gap-1.5">
+          <WhatsappIcon className="size-3.5" />
           Enquire<span className="max-[560px]:hidden"> on WhatsApp</span>
         </span>
+        <ArrowRightIcon aria-hidden="true" className="size-3.5" />
       </Link>
     </article>
   );

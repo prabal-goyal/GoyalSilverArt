@@ -8,11 +8,15 @@ export function ProductSpecTable({ product }: { product: Product }) {
         {product.variants && product.variants.length > 0 ? (
           product.variants.map((variant) => (
             <tr key={variant.label} className="border-b">
-              <th scope="row" className="w-[38%] py-2.75 pr-3 text-left align-top font-semibold">
+              <th scope="row" className="w-[38%] py-2.75 pr-3 text-left align-top font-mono text-[14px] font-medium">
                 {variant.label}
               </th>
               <td className="py-2.75 text-muted-foreground">
-                {variant.spec ?? "Ask for weight per piece"}
+                {variant.spec ? (
+                  <span className="font-mono text-[13.5px]">{variant.spec}</span>
+                ) : (
+                  "Ask for weight per piece"
+                )}
               </td>
             </tr>
           ))

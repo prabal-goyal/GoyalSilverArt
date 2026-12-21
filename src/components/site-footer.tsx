@@ -30,7 +30,7 @@ export function SiteFooter() {
 
           <FooterColumn title="Company">
             <Link className={linkClass} href="/about">About us</Link>
-            <Link className={linkClass} href="/#process">How to order</Link>
+            <Link className={linkClass} href="/how-to-order">How to order</Link>
             <Link className={linkClass} href="/#faq">FAQ</Link>
             <Link
               className={linkClass}

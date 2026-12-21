@@ -50,7 +50,7 @@ export function PdfCatalogueBanner() {
       className="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-xl bg-ruby px-9 py-8 text-white"
     >
       <div>
-        <h3 className="text-[28px]">Want the PDF catalogue?</h3>
+        <h3 className="text-[23px]">Want the PDF catalogue?</h3>
         <p className="mt-1 text-[#f4dce3]">
           Photos and sizes for every product, sent to your WhatsApp.
         </p>

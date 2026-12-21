@@ -91,7 +91,7 @@ export function EnquiryForm({ initialProduct }: EnquiryFormProps) {
       }}
       className="flex flex-1 flex-col"
     >
-      <h3 className="mb-1.5 text-[28px]">Quick enquiry</h3>
+      <h3 className="mb-1.5 text-[23px]">Quick enquiry</h3>
       <p className="mb-5.5 text-[15px] text-muted-foreground">
         Send us your requirement and we reply with a quote.
       </p>
@@ -155,14 +155,14 @@ export function EnquiryForm({ initialProduct }: EnquiryFormProps) {
                 <SelectTrigger
                   aria-label="Product"
                   onBlur={field.onBlur}
-                  className="w-full rounded-[6px] bg-card pr-3 pl-3 text-base shadow-xs data-[size=default]:h-10 md:text-sm"
+                  className="w-full rounded-sm bg-card pr-3 pl-3 text-base shadow-xs data-[size=default]:h-10 md:text-sm"
                 >
                   <SelectValue placeholder="Product (optional)" />
                 </SelectTrigger>
                 <SelectContent
                   data-lenis-prevent
                   alignItemWithTrigger={false}
-                  className="max-h-80 rounded-[8px] p-1 shadow-soft"
+                  className="max-h-80 rounded-sm p-1 shadow-soft"
                 >
                   {productGroups.map((group) => (
                     <SelectGroup key={group.label}>
@@ -170,14 +170,14 @@ export function EnquiryForm({ initialProduct }: EnquiryFormProps) {
                         {group.label}
                       </SelectLabel>
                       {group.titles.map((title) => (
-                        <SelectItem key={title} value={title} className="rounded-[5px] px-2 py-2 text-sm">
+                        <SelectItem key={title} value={title} className="rounded-sm px-2 py-2 text-sm">
                           {title}
                         </SelectItem>
                       ))}
                     </SelectGroup>
                   ))}
                   <SelectSeparator />
-                  <SelectItem value={SEVERAL_PRODUCTS} className="rounded-[5px] px-2 py-2 text-sm">
+                  <SelectItem value={SEVERAL_PRODUCTS} className="rounded-sm px-2 py-2 text-sm">
                     {SEVERAL_PRODUCTS}
                   </SelectItem>
                 </SelectContent>

@@ -8,13 +8,14 @@
 /*
  * Light theme from the approved 2026-12-19 mockup: warm paper background,
  * near-black ink, one ruby accent, a soft blush for highlighted bands.
- * Serif headings (Source Serif 4) with a plain sans body (Inter) read as
+ * Serif headings (Source Serif 4) with IBM Plex Sans body text read as
  * established and trustworthy rather than trendy. Light only, by choice.
  */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
   --font-heading: var(--font-source-serif);
   --font-serif: var(--font-source-serif);
   --color-ruby: var(--ruby);
@@ -41,13 +42,16 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: 8px;
-  --radius-md: 9px;
+  /* Near-square corners everywhere: jewellery is precision work, and soft
+     rounded boxes on every element read as a generic template. Circles
+     (rounded-full) are kept for the few round elements. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
   --radius-lg: var(--radius);
-  --radius-xl: 14px;
-  --radius-2xl: 18px;
-  --radius-3xl: 22px;
-  --radius-4xl: 26px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
   --shadow-soft: 0 1px 2px rgb(28 27 25 / 0.06), 0 8px 24px -12px rgb(28 27 25 / 0.18);
 }
 
@@ -68,7 +72,7 @@
   --accent: #f4f1ec;
   --accent-foreground: #1c1b19;
   --destructive: #b42318;
-  --border: #e3ded6;
+  --border: #dad4ca;
   --input: #cfc8be;
   --ring: #8b1538;
   --ruby: #8b1538;
@@ -79,7 +83,7 @@
   --paper-2: #f4f1ec;
   --line-strong: #cfc8be;
   --whatsapp: #1faa59; /* WhatsApp's own green, only on the floating button */
-  --radius: 10px;
+  --radius: 2px;
 }
 
 @layer base {
@@ -96,7 +100,7 @@
   h1,
   h2,
   h3 {
-    @apply font-serif leading-[1.12] font-semibold tracking-[-0.005em];
+    @apply font-serif leading-[1.15] font-medium tracking-[-0.01em];
   }
 
   /* Thin, quiet scrollbars everywhere (page, dialogs, dropdowns). The
@@ -129,6 +133,26 @@
  * under prefers-reduced-motion (bottom of this file).
  */
 @layer components {
+  /* Section label: small tracked capitals after a short ruby rule. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--ruby);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    flex: none;
+    background: currentColor;
+  }
+
   /* Fade-and-rise on scroll. Only hides content once JS has marked the page
      ready, so crawlers and no-JS visitors always see everything. */
   .reveal-ready [data-reveal] {
@@ -148,7 +172,7 @@
   }
 
   .photo-wall {
-    mask: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    mask: linear-gradient(transparent, #000 5%, #000 95%, transparent);
   }
   .photo-wall-col {
     animation: wall-up 44s linear infinite;

@@ -23,16 +23,16 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
     <section id="about" className={cn(sectionPadding, className)}>
       <Wrap className="grid items-center gap-16 max-[860px]:gap-10 min-[861px]:grid-cols-2">
         <div data-reveal>
-          <p className="text-sm font-semibold text-ruby">About us</p>
-          <Heading className="mt-3.5 text-[clamp(30px,4vw,44px)]">
+          <p className="eyebrow">About us</p>
+          <Heading className="mt-3.5 text-[clamp(26px,2.6vw,34px)]">
             A 925 silver findings manufacturer in Johari Bazar, Jaipur
           </Heading>
-          <p className="mt-5 max-w-[60ch] text-[17px] text-muted-foreground">
+          <p className="mt-5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             {siteConfig.name} was established in {siteConfig.foundingYear} by{" "}
             {siteConfig.contactName} in Johari Bazar, the street Jaipur&apos;s jewellers have
             traded on for generations.
           </p>
-          <p className="mt-3.5 max-w-[60ch] text-[17px] text-muted-foreground">
+          <p className="mt-3.5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             We sell only to businesses: manufacturers, wholesalers and workshops who need
             consistent 925 silver in bulk, with honest weights and quick replies.
           </p>
@@ -40,7 +40,7 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
             {facts.map((fact) => (
               <div key={fact.label} className="flex flex-col-reverse">
                 <dt className="text-sm text-muted-foreground">{fact.label}</dt>
-                <dd className="font-serif text-4xl leading-none font-semibold text-ruby">
+                <dd className="font-serif text-3xl leading-none font-medium text-ruby">
                   {fact.value}
                 </dd>
               </div>

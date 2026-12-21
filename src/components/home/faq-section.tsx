@@ -13,8 +13,8 @@ export function FaqSection() {
     <section id="faq" className={cn(sectionPadding, "pt-0!")}>
       <Wrap className="max-w-215">
         <div data-reveal className="mb-9 text-center">
-          <p className="text-sm font-semibold text-ruby">FAQ</p>
-          <h2 className="mt-3 mb-2.5 text-[clamp(30px,4vw,44px)]">
+          <p className="eyebrow">FAQ</p>
+          <h2 className="mt-3 mb-2.5 text-[clamp(26px,2.6vw,34px)]">
             Wholesale silver findings: common questions
           </h2>
           {faqNote ? <p className="text-[13.5px] text-muted-foreground">{faqNote}</p> : null}

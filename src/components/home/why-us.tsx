@@ -36,22 +36,26 @@ const reasons = [
 ];
 
 export function WhyUs() {
+  // The page's one dark band gives the light layout an anchor. Ruby is too
+  // dark to read on near-black, so accents switch to a light rose.
   return (
-    <section className={cn("border-y border-blush-line bg-blush", sectionPadding)}>
+    <section
+      className={cn("bg-foreground text-background [&_.eyebrow]:text-[#e7a6b8]", sectionPadding)}
+    >
       <Wrap>
         <SectionHeading
           eyebrow="Why Goyal Silver Art"
           title="A reliable 925 silver supplier for jewellers"
         />
-        <div className="grid gap-4.5 min-[541px]:grid-cols-2 min-[981px]:grid-cols-4">
+        <div className="grid gap-px border border-white/15 bg-white/15 min-[541px]:grid-cols-2 min-[981px]:grid-cols-4">
           {reasons.map((reason) => (
             <article
               key={reason.title}
               data-reveal
-              className="rounded-xl border border-blush-line bg-card px-6 py-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-soft"
+              className="bg-foreground px-7 py-8 transition-colors duration-300 hover:bg-[#25231f]"
             >
               {reason.icon ? (
-                <span className="mb-4.5 grid size-12 place-items-center rounded-xl bg-ruby-soft text-ruby">
+                <span className="mb-5 grid size-12 place-items-center rounded-sm border border-white/20 text-[#e7a6b8]">
                   <svg
                     viewBox="0 0 40 40"
                     fill="none"
@@ -65,12 +69,12 @@ export function WhyUs() {
                   </svg>
                 </span>
               ) : (
-                <b className="mb-4.5 block font-serif text-[44px] leading-none font-semibold text-ruby">
+                <b className="mb-5 block font-serif text-[36px] leading-none font-medium text-[#e7a6b8]">
                   925
                 </b>
               )}
-              <h3 className="mb-2 text-[22px]">{reason.title}</h3>
-              <p className="text-[15.5px] text-muted-foreground">{reason.text}</p>
+              <h3 className="mb-2 text-lg">{reason.title}</h3>
+              <p className="text-[15.5px] text-[#c9c2b8]">{reason.text}</p>
             </article>
           ))}
         </div>

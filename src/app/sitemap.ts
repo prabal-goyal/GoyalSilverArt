@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/components`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteConfig.url}/chains`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     ...productPages,
+    { url: `${siteConfig.url}/how-to-order`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/about`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];

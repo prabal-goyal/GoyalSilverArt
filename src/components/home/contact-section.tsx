@@ -34,11 +34,11 @@ export function ContactSection({
     <section id="contact" className={cn(sectionPadding, className)}>
       <Wrap className="grid gap-6 min-[901px]:grid-cols-2">
         <div data-reveal className={cn(panelClass, "border-blush-line bg-blush")}>
-          <p className="text-sm font-semibold text-ruby">Contact</p>
-          <Heading className="mt-3 mb-3.5 text-[clamp(30px,4vw,44px)]">
+          <p className="eyebrow">Contact</p>
+          <Heading className="mt-3 mb-3.5 text-[clamp(26px,2.6vw,34px)]">
             Get a wholesale quote
           </Heading>
-          <p className="max-w-[60ch] text-[17px] text-muted-foreground">
+          <p className="max-w-[60ch] text-[15.5px] text-muted-foreground">
             The fastest reply is on WhatsApp.
           </p>
 
