@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { type Product, productPath, sizeSummary } from "@/lib/products";
 import { siteConfig } from "@/lib/site-config";
 
 /** 1200x630 link-preview image (WhatsApp, social), shared by every route. */
@@ -53,4 +54,17 @@ export function pageMetadata({
       images: [ogImage.url],
     },
   };
+}
+
+/**
+ * Title and description for a product page, worded the way buyers search
+ * ("925 silver lobster lock wholesale"). Sizes are only mentioned when known.
+ */
+export function productPageMetadata(product: Product): Metadata {
+  const sizes = product.variants?.length ? ` Sizes: ${sizeSummary(product)}.` : "";
+  return pageMetadata({
+    title: `925 Silver ${product.title} Wholesale`,
+    description: `${product.description}${sizes} Supplied wholesale from Jaipur to B2B buyers across India.`,
+    path: productPath(product),
+  });
 }

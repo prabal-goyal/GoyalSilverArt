@@ -1,17 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { PhoneIcon } from "lucide-react";
+import { ArrowRightIcon, PhoneIcon } from "lucide-react";
 
-import { ProductImagePlaceholder } from "@/components/product-image-placeholder";
+import { ProductGallery } from "@/components/product-gallery";
+import { ProductSpecTable } from "@/components/product-spec-table";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
-import { CATEGORY_LABEL, type Product } from "@/lib/products";
+import { CATEGORY_LABEL, type Product, productPath } from "@/lib/products";
 import { productWhatsappMessage, siteConfig } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
 
 interface ProductLightboxProps {
   product: Product | null;
@@ -25,57 +23,27 @@ export function ProductLightbox({ product, onOpenChange }: ProductLightboxProps)
         data-lenis-prevent
         className="grid max-h-[calc(100dvh-28px)] w-[min(940px,calc(100%-28px))] max-w-none grid-cols-1 gap-0 overflow-auto rounded-xl p-0 text-base sm:max-w-none min-[761px]:grid-cols-2 min-[761px]:overflow-hidden"
       >
-        {/* Keyed by product id so switching products remounts this with
-            fresh state (activeImage resets to 0) instead of needing an
+        {/* Keyed by product id so switching products remounts the gallery
+            with fresh state (first photo active) instead of needing an
             effect to sync it. */}
-        {product && <ProductLightboxBody key={product.id} product={product} />}
+        {product && <ProductLightboxBody key={product.id} product={product} onOpenChange={onOpenChange} />}
       </DialogContent>
     </Dialog>
   );
 }
 
-function ProductLightboxBody({ product }: { product: Product }) {
-  const [activeImage, setActiveImage] = useState(0);
-  const image = product.images[activeImage];
+interface ProductLightboxBodyProps {
+  product: Product;
+  onOpenChange: (open: boolean) => void;
+}
+
+function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps) {
   const [mainPhone] = siteConfig.phones;
 
   return (
     <>
       <div className="flex flex-col gap-3 border-b bg-muted p-5 min-[761px]:border-r min-[761px]:border-b-0">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-card">
-          {image ? (
-            <Image
-              src={image}
-              alt={product.alt}
-              fill
-              sizes="(min-width: 761px) 450px, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <ProductImagePlaceholder className="absolute inset-0" />
-          )}
-        </div>
-        {product.images.length > 1 && (
-          <div className="flex flex-wrap gap-2.5">
-            {product.images.map((thumb, index) => (
-              <button
-                key={thumb}
-                type="button"
-                aria-label={`View photo ${(index + 1).toString()} of ${product.title}`}
-                aria-pressed={index === activeImage}
-                onClick={() => {
-                  setActiveImage(index);
-                }}
-                className={cn(
-                  "relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-sm border-2 bg-card",
-                  index === activeImage ? "border-ruby" : "border-border"
-                )}
-              >
-                <Image src={thumb} alt="" fill sizes="4rem" className="object-cover" />
-              </button>
-            ))}
-          </div>
-        )}
+        <ProductGallery product={product} sizes="(min-width: 761px) 450px, 100vw" />
       </div>
 
       <div className="p-6 min-[761px]:overflow-auto min-[761px]:px-8.5 min-[761px]:pt-11 min-[761px]:pb-8.5">
@@ -89,29 +57,7 @@ function ProductLightboxBody({ product }: { product: Product }) {
           {product.description}
         </DialogDescription>
 
-        <table className="my-5.5 w-full border-collapse text-[15px]">
-          <tbody>
-            {product.variants && product.variants.length > 0 ? (
-              product.variants.map((variant) => (
-                <tr key={variant.label} className="border-b">
-                  <th scope="row" className="w-[38%] py-2.75 pr-3 text-left align-top font-semibold">
-                    {variant.label}
-                  </th>
-                  <td className="py-2.75 text-muted-foreground">
-                    {variant.spec ?? "Ask for weight per piece"}
-                  </td>
-                </tr>
-              ))
-            ) : (
-              <tr className="border-b">
-                <th scope="row" className="w-[38%] py-2.75 text-left font-semibold">
-                  Sizes
-                </th>
-                <td className="py-2.75 text-muted-foreground">Shared on enquiry</td>
-              </tr>
-            )}
-          </tbody>
-        </table>
+        <ProductSpecTable product={product} />
 
         <p className="rounded-xl bg-ruby-soft px-4 py-3.5 text-[14.5px] text-[#5a1a2c]">
           Priced by weight. Send the size and quantity you need and we reply with a quote.
@@ -133,6 +79,19 @@ function ProductLightboxBody({ product }: { product: Product }) {
             Call {mainPhone.display}
           </Button>
         </div>
+
+        <Link
+          href={productPath(product)}
+          onClick={() => {
+            // Close first: closing is what resumes page scrolling, and the
+            // grid that owns this dialog unmounts when the page changes.
+            onOpenChange(false);
+          }}
+          className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ruby underline-offset-4 hover:underline"
+        >
+          View full product details
+          <ArrowRightIcon aria-hidden="true" className="size-4" />
+        </Link>
       </div>
     </>
   );

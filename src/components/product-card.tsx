@@ -4,7 +4,7 @@ import Link from "next/link";
 import { WhatsappIcon } from "@/components/icons";
 import { ProductImagePlaceholder } from "@/components/product-image-placeholder";
 import { buttonVariants } from "@/components/ui/button";
-import { CATEGORY_LABEL, type Product, sizeSummary } from "@/lib/products";
+import { CATEGORY_LABEL, type Product, productPath, sizeSummary } from "@/lib/products";
 import { productWhatsappMessage, whatsappLink } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -26,10 +26,17 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
       hidden={hidden}
       className="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-xl border bg-card shadow-xs transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-soft"
     >
-      <button
-        type="button"
-        aria-label={`Quick view: ${product.title}`}
-        onClick={() => {
+      {/* A real link to the product page, so search engines and new-tab
+          clicks reach it; a plain click opens the quick view instead. */}
+      <Link
+        href={productPath(product)}
+        aria-label={product.title}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+          event.preventDefault();
           onSelect(product);
         }}
         className="block flex-1 cursor-pointer text-left outline-none focus-visible:rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ruby"
@@ -71,7 +78,7 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
             {sizeSummary(product)}
           </span>
         </span>
-      </button>
+      </Link>
       <Link
         href={whatsappLink(productWhatsappMessage(product.title))}
         target="_blank"

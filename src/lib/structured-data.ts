@@ -1,11 +1,13 @@
 // schema.org JSON-LD builders. Google reads these to understand the business
-// (name, address, phone, area served) and the product lists on category pages.
+// (name, address, phone, area served), the product lists on category pages
+// and the breadcrumb trail on every inner page.
 //
 // Products are listed as an ItemList rather than as Product entities: Google
 // treats a Product without price, review or rating as invalid, and this site
-// deliberately shows no prices.
+// deliberately shows no prices. The same applies to product pages, which
+// carry only breadcrumbs.
 
-import { CATEGORY_META, type Product, type ProductCategory } from "@/lib/products";
+import { CATEGORY_META, type Product, type ProductCategory, productPath } from "@/lib/products";
 import { siteConfig } from "@/lib/site-config";
 
 const businessId = `${siteConfig.url}/#business`;
@@ -82,7 +84,7 @@ export function productListJsonLd(category: ProductCategory, products: Product[]
       name: product.title,
       description: product.description,
       image: product.images[0] ? `${siteConfig.url}${product.images[0]}` : undefined,
-      url: `${siteConfig.url}/${meta.slug}#${product.id}`,
+      url: `${siteConfig.url}${productPath(product)}`,
     })),
   };
 }

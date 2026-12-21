@@ -34,6 +34,8 @@ export interface CategoryMeta {
   metaTitle: string;
   /** Meta description and intro copy, kept under ~155 characters. */
   description: string;
+  /** H2 and paragraphs for the buying-guide block under the product grid. */
+  guide: { heading: string; paragraphs: readonly string[] };
 }
 
 export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
@@ -44,6 +46,13 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     metaTitle: "925 Silver Jewellery Findings Wholesale",
     description:
       "Wholesale 925 sterling silver findings from Jaipur: seamless balls, lobster and spring locks, ear posts, ear hooks, ear push, caps, jump rings and beads.",
+    guide: {
+      heading: "Buying 925 silver findings wholesale",
+      paragraphs: [
+        "Every component on this page is 925 sterling silver and is sold by weight. Where it matters we list pieces per gram, so you can work out how many pieces a given weight gives you: 3mm seamless balls, for example, run from about 15 to 32 pieces per gram depending on the variant.",
+        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the item, size and quantity on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
+      ],
+    },
   },
   chains: {
     name: "Silver Chain",
@@ -52,6 +61,13 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     metaTitle: "925 Sterling Silver Chain Wholesale",
     description:
       "Wholesale 925 sterling silver chain from Jaipur, sold by weight: ball, box, snake, curb, figaro, anchor, rope and mangalsutra chain, plus trade designs.",
+    guide: {
+      heading: "Buying 925 silver chain wholesale",
+      paragraphs: [
+        "All our chain is 925 sterling silver and is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we make designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
+        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
+      ],
+    },
   },
 };
 
@@ -380,4 +396,69 @@ export function getProductsByIds(ids: readonly string[]): Product[] {
     if (!product) throw new Error(`Unknown product id: ${id}`);
     return product;
   });
+}
+
+/** URL of a product's own page, e.g. "/components/lobster-lock". */
+export function productPath(product: Product): string {
+  return `/${CATEGORY_META[product.category].slug}/${product.id}`;
+}
+
+/** Other products from the same category, for the "more products" row on a product page. */
+export function getRelatedProducts(product: Product, limit: number): Product[] {
+  return getProductsByCategory(product.category)
+    .filter((other) => other.id !== product.id)
+    .slice(0, limit);
+}
+
+export interface ProductGroup {
+  heading: string;
+  ids: readonly string[];
+}
+
+/**
+ * Category-page groupings, so each category page links to every product page
+ * under a heading buyers recognise. Every product id should appear once.
+ */
+export const CATEGORY_GROUPS: Record<ProductCategory, readonly ProductGroup[]> = {
+  components: [
+    { heading: "Silver beads and balls", ids: ["seamless-ball", "ashtpelu", "fourpehlu"] },
+    { heading: "Locks and clasps", ids: ["lobster-lock", "spring-lock", "fish-lock"] },
+    { heading: "Earring findings", ids: ["ear-post", "ear-push", "ear-hook-rawa-spring"] },
+    { heading: "Caps, rings and wire", ids: ["rudraksh-cap", "jump-ring", "mogra-wire"] },
+  ],
+  chains: [
+    {
+      heading: "Classic chain styles",
+      ids: [
+        "ball-chain",
+        "box-chain",
+        "snake-chain",
+        "curb-chain",
+        "anchor-chain",
+        "figaro-chain",
+        "fox-chain",
+        "rassa-chain",
+      ],
+    },
+    { heading: "Mangalsutra and adjustable chain", ids: ["mangal-sootra-chain", "adjustable-chain"] },
+    {
+      heading: "Jaipur trade designs",
+      ids: [
+        "dev-shree-chain",
+        "gori-chain",
+        "hardik-chain",
+        "pndc-chain",
+        "s-chain",
+        "sachin-chain",
+        "sitara-chain",
+        "tb-gol-chain",
+      ],
+    },
+  ],
+};
+
+/** Looks up a product by id within one category, so /chains/lobster-lock is not a page. */
+export function getProductInCategory(category: ProductCategory, id: string): Product | undefined {
+  const product = getProductById(id);
+  return product?.category === category ? product : undefined;
 }
