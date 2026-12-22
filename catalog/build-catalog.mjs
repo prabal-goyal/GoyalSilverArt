@@ -22,7 +22,7 @@ import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 import { frameCloseup } from "../scripts/lib/product-crop.mjs";
-import { CATEGORY_META, products } from "../src/lib/products.ts";
+import { CATEGORY_META, productPurity, products } from "../src/lib/products.ts";
 import { ganeshSvg, jharokhaArchSvg, butiBorderSvg } from "./ornaments.mjs";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
@@ -238,7 +238,7 @@ function indexPage(entries) {
     ${omMark()}
     <div class="page-body">
       <h1 class="index-title">Our Items</h1>
-      <p class="index-intro">Components are 925 sterling silver. Most chain designs are 90 purity and some are 92.5, so please confirm purity before you order. Everything is sold by weight, and parcel orders start at 50 grams. Message us the item name and size on WhatsApp for current rates.</p>
+      <p class="index-intro">Components are 925 sterling silver. All chains come in 90 purity, and some are also available in 92.5 (925), as marked on their page. Everything is sold by weight, and parcel orders start at 50 grams. Message us the item name and size on WhatsApp for current rates.</p>
       <div class="index-columns">${groups.join("")}</div>
     </div>
     ${footer(2)}
@@ -256,7 +256,7 @@ function productPage(entry) {
   return `<section class="page product">
     ${omMark()}
     <div class="page-body">
-      <p class="product-category">${escapeHtml(CATEGORY_META[product.category].name)}</p>
+      <p class="product-category">${escapeHtml(CATEGORY_META[product.category].name)} · ${escapeHtml(productPurity(product))}</p>
       <h1 class="product-title ${product.title.length > LONG_TITLE_LENGTH ? "product-title-long" : ""}">${escapeHtml(product.title)}</h1>
       ${sizesLine(product)}
       <p class="product-description">${escapeHtml(product.description)}</p>

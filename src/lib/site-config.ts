@@ -39,6 +39,9 @@ export const siteConfig = {
     full: "1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur 302003, Rajasthan, India",
   },
 
+  // Worded to follow "open", e.g. "We are open Monday to Saturday, ...".
+  shopHours: "Monday to Saturday, 11 AM to 7:30 PM",
+
   gstNumber: "08ACOPG8093R1ZJ",
 
   // Google Tag Manager container (public ID, safe in client code).
@@ -75,7 +78,5 @@ export function productWhatsappMessage(productTitle: string): string {
   return `Hi, I'm interested in ${productTitle}. Please share sizes, purity, availability and rate.`;
 }
 
-/** Google Maps search link for the shop address. */
-export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "Jadiyon Ka Rasta, Johari Bazar, Jaipur 302003"
-)}`;
+/** The shop on Google Maps (link supplied by the client). */
+export const mapsLink = "https://maps.app.goo.gl/WiLT6ZY88yo4ZwER8";

@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 // "registered business" more convincingly than a tick.
 const facts = [
   { label: "Established", value: siteConfig.foundingYear },
-  { label: "Findings · Chain", value: "925 · 90/92.5" },
+  { label: "Purity", value: "925 · 90/92.5" },
   { label: "Shop", value: "Johari Bazar" },
   { label: "GSTIN", value: siteConfig.gstNumber },
 ];

@@ -64,5 +64,6 @@ Desktop.ini
 # needs the resized copies in public/images/products). Back them up outside git.
 /catalog/photos/
 /images/incoming-*/
+/images/shopPhotos/
 /images/sorted/*/[0-9][0-9]-closeup-*
 /images/sorted/*/[0-9][0-9]-stand-*

@@ -2,6 +2,8 @@
 // 2026-12-22. They chose not to cover delivery charges, payment terms, returns
 // or hallmarking, so don't add answers on those without asking.
 
+import { siteConfig } from "@/lib/site-config";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -26,7 +28,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What purity is your silver?",
     answer:
-      "Our components are 925 sterling silver. Most of our chain designs are 90 purity silver and some are 92.5 (925 sterling), so please confirm the purity of the design you need before you order.",
+      "Our components are 925 sterling silver. All our chain designs come in 90 purity. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order.",
   },
   {
     question: "Is 925 silver the same as 92.5 silver?",
@@ -51,7 +53,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Can I visit your shop?",
     answer:
-      "Yes. We are open Monday to Saturday, 11 AM to 7:30 PM, at 1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur.",
+      `Yes. We are open ${siteConfig.shopHours}, at ${siteConfig.address.line1}, ${siteConfig.address.city}.`,
   },
   {
     question: "Do you give a GST invoice?",

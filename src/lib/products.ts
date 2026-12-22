@@ -20,6 +20,10 @@ export interface Product {
   title: string;
   description: string;
   variants?: ProductVariant[];
+  /** Chains only: every chain comes in 90 purity; set this if it also comes in 92.5 (925). */
+  alsoIn925?: true;
+  /** Chains also made in a diamond cutting version, which comes in 92.5 (925) only. */
+  hasDiamondCutting?: true;
   images: string[];
   alt: string;
 }
@@ -64,7 +68,7 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     guide: {
       heading: "Buying silver chain wholesale",
       paragraphs: [
-        "Most of our chain designs are in 90 purity silver and some in 92.5 (925 sterling). Please confirm the purity of the design you need before you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
+        "All our chain designs come in 90 purity silver. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
         "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
       ],
     },
@@ -223,6 +227,7 @@ export const products: Product[] = [
   {
     id: "ball-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Ball Chain",
     description:
       "Silver ball chain (bead chain), sold by weight, with custom lengths available.",
@@ -241,6 +246,7 @@ export const products: Product[] = [
   {
     id: "adjustable-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Adjustable Chain",
     description:
       "Silver adjustable chain (extension chain) with round links, for an adjustable finished length. Sold by weight.",
@@ -259,24 +265,29 @@ export const products: Product[] = [
   {
     id: "curb-chain",
     category: "chains",
-    title: "Curb Chain",
+    alsoIn925: true,
+    hasDiamondCutting: true,
+    title: "Curb Chain (Also in Diamond Cutting)",
     description:
-      "Silver curb chain with flattened, interlocking links. Sold by weight.",
+      "Silver curb chain with flattened, interlocking links. Also comes in a diamond cutting version. Sold by weight.",
     images: images("chains", "curb-chain", 6),
     alt: "Silver curb chain",
   },
   {
     id: "anchor-chain",
     category: "chains",
-    title: "Anchor Chain",
+    alsoIn925: true,
+    hasDiamondCutting: true,
+    title: "Anchor Chain (Also in Diamond Cutting)",
     description:
-      "Silver anchor chain (cable chain) with classic oval links. Sold by weight.",
+      "Silver anchor chain (cable chain) with classic oval links. Also comes in a diamond cutting version. Sold by weight.",
     images: images("chains", "anchor-chain", 6),
     alt: "Silver anchor chain",
   },
   {
     id: "box-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Box Chain",
     description:
       "Silver box chain with square, interlocking links, in several sizes. Sold by weight.",
@@ -340,6 +351,7 @@ export const products: Product[] = [
   {
     id: "rassa-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Rassa Chain",
     description:
       "Rassa chain (rope chain) in silver with a twisted link. Sold by weight.",
@@ -367,6 +379,7 @@ export const products: Product[] = [
   {
     id: "sitara-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Sitara Chain",
     description:
       "Sitara chain in silver, sold by weight to jewellers and wholesalers.",
@@ -385,6 +398,7 @@ export const products: Product[] = [
   {
     id: "motia-chain",
     category: "chains",
+    alsoIn925: true,
     title: "Motia Chain",
     description:
       "Motia chain in silver with small round links. Sold by weight.",
@@ -407,11 +421,14 @@ export const CATEGORY_LABEL: Record<ProductCategory, string> = {
   chains: "Silver chain",
 };
 
-/** Purity line shown with each product. Most chain designs are 90 purity, some 92.5. */
-export const CATEGORY_PURITY: Record<ProductCategory, string> = {
-  components: "925 sterling silver",
-  chains: "90 or 92.5 purity, confirm when ordering",
-};
+/** Purity line shown with each product, on the site and in the PDF catalogue. */
+export function productPurity(product: Product): string {
+  if (product.category === "components") return "925 sterling silver";
+  if (product.hasDiamondCutting) {
+    return "90 and 92.5 (925) purity, diamond cutting in 92.5 only";
+  }
+  return product.alsoIn925 ? "Available in 90 and 92.5 (925) purity" : "90 purity";
+}
 
 /** One-line size summary for cards, e.g. "3mm · 4mm · 5mm". */
 export function sizeSummary(product: Product): string {

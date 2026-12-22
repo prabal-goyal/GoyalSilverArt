@@ -1,6 +1,7 @@
 import { MapPinIcon } from "lucide-react";
 
 import { ChainSlideshow } from "@/components/home/chain-slideshow";
+import { ShopPhotos } from "@/components/home/shop-photos";
 import { Wrap, sectionPadding } from "@/components/section-heading";
 import { products } from "@/lib/products";
 import { siteConfig } from "@/lib/site-config";
@@ -59,6 +60,9 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
           </address>
         </div>
         <ChainSlideshow />
+      </Wrap>
+      <Wrap>
+        <ShopPhotos headingLevel={Heading === "h1" ? "h2" : "h3"} />
       </Wrap>
     </section>
   );
