@@ -50,7 +50,7 @@ export function SiteHeader() {
         solid ? "border-border bg-background" : "border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-19 w-[min(1240px,100%-40px)] items-center gap-7">
+      <div className="mx-auto flex h-19 w-[min(1240px,100%-40px)] items-center gap-7 max-[359px]:gap-3">
         <Link href="/" className="mr-auto flex items-center" aria-label={`${siteConfig.name}, home`}>
           <Logo />
         </Link>

@@ -25,11 +25,11 @@ export function FaqSection() {
           >
             {faqs.map((faq, index) => (
               <AccordionItem key={faq.question} value={index}>
-                <AccordionTrigger className="py-4.5 text-base leading-[1.45] hover:underline-offset-4">
+                <AccordionTrigger className="py-4.5 text-base leading-[1.45] hover:underline-offset-4 **:data-[slot=accordion-trigger-icon]:mt-1">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="pb-4.5 text-[15px] text-muted-foreground">
-                  <p className="max-w-[68ch]">{faq.answer}</p>
+                  <p>{faq.answer}</p>
                 </AccordionContent>
               </AccordionItem>
             ))}

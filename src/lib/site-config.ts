@@ -40,7 +40,7 @@ export const siteConfig = {
   },
 
   // Worded to follow "open", e.g. "We are open Monday to Saturday, ...".
-  shopHours: "Monday to Saturday, 11 AM to 7:30 PM",
+  shopHours: "Monday to Saturday, 11\u00a0AM to 7:30\u00a0PM",
 
   gstNumber: "08ACOPG8093R1ZJ",
 

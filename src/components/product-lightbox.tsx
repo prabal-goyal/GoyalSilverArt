@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRightIcon, PhoneIcon } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 
+import { ProductContactButtons } from "@/components/product-contact-buttons";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductSpecTable } from "@/components/product-spec-table";
-import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
 import { CATEGORY_LABEL, type Product, productPath, productPurity } from "@/lib/products";
-import { productWhatsappMessage, siteConfig } from "@/lib/site-config";
 
 interface ProductLightboxProps {
   product: Product | null;
@@ -38,8 +36,6 @@ interface ProductLightboxBodyProps {
 }
 
 function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps) {
-  const [mainPhone] = siteConfig.phones;
-
   return (
     <>
       <div className="flex flex-col gap-3 border-b bg-muted p-5 min-[761px]:border-r min-[761px]:border-b-0">
@@ -63,25 +59,7 @@ function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps
           Priced by weight. Send the size and quantity you need and we reply with a quote.
         </p>
 
-        <div className="mt-5.5 flex gap-2.5">
-          <WhatsappCtaButton
-            size="lg"
-            label="WhatsApp us"
-            className="flex-auto px-3"
-            message={productWhatsappMessage(product.title)}
-          />
-          <Button
-            variant="outline"
-            size="lg"
-            className="flex-auto px-3"
-            nativeButton={false}
-            render={<Link href={`tel:${mainPhone.e164}`} aria-label={`Call ${mainPhone.display}`} />}
-          >
-            <PhoneIcon data-icon="inline-start" />
-            {/* No room for the number beside WhatsApp on a phone, where tapping dials it anyway. */}
-            Call<span className="max-[480px]:hidden">{mainPhone.display}</span>
-          </Button>
-        </div>
+        <ProductContactButtons product={product} className="mt-5.5" />
 
         <Link
           href={productPath(product)}

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
@@ -84,7 +85,17 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
                 : "text-[13px] max-[560px]:text-[12px]"
             )}
           >
-            {sizeSummary(product)}
+            {/* Each size stays in one piece, with its dot, when the line wraps. */}
+            {product.variants?.length
+              ? product.variants.map((variant, index, all) => (
+                  <Fragment key={variant.label}>
+                    <span className="whitespace-nowrap">
+                      {variant.label}
+                      {index < all.length - 1 && " ·"}
+                    </span>{" "}
+                  </Fragment>
+                ))
+              : sizeSummary(product)}
           </span>
         </span>
       </Link>

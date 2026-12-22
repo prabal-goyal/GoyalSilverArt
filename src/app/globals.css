@@ -152,6 +152,17 @@
     flex: none;
     background: currentColor;
   }
+  /* Keeps the longest label, "Jewellery Components · 14 products", on one line. */
+  @media (max-width: 480px) {
+    .eyebrow {
+      gap: 0.625rem;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    .eyebrow::before {
+      width: 1.25rem;
+    }
+  }
 
   /* Fade-and-rise on scroll. Only hides content once JS has marked the page
      ready, so crawlers and no-JS visitors always see everything. */

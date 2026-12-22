@@ -22,7 +22,11 @@ export function Hero() {
       <Wrap className="grid items-center gap-14 min-[901px]:grid-cols-[0.92fr_1.08fr]">
         <div data-reveal>
           <p className="eyebrow">
-            Supplier and wholesaler · Johari Bazar, Jaipur
+            <span>
+              Supplier and wholesaler
+              <span className="max-[480px]:hidden"> · </span>
+              <span className="max-[480px]:block">Johari Bazar, Jaipur</span>
+            </span>
           </p>
           <h1 className="mt-3.5 text-[clamp(30px,3.3vw,42px)] leading-[1.14] tracking-[-0.01em] text-balance">
             925 sterling silver findings and silver chains, wholesale from Jaipur

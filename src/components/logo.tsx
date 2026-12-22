@@ -32,7 +32,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-3 text-foreground", className)}>
       <LogoMark className="size-10.5" />
-      <span className="font-serif text-[15px] font-medium tracking-[0.2em] whitespace-nowrap uppercase">
+      <span className="font-serif text-[15px] font-medium tracking-[0.2em] whitespace-nowrap max-[359px]:tracking-[0.12em] uppercase">
         {siteConfig.name}
       </span>
     </span>

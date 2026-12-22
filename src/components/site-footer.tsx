@@ -62,7 +62,9 @@ export function SiteFooter() {
 
         <div className="mt-11 flex flex-wrap justify-between gap-2.5 border-t pt-5.5 text-sm text-muted-foreground">
           <span>
-            &copy; {year} {siteConfig.name}, Johari Bazar, Jaipur · GSTIN {siteConfig.gstNumber}
+            &copy; {year} {siteConfig.name}, Johari Bazar, Jaipur
+            <span className="max-[560px]:hidden"> · </span>
+            <span className="max-[560px]:block">GSTIN {siteConfig.gstNumber}</span>
           </span>
           <span>Wholesale and retail · Rates on enquiry</span>
         </div>

@@ -50,15 +50,15 @@ export function ContactSection({
                   {siteConfig.contactName}
                 </small>
                 <span className="flex flex-col gap-0.5 font-semibold">
-                  <span>
+                  <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     <Link href={`tel:${whatsappPhone.e164}`} className="hover:text-ruby">
                       {whatsappPhone.display}
-                    </Link>{" "}
+                    </Link>
                     <Link
                       href={whatsappLink(defaultWhatsappMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-1.5 inline-block rounded-md border border-blush-line bg-card px-1.75 py-px align-[2px] text-xs font-medium text-ruby"
+                      className="rounded-md border border-blush-line bg-card px-1.75 py-px text-xs font-medium text-ruby"
                     >
                       WhatsApp
                     </Link>

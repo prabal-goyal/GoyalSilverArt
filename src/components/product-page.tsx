@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { PhoneIcon } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PdfCatalogueBanner } from "@/components/home/catalogue-section";
+import { ProductContactButtons } from "@/components/product-contact-buttons";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductGrid } from "@/components/product-grid";
 import { ProductSpecTable } from "@/components/product-spec-table";
 import { SectionHeading, Wrap } from "@/components/section-heading";
-import { Button } from "@/components/ui/button";
-import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
 import {
   CATEGORY_LABEL,
   CATEGORY_META,
@@ -17,7 +15,6 @@ import {
   productPath,
   productPurity,
 } from "@/lib/products";
-import { productWhatsappMessage, siteConfig } from "@/lib/site-config";
 
 const RELATED_PRODUCT_COUNT = 4;
 
@@ -25,7 +22,6 @@ const RELATED_PRODUCT_COUNT = 4;
 export function ProductPage({ product }: { product: Product }) {
   const meta = CATEGORY_META[product.category];
   const related = getRelatedProducts(product, RELATED_PRODUCT_COUNT);
-  const [mainPhone] = siteConfig.phones;
 
   return (
     <section className="pt-32 pb-[clamp(72px,9vw,120px)]">
@@ -64,22 +60,7 @@ export function ProductPage({ product }: { product: Product }) {
               WhatsApp or by phone and we reply with a quote. Parcel orders start at 50 grams.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              <WhatsappCtaButton
-                size="lg"
-                label="Enquire on WhatsApp"
-                message={productWhatsappMessage(product.title)}
-              />
-              <Button
-                variant="outline"
-                size="lg"
-                nativeButton={false}
-                render={<Link href={`tel:${mainPhone.e164}`} />}
-              >
-                <PhoneIcon data-icon="inline-start" />
-                Call {mainPhone.display}
-              </Button>
-            </div>
+            <ProductContactButtons product={product} className="mt-6 max-w-md" />
             <p className="mt-4 text-[15px] text-muted-foreground">
               Prefer email?{" "}
               <Link

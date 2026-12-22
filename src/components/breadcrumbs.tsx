@@ -21,7 +21,6 @@ export function Breadcrumbs({ trail }: BreadcrumbsProps) {
             const isCurrent = index === items.length - 1;
             return (
               <li key={path} className="flex items-center gap-2">
-                {index > 0 && <span aria-hidden="true">/</span>}
                 {isCurrent ? (
                   <span aria-current="page" className="font-medium text-foreground">
                     {name}
@@ -31,6 +30,7 @@ export function Breadcrumbs({ trail }: BreadcrumbsProps) {
                     {name}
                   </Link>
                 )}
+                {!isCurrent && <span aria-hidden="true">/</span>}
               </li>
             );
           })}

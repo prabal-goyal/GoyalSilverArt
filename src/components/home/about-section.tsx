@@ -39,7 +39,7 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
           </p>
           <dl className="mt-8 grid grid-cols-3 gap-4.5 border-t pt-6.5">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col-reverse">
+              <div key={fact.label} className="flex flex-col-reverse justify-end">
                 <dt className="text-sm text-muted-foreground">{fact.label}</dt>
                 <dd className="font-serif text-3xl leading-none font-medium text-ruby">
                   {fact.value}

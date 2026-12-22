@@ -48,9 +48,9 @@ export function HowToOrder({ headingLevel: Heading = "h2", className }: HowToOrd
           )}
         </div>
 
-        <ol className="relative m-0 list-none p-0 before:absolute before:top-3 before:bottom-3 before:left-5.75 before:w-0.5 before:bg-border before:content-['']">
+        <ol className="relative m-0 list-none p-0">
           {steps.map((step, index) => (
-            <li key={step.title} data-reveal className="group relative pb-10 pl-19.5 last:pb-0">
+            <li key={step.title} data-reveal className="group relative pb-10 pl-19.5 not-last:before:absolute not-last:before:inset-y-0 not-last:before:left-5.75 not-last:before:w-0.5 not-last:before:bg-border last:pb-0">
               <span className="absolute top-0 left-0 grid size-12 place-items-center rounded-full border border-line-strong bg-card font-serif text-[19px] font-semibold text-ruby transition-colors duration-500 group-[.is-in]:border-ruby group-[.is-in]:bg-ruby group-[.is-in]:text-white">
                 {index + 1}
               </span>
