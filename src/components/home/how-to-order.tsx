@@ -11,7 +11,10 @@ const steps = [
   },
   { title: "Receive a quote", text: "We confirm what is available and quote by weight." },
   { title: "Confirm the order", text: "Approve the quote and we prepare your goods." },
-  { title: "Dispatch with GST invoice", text: "Packed and sent to you anywhere in India." },
+  {
+    title: "Dispatch by courier",
+    text: "Parcels reach most places in India. We check with the logistics company and confirm delivery to your location when you enquire.",
+  },
 ];
 
 /** Sticky title beside a vertical timeline; each step's number fills in as it scrolls into view. */

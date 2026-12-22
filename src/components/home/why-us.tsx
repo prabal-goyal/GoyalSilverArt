@@ -9,7 +9,7 @@ const reasons = [
   },
   {
     title: "Weight-based rates",
-    text: "Quotes by weight, with pieces-per-gram listed where it matters.",
+    text: "Labour charge plus the silver price at the time of purchase.",
     icon: <path d="M6 32h28M10 32V18M20 32V10M30 32V22" />,
   },
   {
@@ -24,7 +24,7 @@ const reasons = [
   },
   {
     title: "Pan-India supply",
-    text: "Bulk orders for buyers across India, with a GST invoice.",
+    text: "Parcels sent by courier to most places in India, confirmed when you enquire.",
     icon: (
       <>
         <path d="M4 12h20v16H4zM24 18h7l5 5v5H24z" strokeLinejoin="round" />

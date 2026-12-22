@@ -32,7 +32,7 @@ export function Collections() {
         <SectionHeading
           eyebrow="Collections"
           title="Silver jewellery components and chain"
-          lede="Two product lines, one standard of silver: findings to finish a piece and chain to hang it on, sold wholesale."
+          lede="Two product lines: 925 findings to finish a piece, and chain in 90 and 92.5 purity to hang it on."
         >
           <Button variant="outline" nativeButton={false} render={<Link href="/#catalogue" />}>
             See all {products.length} products

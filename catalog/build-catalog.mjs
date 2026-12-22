@@ -22,7 +22,13 @@ import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 import { frameCloseup } from "../scripts/lib/product-crop.mjs";
-import { CATEGORY_META, productPurity, products } from "../src/lib/products.ts";
+import {
+  CATEGORY_META,
+  LARGER_SIZES_NOTE,
+  hasLargerSizesOnOrder,
+  productPurity,
+  products,
+} from "../src/lib/products.ts";
 import { ganeshSvg, jharokhaArchSvg, butiBorderSvg } from "./ornaments.mjs";
 
 const REPO_ROOT = resolve(import.meta.dirname, "..");
@@ -174,14 +180,16 @@ async function prepareLogo() {
 }
 
 function sizesLine(product) {
-  if (!product.variants?.length) return "";
-  const chips = product.variants
+  const types = product.types
+    ? `<li><span class="size">Types</span><span class="spec">${escapeHtml(product.types.join(", "))}</span></li>`
+    : "";
+  const chips = (product.variants ?? [])
     .map((variant) => {
       const spec = variant.spec ? `<span class="spec">${escapeHtml(variant.spec)}</span>` : "";
       return `<li><span class="size">${escapeHtml(variant.label)}</span>${spec}</li>`;
     })
     .join("");
-  return `<ul class="sizes">${chips}</ul>`;
+  return types || chips ? `<ul class="sizes">${types}${chips}</ul>` : "";
 }
 
 function omMark() {
@@ -259,7 +267,7 @@ function productPage(entry) {
       <p class="product-category">${escapeHtml(CATEGORY_META[product.category].name)} · ${escapeHtml(productPurity(product))}</p>
       <h1 class="product-title ${product.title.length > LONG_TITLE_LENGTH ? "product-title-long" : ""}">${escapeHtml(product.title)}</h1>
       ${sizesLine(product)}
-      <p class="product-description">${escapeHtml(product.description)}</p>
+      <p class="product-description">${escapeHtml(product.description)}${hasLargerSizesOnOrder(product) ? ` ${LARGER_SIZES_NOTE}` : ""}</p>
       <img class="hero ${thumbs.length ? "" : "hero-solo"}" src="${hero}" alt="${alt}">
       ${thumbRow}
     </div>

@@ -19,6 +19,8 @@ export interface Product {
   category: ProductCategory;
   title: string;
   description: string;
+  /** Kinds the item comes in, e.g. open and soldered jump rings. */
+  types?: string[];
   variants?: ProductVariant[];
   /** Chains only: every chain comes in 90 purity; set this if it also comes in 92.5 (925). */
   alsoIn925?: true;
@@ -53,8 +55,8 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     guide: {
       heading: "Buying 925 silver findings wholesale",
       paragraphs: [
-        "Every component on this page is 925 sterling silver and is sold by weight. Where it matters we list pieces per gram, so you can work out how many pieces a given weight gives you: 3mm seamless balls, for example, run from about 15 to 32 pieces per gram depending on the variant.",
-        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the item, size and quantity on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
+        "Every component on this page is 925 sterling silver and is sold by weight. For seamless balls we list pieces per gram, so you can work out how many pieces a given weight gives you: 3mm balls, for example, come to 31-32 pieces per gram.",
+        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the item, size and quantity on WhatsApp and we reply with a quote.",
       ],
     },
   },
@@ -69,7 +71,7 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
       heading: "Buying silver chain wholesale",
       paragraphs: [
         "All our chain designs come in 90 purity silver. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
-        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
+        "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote.",
       ],
     },
   },
@@ -92,9 +94,9 @@ export const products: Product[] = [
     description:
       "925 sterling silver seamless balls with a through-hole, for stringing, chain making and jewellery assembly. Sold by weight.",
     variants: [
-      { label: "3mm", spec: "~31-32 / ~26 / ~15-16 pcs per gram" },
-      { label: "4mm", spec: "~10 / ~9 pcs per gram" },
-      { label: "5mm", spec: "~5 / ~3-4 pcs per gram" },
+      { label: "3mm", spec: "31-32 pcs per gram" },
+      { label: "4mm", spec: "10 pcs per gram" },
+      { label: "5mm", spec: "5 pcs per gram" },
     ],
     images: images("components", "seamless-ball", 3),
     alt: "925 sterling silver seamless balls",
@@ -134,16 +136,17 @@ export const products: Product[] = [
     title: "Bombay Screw",
     description:
       "925 sterling silver Bombay screws: threaded ear posts with a screw-on back and clear disc, for stud earrings.",
+    variants: [{ label: "5mm – 9.5mm", spec: "In 0.5mm steps" }],
     images: images("components", "bombay-screw", 3),
     alt: "925 sterling silver Bombay screw ear posts with screw-on backs",
   },
   {
     id: "mogra-wire",
     category: "components",
-    title: "Mogra Wire",
+    title: "Mogra Wire (Dot Wire)",
     description:
       "925 sterling silver mogra wire: cut wire with a ball end, sold in bundles for mogra flower jewellery.",
-    variants: [{ label: "28-30 gauge", spec: "2.5\" length" }],
+    variants: [{ label: "28 gauge" }, { label: "30 gauge" }],
     images: images("components", "mogra-wire", 2),
     alt: "925 sterling silver mogra wire bundles",
   },
@@ -162,6 +165,7 @@ export const products: Product[] = [
     title: "Rudraksh Cap",
     description:
       "925 sterling silver rudraksh caps: flower-shaped bead caps that sit over rudraksha beads.",
+    types: ["Simple", "Jaali Wala"],
     variants: [{ label: "4mm – 8mm" }],
     images: images("components", "rudraksh-cap", 4),
     alt: "925 sterling silver flower-shaped rudraksh caps",
@@ -171,8 +175,9 @@ export const products: Product[] = [
     category: "components",
     title: "Jump Ring",
     description:
-      "Open 925 sterling silver jump rings for linking chain, clasps and findings.",
-    variants: [{ label: "3mm – 8mm" }],
+      "925 sterling silver jump rings, open or soldered, for linking chain, clasps and findings.",
+    types: ["Open", "Soldered"],
+    variants: [{ label: "4mm" }, { label: "5mm" }, { label: "6mm" }],
     images: images("components", "jump-ring", 2),
     alt: "925 sterling silver jump rings",
   },
@@ -182,7 +187,7 @@ export const products: Product[] = [
     title: "Ashtpelu",
     description:
       "Ashtpelu: faceted, octagonal-cut 925 sterling silver beads for stringing and bead jewellery.",
-    variants: [{ label: "4mm" }, { label: "6mm" }],
+    variants: [{ label: "2mm – 4mm" }],
     images: images("components", "ashtpelu", 2),
     alt: "925 sterling silver faceted octagonal ashtpelu beads",
   },
@@ -192,6 +197,7 @@ export const products: Product[] = [
     title: "Fourpehlu",
     description:
       "Fourpehlu: four-sided cut 925 sterling silver beads for stringing and bead jewellery.",
+    variants: [{ label: "2mm – 4mm" }],
     images: images("components", "fourpehlu", 2),
     alt: "925 sterling silver four-sided fourpehlu beads",
   },
@@ -201,6 +207,7 @@ export const products: Product[] = [
     title: "Fish Lock (Imported)",
     description:
       "Imported fish lock clasps in 925 sterling silver, for finishing chains and necklaces.",
+    variants: [{ label: "8mm" }, { label: "10mm" }, { label: "12mm" }],
     images: images("components", "fish-lock", 3),
     alt: "925 sterling silver imported fish lock clasps",
   },
@@ -210,6 +217,7 @@ export const products: Product[] = [
     title: "Lobster Lock",
     description:
       "925 sterling silver lobster locks (lobster claw clasps) for finishing chains, necklaces and bracelets.",
+    variants: [{ label: "8mm" }, { label: "10mm" }, { label: "12mm" }],
     images: images("components", "lobster-lock", 3),
     alt: "925 sterling silver lobster lock clasps",
   },
@@ -219,6 +227,7 @@ export const products: Product[] = [
     title: "Spring Lock",
     description:
       "925 sterling silver spring locks (spring ring clasps) for finishing chains and bracelets.",
+    variants: [{ label: "5mm" }, { label: "5.5mm" }, { label: "6mm" }, { label: "7mm" }],
     images: images("components", "spring-lock", 4),
     alt: "925 sterling silver spring ring clasps",
   },
@@ -231,6 +240,12 @@ export const products: Product[] = [
     title: "Ball Chain",
     description:
       "Silver ball chain (bead chain), sold by weight, with custom lengths available.",
+    variants: [
+      { label: "4mm", spec: "Ball size" },
+      { label: "5mm", spec: "Ball size" },
+      { label: "6mm", spec: "Ball size" },
+      { label: "7mm", spec: "Ball size" },
+    ],
     images: images("chains", "ball-chain", 3),
     alt: "Silver ball chain",
   },
@@ -240,6 +255,12 @@ export const products: Product[] = [
     title: "Mangal Sootra Chain (MS Chain)",
     description:
       "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Sold by weight.",
+    variants: [
+      { label: "2mm", spec: "Black stone size" },
+      { label: "2.3mm", spec: "Black stone size" },
+      { label: "2.7mm", spec: "Black stone size" },
+      { label: "3mm", spec: "Black stone size" },
+    ],
     images: images("chains", "mangal-sootra-chain", 2),
     alt: "Silver mangal sootra chain with black beads",
   },
@@ -259,6 +280,7 @@ export const products: Product[] = [
     title: "Snake Chain",
     description:
       "Smooth, flexible silver snake chain in round and flat profiles. Sold by weight.",
+    types: ["Round", "Flat"],
     images: images("chains", "snake-chain", 2),
     alt: "Silver snake chain",
   },
@@ -290,7 +312,7 @@ export const products: Product[] = [
     alsoIn925: true,
     title: "Box Chain",
     description:
-      "Silver box chain with square, interlocking links, in several sizes. Sold by weight.",
+      "Silver box chain with square, interlocking links. Sold by weight.",
     images: images("chains", "box-chain", 8),
     alt: "Silver box chain",
   },
@@ -435,6 +457,16 @@ export function sizeSummary(product: Product): string {
   if (!product.variants?.length) return "Sizes on enquiry";
   return product.variants.map((variant) => variant.label).join(" · ");
 }
+
+/**
+ * Larger sizes can be made on order for anything measured in mm. Wire is left
+ * out because a larger gauge number means a thinner wire.
+ */
+export function hasLargerSizesOnOrder(product: Product): boolean {
+  return product.variants?.some((variant) => variant.label.endsWith("mm")) ?? false;
+}
+
+export const LARGER_SIZES_NOTE = "Larger sizes available on order.";
 
 /** Products in the given id order; unknown ids fail loudly so a typo is caught at build time. */
 export function getProductsByIds(ids: readonly string[]): Product[] {

@@ -1,6 +1,6 @@
 // FAQ shown on the home and contact pages. Answers confirmed by the client on
-// 2026-12-22. They chose not to cover delivery charges, payment terms, returns
-// or hallmarking, so don't add answers on those without asking.
+// 2026-12-22. They chose not to cover delivery charges, payment terms, returns,
+// hallmarking or GST invoices, so don't add answers on those without asking.
 
 import { siteConfig } from "@/lib/site-config";
 
@@ -48,16 +48,11 @@ export const faqs: FaqItem[] = [
   {
     question: "Can I ask for a custom size or design?",
     answer:
-      "Yes, depending on availability. Share your specification or a photo and we will tell you what is possible.",
+      "Yes, depending on availability. Larger sizes can be made on order, but we cannot make sizes smaller than the ones listed. Share your specification or a photo and we will tell you what is possible.",
   },
   {
     question: "Can I visit your shop?",
     answer:
       `Yes. We are open ${siteConfig.shopHours}, at ${siteConfig.address.line1}, ${siteConfig.address.city}.`,
-  },
-  {
-    question: "Do you give a GST invoice?",
-    answer:
-      "Yes. Every order is billed with a GST invoice.",
   },
 ];

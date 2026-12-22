@@ -19,27 +19,29 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 
 **Jewellery Components** (14):
 
-1. Seamless Ball — 3mm (~31-32 pcs/gm, ~26 pcs/gm, ~15-16 pcs/gm variants), 4mm (~10 pcs/gm, ~9 pcs/gm), 5mm (~5 pcs/gm, ~3-4 pcs/gm)
+(Sizes re-confirmed by the client 2026-12-22. Larger mm sizes can be made on order for all items, smaller ones cannot.)
+
+1. Seamless Ball — 3mm (31-32 pcs/gm), 4mm (10 pcs/gm), 5mm (5 pcs/gm)
 2. Ear Post — 11mm, 13mm
 3. Ear Hook (Rawa/Spring)
 4. Ear Push — 4mm to 8mm
-5. Mogra Wire — 28-30 gauge
-6. Rudraksh Cap — 4mm to 8mm
-7. Jump Ring — 3mm to 8mm
-8. Ashtpelu — faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
-9. Fourpehlu (added 2026-12-19)
-10. Fish Lock (Imported) (added 2026-12-19)
-11. Lobster Lock (added 2026-12-19)
-12. Spring Lock (added 2026-12-19)
-13. Silver Wire (client calls it "Wire"; added 2026-12-22, gauges to come)
-14. Bombay Screw (added 2026-12-22, sizes to come)
+5. Mogra Wire (Dot Wire) — 28 and 30 gauge; length not known
+6. Rudraksh Cap — simple and jaali wala, 4mm to 8mm
+7. Jump Ring — open and soldered, 4/5/6mm
+8. Ashtpelu — 2mm to 4mm, faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
+9. Fourpehlu — 2mm to 4mm (added 2026-12-19)
+10. Fish Lock (Imported) — 8/10/12mm only (added 2026-12-19)
+11. Lobster Lock — 8/10/12mm (added 2026-12-19)
+12. Spring Lock — 5/5.5/6/7mm (added 2026-12-19)
+13. Silver Wire (client calls it "Wire"; added 2026-12-22). **Open question**: client wrote "20, 22, 24, 26, 28, 30 mm", almost certainly gauge; they are confirming with their father. Don't publish until then
+14. Bombay Screw — 5mm to 9.5mm in 0.5mm steps (added 2026-12-22)
 
 **Silver Chain** (19):
 
-1. Ball Chain
-2. Mangal Sootra Chain (MS Chain)
+1. Ball Chain — ball size 4/5/6/7mm
+2. Mangal Sootra Chain (MS Chain) — black stone 2/2.3/2.7/3mm
 3. Adjustable Chain
-4. Snake Chain
+4. Snake Chain — round and flat
 5. Curb Chain (was "Curve Chain"; renamed 2026-12-19 when the client's "Curb guffing" photos confirmed it, id is now `curb-chain`)
 6. Anchor Chain
 7. Box Chain (one item covering the client's Box chain, Box chain 3mm, Box chain 28mtr and Box patta chilai chain photo folders; variant specs to come)
@@ -56,7 +58,7 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 18. TB Gol Chain (client folder said "TB Gol 24mtr"; the 24mtr is a spec, to come)
 19. Motia Chain (client folder said "Motiya"; added 2026-12-22)
 
-Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client's photo batch (`catalog/photos/*.zip`, extracted to `images/incoming-2026-12-18/`). **Rule from the client: when one item arrives as several folders for different specifications, it stays one catalog item; the client will supply the specs separately.** Their descriptions are placeholder one-liners and they have no sizes/specs yet. Catalog scope is these 33 products only — photos that don't match one of these get set aside during triage, not cataloged under generic titles.
+Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client's photo batch (`catalog/photos/*.zip`, extracted to `images/incoming-2026-12-18/`). **Rule from the client: when one item arrives as several folders for different specifications, it stays one catalog item; the client will supply the specs separately.** Chain sizes, the metre figures (28mtr/24mtr), "patta chilai" and "oval" stay off the site until the client works out how to standardise chain sizes (2026-12-22). Catalog scope is these 33 products only — photos that don't match one of these get set aside during triage, not cataloged under generic titles.
 
 ### Confirmed business info
 
@@ -70,7 +72,7 @@ Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client'
 - **Purity** (confirmed 2026-12-22): components are 925 sterling. Every chain comes in 90 purity; Anchor, Adjustable, Motia, Rassa, Box, Curb, Sitara and Ball Chain are **also** available in 92.5 (925). The diamond cutting versions of Anchor and Curb Chain are 92.5 (925) **only**, never 90 (`hasDiamondCutting`). Set per product with `alsoIn925` in `products.ts`, shown through `productPurity()`. Never call the other chains "925" or "sterling" in copy (product text, alts, titles, PDF catalogue).
 - **Diamond cutting** (2026-12-22): Anchor and Curb Chain also come in a diamond cutting version. Client wants one product each, with the normal name plus "(Also in Diamond Cutting)", not separate products. Don't call the normal version "plain".
 - **Social**: IndiaMART listing only, no other social profiles to link
-- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders, less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns or hallmarking.
+- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders, less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns, hallmarking or GST invoices (don't promise an invoice; buyers confirm on enquiry). Delivery: most places in India, subject to the logistics company, confirmed on enquiry, so never promise "anywhere in India". Custom lengths of chain are available.
 - **About copy (raw)**: established 2024; works with multiple clients across India; GST-registered; wholesale supplier.
 - **Product descriptions**: placeholder one-liners for v1 (not full per-product copy)
 

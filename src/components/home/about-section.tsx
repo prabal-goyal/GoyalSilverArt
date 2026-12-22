@@ -30,8 +30,7 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
           </Heading>
           <p className="mt-5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             {siteConfig.name} was established in {siteConfig.foundingYear} by{" "}
-            {siteConfig.contactName} in Johari Bazar, the street Jaipur&apos;s jewellers have
-            traded on for generations.
+            {siteConfig.contactName}. Our shop is in Johari Bazar, Jaipur.
           </p>
           <p className="mt-3.5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             We supply manufacturers, wholesalers, retailers and workshops in bulk, with honest

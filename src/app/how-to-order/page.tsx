@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = pageMetadata({
   title: "How to Order 925 Silver Findings Wholesale",
   description:
-    "How to order 925 silver findings and silver chain wholesale from Jaipur: what to send, pricing by weight, GST invoice and delivery across India.",
+    "How to order 925 silver findings and silver chain wholesale from Jaipur: what to send, how rates are worked out and how parcels are sent.",
   path: "/how-to-order",
 });
 
@@ -50,9 +50,9 @@ export default function HowToOrderPage() {
             <div>
               <h2 className="text-[clamp(22px,2.2vw,26px)]">How pricing works</h2>
               <p className="mt-4 text-[15.5px] text-muted-foreground">
-                Everything is priced by weight, so we quote once we know the item, size, quantity
-                and, for chains, the purity (92.5 or 90). For small components we list pieces per
-                gram, so you can work out how many pieces a given weight gives you. See the{" "}
+                The rate is the labour charge for the item plus the silver price at the time of
+                purchase. We quote once we know the item, size, quantity and, for chains, the purity
+                (92.5 or 90). See the{" "}
                 <Link href="/components" className="font-medium text-ruby underline-offset-4 hover:underline">
                   components
                 </Link>{" "}
@@ -60,7 +60,7 @@ export default function HowToOrderPage() {
                 <Link href="/chains" className="font-medium text-ruby underline-offset-4 hover:underline">
                   silver chain
                 </Link>{" "}
-                catalogues for sizes.
+                catalogues for the full range.
               </p>
             </div>
 
@@ -69,8 +69,8 @@ export default function HowToOrderPage() {
               <p className="mt-4 text-[15.5px] text-muted-foreground">
                 Jewellery manufacturers, wholesalers, retailers and workshops across India, and
                 individual customers too. Parcel orders start at 50 grams; you can buy less at our
-                Johari Bazar shop. Every order is billed with a GST invoice (GSTIN{" "}
-                <span className="font-mono text-[14px]">{siteConfig.gstNumber}</span>). Prefer
+                Johari Bazar shop. Our GSTIN is{" "}
+                <span className="font-mono text-[14px]">{siteConfig.gstNumber}</span>. Prefer
                 email to WhatsApp?{" "}
                 <Link href="/contact" className="font-medium text-ruby underline-offset-4 hover:underline">
                   Send an enquiry form

@@ -1,10 +1,18 @@
-import type { Product } from "@/lib/products";
+import { LARGER_SIZES_NOTE, type Product, hasLargerSizesOnOrder } from "@/lib/products";
 
-/** Sizes and per-size specs (e.g. pieces per gram), or a "shared on enquiry" row when none are known yet. */
+/** Types, sizes and per-size specs (e.g. pieces per gram), or a "shared on enquiry" row when none are known yet. */
 export function ProductSpecTable({ product }: { product: Product }) {
   return (
     <table className="my-5.5 w-full border-collapse text-[15px]">
       <tbody>
+        {product.types ? (
+          <tr className="border-b">
+            <th scope="row" className="w-[38%] py-2.75 pr-3 text-left align-top font-semibold">
+              Types
+            </th>
+            <td className="py-2.75 text-muted-foreground">{product.types.join(", ")}</td>
+          </tr>
+        ) : null}
         {product.variants && product.variants.length > 0 ? (
           product.variants.map((variant) => (
             <tr key={variant.label} className="border-b">
@@ -28,6 +36,13 @@ export function ProductSpecTable({ product }: { product: Product }) {
             <td className="py-2.75 text-muted-foreground">Shared on enquiry</td>
           </tr>
         )}
+        {hasLargerSizesOnOrder(product) ? (
+          <tr>
+            <td colSpan={2} className="py-2.75 text-muted-foreground">
+              {LARGER_SIZES_NOTE}
+            </td>
+          </tr>
+        ) : null}
       </tbody>
     </table>
   );

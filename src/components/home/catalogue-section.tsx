@@ -34,7 +34,7 @@ export function CatalogueSection() {
         <SectionHeading
           eyebrow="Catalogue"
           title={`Full catalogue: ${products.length.toString()} silver findings and chains`}
-          lede="Tap a product for sizes and more photos. Rates are shared on enquiry."
+          lede="Tap a product for details and more photos. Rates are shared on enquiry."
         />
         <Catalogue products={products} />
         <PdfCatalogueBanner />
@@ -52,7 +52,7 @@ export function PdfCatalogueBanner() {
       <div>
         <h3 className="text-[23px]">Want the PDF catalogue?</h3>
         <p className="mt-1 text-[#f4dce3]">
-          Photos and sizes for every product, sent to your WhatsApp.
+          Photos of every product, sent to your WhatsApp.
         </p>
       </div>
       <WhatsappCtaButton

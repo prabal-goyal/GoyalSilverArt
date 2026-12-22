@@ -67,9 +67,11 @@ export function productPageMetadata(product: Product): Metadata {
   const sizes = product.variants?.length ? ` Sizes: ${sizeSummary(product)}.` : "";
   const base = `${product.description}${sizes}`;
   const withTail = `${base} Wholesale from Jaipur.`;
+  // "Silver Wire" already starts with the word the title adds.
+  const name = product.title.replace(/^Silver /, "");
   return pageMetadata({
     // Every chain comes in 90 purity and only some also in 925, so only components carry "925" in the title.
-    title: `${product.category === "components" ? "925 " : ""}Silver ${product.title} Wholesale`,
+    title: `${product.category === "components" ? "925 " : ""}Silver ${name} Wholesale`,
     description: withTail.length <= MAX_DESCRIPTION_LENGTH ? withTail : base,
     path: productPath(product),
   });
