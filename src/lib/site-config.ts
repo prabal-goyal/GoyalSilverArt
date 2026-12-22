@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "925 Silver Findings and Chain, Wholesale from Jaipur",
   // Kept under ~155 characters so Google shows it whole in search results.
   description:
-    "925 sterling silver findings, jewellery components and chain, made and sold wholesale from Johari Bazar, Jaipur. B2B only, GST invoice, pan-India supply.",
+    "925 silver findings and jewellery components, plus silver chain, made and sold wholesale from Johari Bazar, Jaipur. B2B only, GST invoice, pan-India supply.",
   foundingYear: "2024",
   url: "https://www.goyalsilverart.in",
 
@@ -68,11 +68,11 @@ export function whatsappLink(message?: string): string {
 
 /** Default prefilled message for generic (non-product) WhatsApp CTAs. */
 export const defaultWhatsappMessage =
-  "Hi, I'm interested in your 925 silver jewellery components and chains. Please share details.";
+  "Hi, I'm interested in your silver jewellery components and chains. Please share details.";
 
 /** Prefilled WhatsApp message for one product. */
 export function productWhatsappMessage(productTitle: string): string {
-  return `Hi, I'm interested in ${productTitle} (925 silver). Please share sizes, availability and rate.`;
+  return `Hi, I'm interested in ${productTitle}. Please share sizes, purity, availability and rate.`;
 }
 
 /** Google Maps search link for the shop address. */

@@ -51,9 +51,9 @@ export default function HowToOrderPage() {
             <div>
               <h2 className="text-[clamp(22px,2.2vw,26px)]">How pricing works</h2>
               <p className="mt-4 text-[15.5px] text-muted-foreground">
-                Everything is 925 sterling silver and priced by weight, so we quote once we know
-                the item, size and quantity. For small components we list pieces per gram, so you
-                can work out how many pieces a given weight gives you. See the{" "}
+                Everything is priced by weight, so we quote once we know the item, size, quantity
+                and, for chains, the purity (92.5 or 90). For small components we list pieces per
+                gram, so you can work out how many pieces a given weight gives you. See the{" "}
                 <Link href="/components" className="font-medium text-ruby underline-offset-4 hover:underline">
                   components
                 </Link>{" "}

@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 // "registered business" more convincingly than a tick.
 const facts = [
   { label: "Established", value: siteConfig.foundingYear },
-  { label: "Purity", value: "925 sterling" },
+  { label: "Purity", value: "925 · 90" },
   { label: "Workshop", value: "Johari Bazar" },
   { label: "GSTIN", value: siteConfig.gstNumber },
 ];
@@ -25,11 +25,11 @@ export function Hero() {
             Manufacturer and wholesaler · Johari Bazar, Jaipur
           </p>
           <h1 className="mt-3.5 text-[clamp(30px,3.3vw,42px)] leading-[1.14] tracking-[-0.01em] text-balance">
-            925 silver findings and chains, wholesale from Jaipur
+            925 silver findings and silver chains, wholesale from Jaipur
           </h1>
           <p className="mt-6 mb-8.5 max-w-[60ch] text-base text-muted-foreground">
-            Goyal Silver Art manufactures 925 sterling silver findings, jewellery components and
-            silver chain, and supplies them wholesale to jewellers, retailers and workshops across
+            Goyal Silver Art manufactures 925 sterling silver findings and jewellery components,
+            and silver chain in 90 and 92.5 purity, and supplies them wholesale to jewellers, retailers and workshops across
             India. Priced by weight, quoted on WhatsApp.
           </p>
           <div className="flex flex-wrap gap-3">

@@ -17,11 +17,11 @@ const collections = [
   },
   {
     href: "/chains",
-    title: "Sterling silver chain",
+    title: "Silver chain",
     text: "Ball, figaro, box, snake, curb, anchor, rassa and more, sold by weight.",
     countLabel: `${getProductsByCategory("chains").length.toString()} designs`,
     image: "/images/showcase/fox-chain.webp",
-    alt: "925 silver fox chains on a display bust",
+    alt: "Silver fox chains on a display bust",
   },
 ];
 

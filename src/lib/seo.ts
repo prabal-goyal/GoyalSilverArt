@@ -63,7 +63,8 @@ export function pageMetadata({
 export function productPageMetadata(product: Product): Metadata {
   const sizes = product.variants?.length ? ` Sizes: ${sizeSummary(product)}.` : "";
   return pageMetadata({
-    title: `925 Silver ${product.title} Wholesale`,
+    // Most chain designs are 90 purity, so only components carry "925" in the title.
+    title: `${product.category === "components" ? "925 " : ""}Silver ${product.title} Wholesale`,
     description: `${product.description}${sizes} Supplied wholesale from Jaipur to B2B buyers across India.`,
     path: productPath(product),
   });

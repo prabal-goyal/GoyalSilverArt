@@ -23,8 +23,9 @@ export const faqs: FaqItem[] = [
       "Products are priced by weight, in line with the day's silver rate. Send the item, size and quantity on WhatsApp and we reply with a quote.",
   },
   {
-    question: "Is everything 925 sterling silver?",
-    answer: "Yes. All our components and chains are made in 925 sterling silver.",
+    question: "What purity is your silver?",
+    answer:
+      "Our components are 925 sterling silver. Most of our chain designs are 90 purity silver and some are 92.5 (925 sterling), so please confirm the purity of the design you need before you order.",
   },
   {
     question: "Is 925 silver the same as 92.5 silver?",

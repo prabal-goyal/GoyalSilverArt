@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 const reasons = [
   {
-    title: "True sterling",
-    text: "Every component and chain is made in 925 sterling silver.",
+    title: "Clear purity",
+    text: "Components in 925 sterling silver. Chains in 90 or 92.5 purity, confirmed with every order.",
     icon: null,
   },
   {

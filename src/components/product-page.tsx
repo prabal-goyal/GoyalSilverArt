@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
 import {
   CATEGORY_LABEL,
+  CATEGORY_PURITY,
   CATEGORY_META,
   type Product,
   getRelatedProducts,
@@ -47,7 +48,7 @@ export function ProductPage({ product }: { product: Product }) {
 
           <div>
             <p className="text-sm font-medium text-ruby">
-              {CATEGORY_LABEL[product.category]} · 925 sterling silver
+              {CATEGORY_LABEL[product.category]} · {CATEGORY_PURITY[product.category]}
             </p>
             <h1 className="mt-2 mb-4 text-[clamp(28px,2.8vw,36px)] leading-[1.12]">
               {product.title}

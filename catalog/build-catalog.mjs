@@ -206,7 +206,7 @@ function coverPage() {
         <img class="logo" src="logo.png" alt="Goyal Silver Art">
       </div>
       <p class="cover-kicker">Product Catalogue</p>
-      <p class="cover-line">925 Sterling Silver · Jewellery Components &amp; Chains</p>
+      <p class="cover-line">Silver Jewellery Components &amp; Chains</p>
       <p class="cover-sub">Manufacturer &amp; Wholesaler · B2B Only</p>
     </div>
     <div class="cover-details">
@@ -238,7 +238,7 @@ function indexPage(entries) {
     ${omMark()}
     <div class="page-body">
       <h1 class="index-title">Our Items</h1>
-      <p class="index-intro">All items are 925 sterling silver, sold by weight in bulk. Message us the item name and size on WhatsApp for current rates.</p>
+      <p class="index-intro">Components are 925 sterling silver. Most chain designs are 90 purity and some are 92.5, so please confirm purity before you order. Everything is sold by weight in bulk. Message us the item name and size on WhatsApp for current rates.</p>
       <div class="index-columns">${groups.join("")}</div>
     </div>
     ${footer(2)}

@@ -8,7 +8,7 @@ import { ProductSpecTable } from "@/components/product-spec-table";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { WhatsappCtaButton } from "@/components/whatsapp-cta-button";
-import { CATEGORY_LABEL, type Product, productPath } from "@/lib/products";
+import { CATEGORY_LABEL, CATEGORY_PURITY, type Product, productPath } from "@/lib/products";
 import { productWhatsappMessage, siteConfig } from "@/lib/site-config";
 
 interface ProductLightboxProps {
@@ -48,7 +48,7 @@ function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps
 
       <div className="p-6 min-[761px]:overflow-auto min-[761px]:px-8.5 min-[761px]:pt-11 min-[761px]:pb-8.5">
         <p className="text-sm font-medium text-ruby">
-          {CATEGORY_LABEL[product.category]} · 925 sterling silver
+          {CATEGORY_LABEL[product.category]} · {CATEGORY_PURITY[product.category]}
         </p>
         <DialogTitle className="mt-2 mb-3.5 font-serif text-[28px] leading-[1.15] font-medium">
           {product.title}

@@ -40,7 +40,7 @@ export function businessJsonLd() {
     knowsAbout: [
       "925 sterling silver findings",
       "Silver jewellery components",
-      "Sterling silver chain",
+      "Silver chain",
     ],
   };
 }

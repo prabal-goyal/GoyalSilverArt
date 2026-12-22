@@ -60,7 +60,7 @@ export function ChainSlideshow() {
           >
             <Image
               src={`/images/showcase/${slide.image}.webp`}
-              alt={`${slide.name} in 925 silver on a display bust`}
+              alt={`${slide.name} in silver on a display bust`}
               fill
               sizes="(min-width: 861px) 500px, 80vw"
               className="scale-106 object-cover transition-transform duration-6000 ease-out group-[.is-on]:scale-100"

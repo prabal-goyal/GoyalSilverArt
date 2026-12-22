@@ -59,7 +59,7 @@ export function PdfCatalogueBanner() {
         variant="secondary"
         size="lg"
         label="Request the PDF"
-        message="Hi, please send me your PDF catalogue of 925 silver components and chains."
+        message="Hi, please send me your PDF catalogue of silver components and chains."
       />
     </div>
   );

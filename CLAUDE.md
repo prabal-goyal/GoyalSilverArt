@@ -64,6 +64,7 @@ Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client'
 - **Enquiry inbox**: `goyalsilverart@gmail.com` receives enquiry-form emails; the same Gmail owns Search Console, GTM (`GTM-TBMX2QWP`) and GA4 (`G-7FW5PKM1DK`, configured inside GTM)
 - **Address** (updated 2026-12-19 from the client's new business card; replaces the old S7 Bichoon Market, Kishanpole Bazaar address): Goyal Silver Art, 1031, Jadiyon Ka Rasta, Opp. Ghatiwala Complex, Johari Bazar, Jaipur-302003, Rajasthan
 - **GST number**: `08ACOPG8093R1ZJ` — display on About/footer
+- **Purity** (confirmed 2026-12-22): components are 925 sterling; most chain designs are 90 purity and some are 92.5, and buyers must confirm purity before ordering. Never call chains "925" or "sterling" in copy (product text, alts, titles, PDF catalogue); per-category purity lives in `CATEGORY_PURITY` in `products.ts`. Which chains are 92.5 isn't known yet.
 - **Social**: IndiaMART listing only, no other social profiles to link
 - **About copy (raw, to be lightly edited into page prose)**: B2B buyers only; established 2024; works with multiple clients across India; deals in 925 sterling silver; GST-registered; bulk/wholesale; manufacturer and supplier.
 - **Product descriptions**: placeholder one-liners for v1 (not full per-product copy)
