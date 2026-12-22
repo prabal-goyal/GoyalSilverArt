@@ -17,7 +17,7 @@ export function SiteFooter() {
           <div>
             <Logo className="mb-4" />
             <p className="max-w-[60ch] text-[15px] text-muted-foreground">
-              Manufacturer and supplier of 925 sterling silver jewellery components and silver chain.
+              Manufacturer and supplier of 925 sterling silver jewellery components and silver chain in 90 or 92.5 purity.
               B2B and wholesale only.
             </p>
           </div>

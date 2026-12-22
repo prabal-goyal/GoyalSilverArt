@@ -85,6 +85,8 @@ export function ProductPage({ product }: { product: Product }) {
               Prefer email?{" "}
               <Link
                 href={`/contact?product=${product.id}`}
+                // One copy of /contact per product adds nothing for search.
+                rel="nofollow"
                 className="font-semibold text-ruby underline-offset-4 hover:underline"
               >
                 Send an enquiry form

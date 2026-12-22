@@ -37,7 +37,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
+    default: `925 Silver Findings & Silver Chain, Jaipur · ${siteConfig.name}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   category: "Jewellery manufacturing",
   other: { "geo.region": "IN-RJ", "geo.placename": "Jaipur" },
   openGraph: {
-    title: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
+    title: `925 Silver Findings & Silver Chain, Jaipur · ${siteConfig.name}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `925 Silver Findings & Chain Wholesale, Jaipur · ${siteConfig.name}`,
+    title: `925 Silver Findings & Silver Chain, Jaipur · ${siteConfig.name}`,
     description: siteConfig.description,
     images: [ogImage.url],
   },

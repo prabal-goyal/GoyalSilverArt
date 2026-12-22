@@ -10,7 +10,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "About Our Jaipur Silver Findings Workshop",
   description:
-    "Goyal Silver Art is a GST-registered 925 silver findings and chain manufacturer in Johari Bazar, Jaipur, supplying wholesale buyers across India since 2024.",
+    "Goyal Silver Art is a GST-registered manufacturer of 925 silver findings and 90/92.5 silver chain in Johari Bazar, Jaipur. Wholesale to B2B buyers since 2024.",
   path: "/about",
 });
 

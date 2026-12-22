@@ -60,7 +60,7 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     heading: "Silver Chain, Wholesale in 90 and 92.5 Purity",
     metaTitle: "Silver Chain Wholesale, 90 and 92.5 Purity",
     description:
-      "Wholesale silver chain from Jaipur in 90 and 92.5 purity, sold by weight: ball, box, snake, curb, figaro, anchor, rope and mangalsutra chain, plus trade designs.",
+      "Wholesale silver chain from Jaipur in 90 and 92.5 purity, sold by weight: ball, box, snake, curb, figaro, anchor, rope and mangalsutra chain and trade designs.",
     guide: {
       heading: "Buying silver chain wholesale",
       paragraphs: [

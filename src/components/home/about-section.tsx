@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const facts = [
   { value: siteConfig.foundingYear, label: "Established" },
   { value: products.length.toString(), label: "Products" },
-  { value: "925", label: "Sterling silver" },
+  { value: "925", label: "Sterling silver findings" },
 ];
 
 interface AboutSectionProps {
@@ -34,7 +34,7 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
           </p>
           <p className="mt-3.5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             We sell only to businesses: manufacturers, wholesalers and workshops who need
-            consistent 925 silver in bulk, with honest weights and quick replies.
+            consistent silver in bulk, with honest weights and quick replies.
           </p>
           <dl className="mt-8 grid grid-cols-3 gap-4.5 border-t pt-6.5">
             {facts.map((fact) => (

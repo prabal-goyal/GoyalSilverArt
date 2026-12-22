@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = pageMetadata({
   title: "How to Order 925 Silver Findings Wholesale",
   description:
-    "How to order 925 silver findings and chain wholesale from Goyal Silver Art, Jaipur: what to send, how pricing by weight works, GST invoice and delivery across India.",
+    "How to order 925 silver findings and silver chain wholesale from Jaipur: what to send, pricing by weight, GST invoice and delivery across India.",
   path: "/how-to-order",
 });
 

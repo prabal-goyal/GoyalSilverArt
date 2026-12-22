@@ -5,12 +5,12 @@ import { FaqSection } from "@/components/home/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { getProductById } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, contactPageJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact for Wholesale Silver Findings Quotes",
   description:
-    "Get a wholesale quote for 925 silver findings and chain on WhatsApp, phone or email. Goyal Silver Art, Johari Bazar, Jaipur. B2B buyers only.",
+    "Get a wholesale quote for 925 silver findings and silver chain on WhatsApp, phone or email. Goyal Silver Art, Johari Bazar, Jaipur. B2B buyers only.",
   path: "/contact",
 });
 
@@ -25,6 +25,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([["Contact", "/contact"]])} />
+      <JsonLd data={contactPageJsonLd()} />
       <ContactSection headingLevel="h1" initialProduct={product?.title} className="pt-32!" />
       <FaqSection />
     </>

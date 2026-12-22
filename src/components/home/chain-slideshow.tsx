@@ -16,7 +16,7 @@ const slides = [
 
 const SLIDE_INTERVAL_MS = 4500;
 
-/** Arch-framed photo that crossfades through chains on display busts, with loupes and a 925 seal. */
+/** Arch-framed photo that crossfades through chains on display busts, with loupes and a made-in-Jaipur seal. */
 export function ChainSlideshow() {
   const [current, setCurrent] = useState(0);
   // Bumped when a dot is clicked, so the timer restarts from that slide.
@@ -97,12 +97,12 @@ export function ChainSlideshow() {
             <path id="seal-circle" d="M55 55m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0" />
           </defs>
           <text fontSize="9.5" fontWeight="600" letterSpacing="2.2" fill="#8b1538">
-            <textPath href="#seal-circle">STERLING SILVER · MADE IN JAIPUR · </textPath>
+            <textPath href="#seal-circle">SILVER FINDINGS · SILVER CHAIN · </textPath>
           </text>
         </svg>
         <span>
-          <b className="block font-serif text-[32px] leading-none font-medium text-ruby">925</b>
-          purity
+          <b className="block font-serif text-[26px] leading-none font-medium text-ruby">Jaipur</b>
+          made
         </span>
       </div>
 

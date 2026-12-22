@@ -31,7 +31,7 @@ export function Collections() {
       <Wrap>
         <SectionHeading
           eyebrow="Collections"
-          title="925 silver jewellery components and chain"
+          title="Silver jewellery components and chain"
           lede="Two product lines, one standard of silver: findings to finish a piece and chain to hang it on, sold wholesale."
         >
           <Button variant="outline" nativeButton={false} render={<Link href="/#catalogue" />}>

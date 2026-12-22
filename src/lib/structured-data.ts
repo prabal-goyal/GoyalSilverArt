@@ -37,11 +37,29 @@ export function businessJsonLd() {
     },
     areaServed: { "@type": "Country", name: "India" },
     sameAs: [siteConfig.social.indiamart],
+    contactPoint: siteConfig.phones.map((phone, index) => ({
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: phone.e164,
+      // The first number is also the WhatsApp line and the main contact.
+      ...(index === 0 && { email: siteConfig.email }),
+      areaServed: "IN",
+    })),
     knowsAbout: [
       "925 sterling silver findings",
       "Silver jewellery components",
       "Silver chain",
     ],
+  };
+}
+
+export function contactPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    url: `${siteConfig.url}/contact`,
+    name: `Contact ${siteConfig.name}`,
+    about: { "@id": businessId },
   };
 }
 

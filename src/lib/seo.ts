@@ -8,8 +8,11 @@ export const ogImage = {
   url: "/og-image.jpg",
   width: 1200,
   height: 630,
-  alt: `${siteConfig.name}: 925 silver findings and chains, wholesale from Jaipur`,
+  alt: `${siteConfig.name}: 925 silver findings and silver chain, wholesale from Jaipur`,
 };
+
+/** Google cuts descriptions off at roughly this many characters. */
+const MAX_DESCRIPTION_LENGTH = 160;
 
 interface PageMetadataInput {
   title: string;
@@ -62,10 +65,12 @@ export function pageMetadata({
  */
 export function productPageMetadata(product: Product): Metadata {
   const sizes = product.variants?.length ? ` Sizes: ${sizeSummary(product)}.` : "";
+  const base = `${product.description}${sizes}`;
+  const withTail = `${base} Wholesale from Jaipur, B2B only.`;
   return pageMetadata({
     // Most chain designs are 90 purity, so only components carry "925" in the title.
     title: `${product.category === "components" ? "925 " : ""}Silver ${product.title} Wholesale`,
-    description: `${product.description}${sizes} Supplied wholesale from Jaipur to B2B buyers across India.`,
+    description: withTail.length <= MAX_DESCRIPTION_LENGTH ? withTail : base,
     path: productPath(product),
   });
 }
