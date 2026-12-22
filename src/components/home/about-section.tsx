@@ -25,7 +25,7 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
         <div data-reveal>
           <p className="eyebrow">About us</p>
           <Heading className="mt-3.5 text-[clamp(26px,2.6vw,34px)]">
-            A 925 silver findings manufacturer in Johari Bazar, Jaipur
+            A 925 silver findings supplier in Johari Bazar, Jaipur
           </Heading>
           <p className="mt-5 max-w-[60ch] text-[15.5px] text-muted-foreground">
             {siteConfig.name} was established in {siteConfig.foundingYear} by{" "}
@@ -33,8 +33,9 @@ export function AboutSection({ headingLevel: Heading = "h2", className }: AboutS
             traded on for generations.
           </p>
           <p className="mt-3.5 max-w-[60ch] text-[15.5px] text-muted-foreground">
-            We sell only to businesses: manufacturers, wholesalers and workshops who need
-            consistent silver in bulk, with honest weights and quick replies.
+            We supply manufacturers, wholesalers, retailers and workshops in bulk, with honest
+            weights and quick replies. Individual customers are welcome at the shop too, even for a
+            single length of chain.
           </p>
           <dl className="mt-8 grid grid-cols-3 gap-4.5 border-t pt-6.5">
             {facts.map((fact) => (

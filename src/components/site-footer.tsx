@@ -17,8 +17,8 @@ export function SiteFooter() {
           <div>
             <Logo className="mb-4" />
             <p className="max-w-[60ch] text-[15px] text-muted-foreground">
-              Manufacturer and supplier of 925 sterling silver jewellery components and silver chain in 90 or 92.5 purity.
-              B2B and wholesale only.
+              Supplier of 925 sterling silver jewellery components and silver chain in 90 or 92.5 purity.
+              Wholesale and shop sales.
             </p>
           </div>
 
@@ -64,7 +64,7 @@ export function SiteFooter() {
           <span>
             &copy; {year} {siteConfig.name}, Johari Bazar, Jaipur · GSTIN {siteConfig.gstNumber}
           </span>
-          <span>B2B only · Rates on enquiry</span>
+          <span>Wholesale and retail · Rates on enquiry</span>
         </div>
       </div>
     </footer>

@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Wrap, sectionPadding } from "@/components/section-heading";
-import { faqNote, faqs } from "@/lib/faq";
+import { faqs } from "@/lib/faq";
 import { cn } from "@/lib/utils";
 
 export function FaqSection() {
@@ -14,10 +14,9 @@ export function FaqSection() {
       <Wrap className="max-w-215">
         <div data-reveal className="mb-9 text-center">
           <p className="eyebrow">FAQ</p>
-          <h2 className="mt-3 mb-2.5 text-[clamp(26px,2.6vw,34px)]">
+          <h2 className="mt-3 text-[clamp(26px,2.6vw,34px)]">
             Wholesale silver findings: common questions
           </h2>
-          {faqNote ? <p className="text-[13.5px] text-muted-foreground">{faqNote}</p> : null}
         </div>
         <div data-reveal>
           <Accordion

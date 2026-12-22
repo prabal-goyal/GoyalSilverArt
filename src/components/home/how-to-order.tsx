@@ -31,8 +31,8 @@ export function HowToOrder({ headingLevel: Heading = "h2", className }: HowToOrd
             How to order silver findings wholesale
           </Heading>
           <p className="max-w-[60ch] text-[15.5px] text-muted-foreground">
-            Four steps, all on WhatsApp. No accounts, no carts: talk directly to the people who
-            make your silver.
+            Four steps, all on WhatsApp. No accounts, no carts: talk directly to the
+            people at our Johari Bazar shop.
           </p>
           <WhatsappCtaButton size="lg" label="Start an enquiry" className="mt-7" />
           {Heading === "h2" && (

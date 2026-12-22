@@ -82,7 +82,7 @@ export function Catalogue({ products }: { products: Product[] }) {
       <ProductGrid products={products} hiddenIds={hiddenIds} />
       {shown === 0 ? (
         <p className="p-10 text-center text-muted-foreground">
-          Nothing matches. Ask us on WhatsApp, we may still make it.
+          Nothing matches. Ask us on WhatsApp, we may still be able to get it.
         </p>
       ) : null}
     </>

@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Our Jaipur Silver Findings Workshop",
+  title: "About Our Jaipur Silver Findings Shop",
   description:
-    "Goyal Silver Art is a GST-registered manufacturer of 925 silver findings and 90/92.5 silver chain in Johari Bazar, Jaipur. Wholesale to B2B buyers since 2024.",
+    "Goyal Silver Art is a GST-registered supplier of 925 silver findings and 90/92.5 silver chain in Johari Bazar, Jaipur. Wholesale and shop sales since 2024.",
   path: "/about",
 });
 

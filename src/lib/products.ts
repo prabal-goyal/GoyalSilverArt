@@ -64,7 +64,7 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     guide: {
       heading: "Buying silver chain wholesale",
       paragraphs: [
-        "Most of our chain designs are made in 90 purity silver and some in 92.5 (925 sterling). Please confirm the purity of the design you need before you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we make designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
+        "Most of our chain designs are in 90 purity silver and some in 92.5 (925 sterling). Please confirm the purity of the design you need before you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
         "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote. Every order is billed with a GST invoice.",
       ],
     },

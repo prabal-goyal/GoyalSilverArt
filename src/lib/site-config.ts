@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "925 Silver Findings and Silver Chain, Wholesale from Jaipur",
   // Kept under ~155 characters so Google shows it whole in search results.
   description:
-    "925 silver findings and components, plus 90 and 92.5 purity silver chain, made and sold wholesale from Johari Bazar, Jaipur. B2B only, GST invoice.",
+    "925 silver findings and components, plus 90 and 92.5 purity silver chain, sold wholesale from Johari Bazar, Jaipur. Parcels from 50 grams, GST invoice.",
   foundingYear: "2024",
   url: "https://www.goyalsilverart.in",
 

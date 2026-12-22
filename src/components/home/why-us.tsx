@@ -13,8 +13,8 @@ const reasons = [
     icon: <path d="M6 32h28M10 32V18M20 32V10M30 32V22" />,
   },
   {
-    title: "Direct from the maker",
-    text: "Made by our own team in Johari Bazar, so repeat orders match.",
+    title: "Parcel or shop",
+    text: "Parcel orders from 50 grams. Need less? Buy it at our Johari Bazar shop.",
     icon: (
       <>
         <circle cx="20" cy="20" r="14" />

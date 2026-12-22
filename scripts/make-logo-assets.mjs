@@ -69,8 +69,8 @@ const preview = svg(
   ${lockup(64, 64, 0.95)}
   <text x="64" y="300" font-family="${SERIF}" font-size="54" font-weight="700" fill="${INK}">925 silver findings</text>
   <text x="64" y="366" font-family="${SERIF}" font-size="54" font-weight="700" fill="${INK}">and chains, wholesale</text>
-  <text x="64" y="440" font-family="${SANS}" font-size="26" fill="${MUTED}">Manufacturer in Johari Bazar, Jaipur</text>
-  <text x="64" y="480" font-family="${SANS}" font-size="26" fill="${MUTED}">B2B only · GST registered · Pan-India supply</text>
+  <text x="64" y="440" font-family="${SANS}" font-size="26" fill="${MUTED}">Supplier in Johari Bazar, Jaipur</text>
+  <text x="64" y="480" font-family="${SANS}" font-size="26" fill="${MUTED}">Wholesale · GST registered · Pan-India supply</text>
   <rect x="64" y="526" width="280" height="48" rx="10" fill="${RUBY}"/>
   <text x="204" y="557" text-anchor="middle" font-family="${SANS}" font-size="22" font-weight="600" fill="#fff">www.goyalsilverart.in</text>`,
   "#fbfaf8"

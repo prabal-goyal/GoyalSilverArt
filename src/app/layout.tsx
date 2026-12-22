@@ -14,7 +14,7 @@ import { businessJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
 // Serif headings (Source Serif's optical-size axis gives large headings its
 // crisper, higher-contrast display cut), IBM Plex Sans for body text, and
-// Plex Mono for sizes and specs so they read like a manufacturer's spec sheet.
+// Plex Mono for sizes and specs so they read like a trade spec sheet.
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  category: "Jewellery manufacturing",
+  category: "Jewellery",
   other: { "geo.region": "IN-RJ", "geo.placename": "Jaipur" },
   openGraph: {
     title: `925 Silver Findings & Silver Chain, Jaipur · ${siteConfig.name}`,

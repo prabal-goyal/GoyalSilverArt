@@ -16,7 +16,7 @@ const slides = [
 
 const SLIDE_INTERVAL_MS = 4500;
 
-/** Arch-framed photo that crossfades through chains on display busts, with loupes and a made-in-Jaipur seal. */
+/** Arch-framed photo that crossfades through chains on display busts, with loupes and a Johari Bazar seal. */
 export function ChainSlideshow() {
   const [current, setCurrent] = useState(0);
   // Bumped when a dot is clicked, so the timer restarts from that slide.
@@ -102,7 +102,7 @@ export function ChainSlideshow() {
         </svg>
         <span>
           <b className="block font-serif text-[26px] leading-none font-medium text-ruby">Jaipur</b>
-          made
+          Johari Bazar
         </span>
       </div>
 

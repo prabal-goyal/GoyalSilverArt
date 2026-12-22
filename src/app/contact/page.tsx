@@ -10,7 +10,7 @@ import { breadcrumbJsonLd, contactPageJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = pageMetadata({
   title: "Contact for Wholesale Silver Findings Quotes",
   description:
-    "Get a wholesale quote for 925 silver findings and silver chain on WhatsApp, phone or email. Goyal Silver Art, Johari Bazar, Jaipur. B2B buyers only.",
+    "Get a wholesale quote for 925 silver findings and silver chain on WhatsApp, phone or email. Goyal Silver Art, Johari Bazar, Jaipur.",
   path: "/contact",
 });
 

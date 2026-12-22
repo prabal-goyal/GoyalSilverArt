@@ -12,7 +12,7 @@ import { siteConfig } from "@/lib/site-config";
 const facts = [
   { label: "Established", value: siteConfig.foundingYear },
   { label: "Findings · Chain", value: "925 · 90/92.5" },
-  { label: "Workshop", value: "Johari Bazar" },
+  { label: "Shop", value: "Johari Bazar" },
   { label: "GSTIN", value: siteConfig.gstNumber },
 ];
 
@@ -22,15 +22,15 @@ export function Hero() {
       <Wrap className="grid items-center gap-14 min-[901px]:grid-cols-[0.92fr_1.08fr]">
         <div data-reveal>
           <p className="eyebrow">
-            Manufacturer and wholesaler · Johari Bazar, Jaipur
+            Supplier and wholesaler · Johari Bazar, Jaipur
           </p>
           <h1 className="mt-3.5 text-[clamp(30px,3.3vw,42px)] leading-[1.14] tracking-[-0.01em] text-balance">
             925 sterling silver findings and silver chains, wholesale from Jaipur
           </h1>
           <p className="mt-6 mb-8.5 max-w-[60ch] text-base text-muted-foreground">
-            Goyal Silver Art manufactures 925 sterling silver findings and jewellery components,
-            and silver chain in 90 and 92.5 purity, and supplies them wholesale to jewellers, retailers and workshops across
-            India. Priced by weight, quoted on WhatsApp.
+            Goyal Silver Art supplies 925 sterling silver findings and jewellery components, and
+            silver chain in 90 and 92.5 purity, wholesale to jewellers, retailers and workshops
+            across India. Priced by weight, quoted on WhatsApp.
           </p>
           <div className="flex flex-wrap gap-3">
             <WhatsappCtaButton

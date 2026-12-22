@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/how-to-order",
 });
 
-// Only facts the site already states elsewhere: no MOQs, payment terms or
-// lead times until the client confirms them.
+// Only facts the client has confirmed: no payment terms or fixed lead times.
 const enquiryChecklist = [
   "The product name, or a photo if it is a design we do not list",
   "The size you need: diameter in mm, wire gauge or chain thickness",
@@ -68,8 +67,9 @@ export default function HowToOrderPage() {
             <div>
               <h2 className="text-[clamp(22px,2.2vw,26px)]">Who we supply</h2>
               <p className="mt-4 text-[15.5px] text-muted-foreground">
-                Businesses only: jewellery manufacturers, wholesalers, retailers and workshops
-                across India. Every order is billed with a GST invoice (GSTIN{" "}
+                Jewellery manufacturers, wholesalers, retailers and workshops across India, and
+                individual customers too. Parcel orders start at 50 grams; you can buy less at our
+                Johari Bazar shop. Every order is billed with a GST invoice (GSTIN{" "}
                 <span className="font-mono text-[14px]">{siteConfig.gstNumber}</span>). Prefer
                 email to WhatsApp?{" "}
                 <Link href="/contact" className="font-medium text-ruby underline-offset-4 hover:underline">
