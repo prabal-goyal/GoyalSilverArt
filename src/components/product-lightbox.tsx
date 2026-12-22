@@ -63,20 +63,23 @@ function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps
           Priced by weight. Send the size and quantity you need and we reply with a quote.
         </p>
 
-        <div className="mt-5.5 flex flex-wrap gap-2.5">
+        <div className="mt-5.5 flex gap-2.5">
           <WhatsappCtaButton
             size="lg"
-            label="Enquire on WhatsApp"
+            label="WhatsApp us"
+            className="flex-auto px-3"
             message={productWhatsappMessage(product.title)}
           />
           <Button
             variant="outline"
             size="lg"
+            className="flex-auto px-3"
             nativeButton={false}
-            render={<Link href={`tel:${mainPhone.e164}`} />}
+            render={<Link href={`tel:${mainPhone.e164}`} aria-label={`Call ${mainPhone.display}`} />}
           >
             <PhoneIcon data-icon="inline-start" />
-            Call {mainPhone.display}
+            {/* No room for the number beside WhatsApp on a phone, where tapping dials it anyway. */}
+            Call<span className="max-[480px]:hidden">{mainPhone.display}</span>
           </Button>
         </div>
 

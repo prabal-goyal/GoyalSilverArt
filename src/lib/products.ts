@@ -117,6 +117,7 @@ export const products: Product[] = [
     title: "Ear Hook (Rawa/Spring)",
     description:
       "925 sterling silver ear hooks (fish-hook ear wires) with a rawa or spring coil detail, for drop and dangle earrings.",
+    variants: [{ label: "Standard size", spec: "One size only" }],
     images: images("components", "ear-hook-rawa-spring", 3),
     alt: "925 sterling silver ear hooks with spring coil detail",
   },

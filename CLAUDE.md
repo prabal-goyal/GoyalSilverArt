@@ -23,7 +23,7 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 
 1. Seamless Ball — 3mm (31-32 pcs/gm), 4mm (10 pcs/gm), 5mm (5 pcs/gm)
 2. Ear Post — 11mm, 13mm
-3. Ear Hook (Rawa/Spring)
+3. Ear Hook (Rawa/Spring) — one standard size, no custom sizes
 4. Ear Push — 4mm to 8mm
 5. Mogra Wire (Dot Wire) — 28 and 30 gauge; length not known
 6. Rudraksh Cap — simple and jaali wala, 4mm to 8mm
