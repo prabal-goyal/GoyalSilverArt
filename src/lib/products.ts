@@ -125,6 +125,34 @@ export const products: Product[] = [
     alt: "925 sterling silver earring backs",
   },
   {
+    id: "bombay-screw",
+    category: "components",
+    title: "Bombay Screw",
+    description:
+      "925 sterling silver Bombay screws: threaded ear posts with a screw-on back and clear disc, for stud earrings.",
+    images: images("components", "bombay-screw", 3),
+    alt: "925 sterling silver Bombay screw ear posts with screw-on backs",
+  },
+  {
+    id: "mogra-wire",
+    category: "components",
+    title: "Mogra Wire",
+    description:
+      "925 sterling silver mogra wire: cut wire with a ball end, sold in bundles for mogra flower jewellery.",
+    variants: [{ label: "28-30 gauge", spec: "2.5\" length" }],
+    images: images("components", "mogra-wire", 2),
+    alt: "925 sterling silver mogra wire bundles",
+  },
+  {
+    id: "silver-wire",
+    category: "components",
+    title: "Silver Wire",
+    description:
+      "925 sterling silver wire in coils, for jewellery making. Sold by weight.",
+    images: images("components", "silver-wire", 2),
+    alt: "925 sterling silver wire coils",
+  },
+  {
     id: "rudraksh-cap",
     category: "components",
     title: "Rudraksh Cap",
@@ -133,6 +161,16 @@ export const products: Product[] = [
     variants: [{ label: "4mm – 8mm" }],
     images: images("components", "rudraksh-cap", 4),
     alt: "925 sterling silver flower-shaped rudraksh caps",
+  },
+  {
+    id: "jump-ring",
+    category: "components",
+    title: "Jump Ring",
+    description:
+      "Open 925 sterling silver jump rings for linking chain, clasps and findings.",
+    variants: [{ label: "3mm – 8mm" }],
+    images: images("components", "jump-ring", 2),
+    alt: "925 sterling silver jump rings",
   },
   {
     id: "ashtpelu",
@@ -181,28 +219,6 @@ export const products: Product[] = [
     alt: "925 sterling silver spring ring clasps",
   },
 
-  // Not re-photographed in the 2026-12-18 batch: kept last until new photos arrive.
-  {
-    id: "mogra-wire",
-    category: "components",
-    title: "Mogra Wire",
-    description:
-      "925 sterling silver mogra wire: cut wire with a ball end, sold in bundles for mogra flower jewellery.",
-    variants: [{ label: "28-30 gauge", spec: "2.5\" length" }],
-    images: images("components", "mogra-wire", 3),
-    alt: "925 sterling silver mogra wire bundles",
-  },
-  {
-    id: "jump-ring",
-    category: "components",
-    title: "Jump Ring",
-    description:
-      "Open 925 sterling silver jump rings for linking chain, clasps and findings.",
-    variants: [{ label: "3mm – 8mm" }],
-    images: images("components", "jump-ring", 4),
-    alt: "925 sterling silver jump rings",
-  },
-
   // ---- Silver Chain ----
   {
     id: "ball-chain",
@@ -212,6 +228,24 @@ export const products: Product[] = [
       "Silver ball chain (bead chain), sold by weight, with custom lengths available.",
     images: images("chains", "ball-chain", 3),
     alt: "Silver ball chain",
+  },
+  {
+    id: "mangal-sootra-chain",
+    category: "chains",
+    title: "Mangal Sootra Chain (MS Chain)",
+    description:
+      "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Sold by weight.",
+    images: images("chains", "mangal-sootra-chain", 2),
+    alt: "Silver mangal sootra chain with black beads",
+  },
+  {
+    id: "adjustable-chain",
+    category: "chains",
+    title: "Adjustable Chain",
+    description:
+      "Silver adjustable chain (extension chain) with round links, for an adjustable finished length. Sold by weight.",
+    images: images("chains", "adjustable-chain", 2),
+    alt: "Silver adjustable extension chain with round links",
   },
   {
     id: "snake-chain",
@@ -348,24 +382,14 @@ export const products: Product[] = [
     images: images("chains", "tb-gol-chain", 4),
     alt: "Silver TB Gol chain",
   },
-  // Not re-photographed in the 2026-12-18 batch: kept last until new photos arrive.
   {
-    id: "mangal-sootra-chain",
+    id: "motia-chain",
     category: "chains",
-    title: "Mangal Sootra Chain (MS Chain)",
+    title: "Motia Chain",
     description:
-      "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Sold by weight.",
-    images: images("chains", "mangal-sootra-chain", 2),
-    alt: "Silver mangal sootra chain with black beads",
-  },
-  {
-    id: "adjustable-chain",
-    category: "chains",
-    title: "Adjustable Chain",
-    description:
-      "Silver adjustable chain with a sliding bead closure, for an adjustable finished length.",
-    images: images("chains", "adjustable-chain", 2),
-    alt: "Silver adjustable chain with sliding bead closure",
+      "Motia chain in silver with small round links. Sold by weight.",
+    images: images("chains", "motia-chain", 2),
+    alt: "Silver Motia chain with small round links",
   },
 ];
 
@@ -429,8 +453,8 @@ export const CATEGORY_GROUPS: Record<ProductCategory, readonly ProductGroup[]> =
   components: [
     { heading: "Silver beads and balls", ids: ["seamless-ball", "ashtpelu", "fourpehlu"] },
     { heading: "Locks and clasps", ids: ["lobster-lock", "spring-lock", "fish-lock"] },
-    { heading: "Earring findings", ids: ["ear-post", "ear-push", "ear-hook-rawa-spring"] },
-    { heading: "Caps, rings and wire", ids: ["rudraksh-cap", "jump-ring", "mogra-wire"] },
+    { heading: "Earring findings", ids: ["ear-post", "ear-push", "ear-hook-rawa-spring", "bombay-screw"] },
+    { heading: "Caps, rings and wire", ids: ["rudraksh-cap", "jump-ring", "mogra-wire", "silver-wire"] },
   ],
   chains: [
     {
@@ -453,6 +477,7 @@ export const CATEGORY_GROUPS: Record<ProductCategory, readonly ProductGroup[]> =
         "dev-shree-chain",
         "gori-chain",
         "hardik-chain",
+        "motia-chain",
         "pndc-chain",
         "s-chain",
         "sachin-chain",
