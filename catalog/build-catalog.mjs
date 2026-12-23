@@ -4,7 +4,7 @@
 //   - src/lib/products.ts           item names, sizes, descriptions and order (same data as the website)
 //   - catalog/photos.json           { productId: [filename, ...] } from images/sorted/<productId>/,
 //                                   in page order: the first is the large photo, the next two thumbnails
-//   - public/logo.jpeg
+//   - public/logo-stacked.png       drawn by scripts/make-logo-assets.mjs
 // Output:
 //   - catalog/dist/Goyal-Silver-Art-Catalogue.pdf
 //
@@ -16,7 +16,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
@@ -73,8 +73,6 @@ const SHADOW_COLOR = { r: 150, g: 90, b: 80 };
 const SHADOW_OPACITY = 0.3;
 const SHADOW_BLUR = 14;
 const SHADOW_OFFSET_Y = 12;
-const LOGO_ALPHA_GAIN = 2;
-const LOGO_ALPHA_FLOOR = 12;
 
 function escapeHtml(text) {
   return text
@@ -152,31 +150,6 @@ async function composeTile(product, file, tile, outputPath) {
     ])
     .jpeg({ quality: TILE_JPEG_QUALITY })
     .toFile(outputPath);
-}
-
-async function prepareLogo() {
-  // The supplied logo is dark line art on a large off-white canvas. Trim the canvas, then turn
-  // lightness into transparency so it sits on the blush page without a visible white box
-  // (Chrome drops CSS blend modes when printing to PDF, so this can't be done in CSS).
-  const trimmed = await sharp(join(REPO_ROOT, "public/logo.jpeg"))
-    .trim({ threshold: 20 })
-    .extend({ top: 20, bottom: 20, left: 20, right: 20, background: "#ffffff" })
-    .toBuffer();
-  // The alpha maths is done by hand: sharp reorders chained ops (linear before negate), which
-  // silently wiped out the logo's grey tagline and swoosh.
-  const { data: rgb, info } = await sharp(trimmed).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const pixelCount = info.width * info.height;
-  const rgba = Buffer.alloc(pixelCount * 4);
-  for (let i = 0; i < pixelCount; i++) {
-    const [r, g, b] = [rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]];
-    const darkness = 255 - Math.round((r + g + b) / 3);
-    // Stretch so strokes become fully opaque while the near-white canvas drops to 0.
-    const alpha = Math.max(0, Math.min(255, darkness * LOGO_ALPHA_GAIN - LOGO_ALPHA_FLOOR));
-    rgba.set([r, g, b, alpha], i * 4);
-  }
-  await sharp(rgba, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .png()
-    .toFile(join(BUILD_DIR, "logo.png"));
 }
 
 function sizesLine(product) {
@@ -279,7 +252,7 @@ async function main() {
   await rm(BUILD_DIR, { recursive: true, force: true });
   await mkdir(join(BUILD_DIR, "tiles"), { recursive: true });
   await mkdir(DIST_DIR, { recursive: true });
-  await prepareLogo();
+  await copyFile(join(REPO_ROOT, "public/logo-stacked.png"), join(BUILD_DIR, "logo.png"));
 
   const selection = await readPhotoSelection();
 

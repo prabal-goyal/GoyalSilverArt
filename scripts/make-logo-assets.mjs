@@ -1,34 +1,51 @@
-// Draws the GS logo (same design as src/components/logo.tsx) into the image
-// files that can't use the live component: favicon, Apple touch icon, the
-// logo file referenced by structured data, a full lockup, and the 1200x630
-// link-preview image. Run: node scripts/make-logo-assets.mjs
+// Draws the logo (same design as src/components/logo.tsx) into the image files
+// that can't use the live component: favicon, Apple touch icon, the logo file
+// referenced by structured data, full lockups (the stacked one goes on the PDF
+// catalogue cover), and the 1200x630 link-preview image.
+// Run: node scripts/make-logo-assets.mjs
 //
-// Text is rendered with the system's Georgia (librsvg can't load web fonts),
+// The business name is rendered with the system's Georgia (librsvg can't load web fonts),
 // a close match for Source Serif 4 at these sizes.
 
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
 
+import {
+  LOGO_A_PATH,
+  LOGO_CENTER,
+  LOGO_G_PATH,
+  LOGO_GOLD,
+  LOGO_LETTER_GAP,
+  LOGO_MAROON,
+  LOGO_S_PATH,
+  LOGO_VIEW_BOX,
+  logoRingRadius,
+} from "../src/lib/logo-geometry.ts";
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RUBY = "#8b1538";
-const SILVER = "#a3a6ab";
 const INK = "#1c1b19";
 const MUTED = "#57534e";
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "'Segoe UI', Arial, sans-serif";
 
 /**
- * The ring-and-initials mark as an SVG fragment, in a size x size box at
- * (x, y). Small renders (favicons) get a heavier ring so it doesn't vanish.
+ * The mark as an SVG fragment, in a size x size box at (x, y). Small renders
+ * (favicons) get a heavier ring so it doesn't vanish.
  */
-function mark(x, y, size, ring = 1.4) {
-  const s = size / 48;
-  const glyphs = `font-family="${SERIF}" font-size="21" font-weight="400" letter-spacing="-1.2" text-anchor="middle"`;
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <circle cx="24" cy="24" r="${24 - ring / 2 - 0.3}" fill="none" stroke="${INK}" stroke-width="${ring}"/>
-    <text x="24.55" y="31.15" ${glyphs} fill="${SILVER}"><tspan fill-opacity="0">G</tspan>S</text>
-    <text x="24" y="31" ${glyphs} fill="${INK}">GS</text>
+function mark(x, y, size, ringWidth = 5) {
+  const { x: boxX, y: boxY, size: boxSize } = LOGO_VIEW_BOX;
+  const box = `x="${boxX}" y="${boxY}" width="${boxSize}" height="${boxSize}"`;
+  const letters = `<path d="${LOGO_G_PATH}"/><path d="${LOGO_S_PATH}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${size / boxSize}) translate(${-boxX} ${-boxY})">
+    <mask id="gap" maskUnits="userSpaceOnUse" ${box}>
+      <rect ${box} fill="#fff"/>
+      <g fill="#000" stroke="#000" stroke-width="${LOGO_LETTER_GAP}" stroke-linejoin="round">${letters}</g>
+    </mask>
+    <circle cx="${LOGO_CENTER}" cy="${LOGO_CENTER}" r="${logoRingRadius(ringWidth)}" fill="none" stroke="${LOGO_MAROON}" stroke-width="${ringWidth}"/>
+    <path d="${LOGO_A_PATH}" fill="${LOGO_GOLD}" mask="url(#gap)"/>
+    <g fill="${LOGO_MAROON}">${letters}</g>
   </g>`;
 }
 
@@ -46,15 +63,24 @@ async function png(buffer, file) {
 
 // Favicon and touch icon: the mark alone on white (a dark ring would vanish
 // on dark browser tabs if transparent).
-await png(svg(512, 512, mark(16, 16, 480, 2.4), "#ffffff"), "src/app/icon.png");
-await png(svg(180, 180, mark(14, 14, 152, 2), "#ffffff"), "src/app/apple-icon.png");
+await png(svg(512, 512, mark(16, 16, 480, 16), "#ffffff"), "src/app/icon.png");
+await png(svg(180, 180, mark(14, 14, 152, 10), "#ffffff"), "src/app/apple-icon.png");
 await png(svg(512, 512, mark(16, 16, 480), "#ffffff"), "public/logo-mark.png");
 
 // Full lockup: mark + name in spaced capitals, on a transparent background.
 const lockup = (x, y, scale) => `
-  ${mark(x, y, 96 * scale)}
+  ${mark(x, y, 96 * scale, 8)}
   <text x="${x + 120 * scale}" y="${y + 59 * scale}" font-family="${SERIF}" font-size="${30 * scale}" font-weight="400" letter-spacing="${6 * scale}" fill="${INK}">GOYAL SILVER ART</text>`;
 await png(svg(560, 110, lockup(4, 7, 1)), "public/logo.png");
+
+// Stacked lockup: mark above the name. The JPEG is the general-purpose logo file.
+const stacked = `${mark(300, 40, 600)}
+  <text x="600" y="780" text-anchor="middle" font-family="${SERIF}" font-size="92" letter-spacing="16" fill="${INK}">GOYAL SILVER ART</text>`;
+await png(svg(1200, 830, stacked), "public/logo-stacked.png");
+await sharp(svg(1200, 1200, `<g transform="translate(0 185)">${stacked}</g>`, "#ffffff"))
+  .jpeg({ quality: 92 })
+  .toFile(join(ROOT, "public/logo.jpeg"));
+console.log("wrote public/logo.jpeg");
 
 // Link preview (WhatsApp, social): lockup, headline, trust line, URL, photo.
 const W = 1200;
