@@ -10,10 +10,10 @@ const collections = [
   {
     href: "/components",
     title: "Silver jewellery findings",
-    text: "Seamless balls, lobster and spring locks, ear posts, pushes, rudraksh caps, beads and wire.",
+    text: "Seamless balls, lobster and spring locks, ear posts, pushes, rudraksha caps, beads and wire.",
     countLabel: `${getProductsByCategory("components").length.toString()} products`,
     image: "/images/products/components/rudraksh-cap-1.jpg",
-    alt: "925 silver rudraksh caps on velvet",
+    alt: "925 silver rudraksha caps on velvet",
   },
   {
     href: "/chains",

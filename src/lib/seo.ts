@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { type Product, productPath, sizeSummary } from "@/lib/products";
+import { type Product, productHeading, productPath, sizeSummary } from "@/lib/products";
 import { siteConfig } from "@/lib/site-config";
 
 /** 1200x630 link-preview image (WhatsApp, social), shared by every route. */
@@ -68,7 +68,7 @@ export function productPageMetadata(product: Product): Metadata {
   const base = `${product.description}${sizes}`;
   const withTail = `${base} Wholesale from Jaipur.`;
   // "Silver Wire" already starts with the word the title adds.
-  const name = product.title.replace(/^Silver /, "");
+  const name = productHeading(product).replace(/^Silver /, "");
   return pageMetadata({
     // Every chain comes in 90 purity and only some also in 925, so only components carry "925" in the title.
     title: `${product.category === "components" ? "925 " : ""}Silver ${name} Wholesale`,

@@ -1,7 +1,7 @@
 const items = [
   "Seamless balls",
   "Lobster locks",
-  "Rudraksh caps",
+  "Rudraksha caps",
   "Ear posts and pushes",
   "Ball chain",
   "Figaro chain",

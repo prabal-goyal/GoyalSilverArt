@@ -19,6 +19,11 @@ export interface Product {
   category: ProductCategory;
   title: string;
   description: string;
+  /**
+   * Other names buyers search for. The first joins the title in the product
+   * page heading and Google title; all are listed and searchable on the site.
+   */
+  alsoCalled?: [string, ...string[]];
   /** Kinds the item comes in, e.g. open and soldered jump rings. */
   types?: string[];
   variants?: ProductVariant[];
@@ -91,6 +96,7 @@ export const products: Product[] = [
     id: "seamless-ball",
     category: "components",
     title: "Seamless Ball",
+    alsoCalled: ["Silver Beads", "Silver Balls"],
     description:
       "925 sterling silver seamless balls with a through-hole, for stringing, chain making and jewellery assembly. Sold by weight.",
     variants: [
@@ -115,6 +121,7 @@ export const products: Product[] = [
     id: "ear-hook-rawa-spring",
     category: "components",
     title: "Ear Hook (Rawa/Spring)",
+    alsoCalled: ["Earring Hooks", "Ear Wires"],
     description:
       "925 sterling silver ear hooks (fish-hook ear wires) with a rawa or spring coil detail, for drop and dangle earrings.",
     variants: [{ label: "Standard size", spec: "One size only" }],
@@ -125,6 +132,7 @@ export const products: Product[] = [
     id: "ear-push",
     category: "components",
     title: "Ear Push",
+    alsoCalled: ["Earring Backs", "Earring Stoppers"],
     description:
       "925 sterling silver ear push backs (earring backs, butterfly clutches) that hold ear posts in place.",
     variants: [{ label: "4mm – 8mm" }],
@@ -163,13 +171,13 @@ export const products: Product[] = [
   {
     id: "rudraksh-cap",
     category: "components",
-    title: "Rudraksh Cap",
+    title: "Rudraksha Cap",
     description:
-      "925 sterling silver rudraksh caps: flower-shaped bead caps that sit over rudraksha beads.",
+      "925 sterling silver rudraksha caps: flower-shaped bead caps that sit over rudraksha beads.",
     types: ["Simple", "Jaali Wala"],
     variants: [{ label: "4mm – 8mm" }],
     images: images("components", "rudraksh-cap", 4),
-    alt: "925 sterling silver flower-shaped rudraksh caps",
+    alt: "925 sterling silver flower-shaped rudraksha caps",
   },
   {
     id: "jump-ring",
@@ -216,6 +224,7 @@ export const products: Product[] = [
     id: "lobster-lock",
     category: "components",
     title: "Lobster Lock",
+    alsoCalled: ["Lobster Clasp", "Lobster Claw Clasp"],
     description:
       "925 sterling silver lobster locks (lobster claw clasps) for finishing chains, necklaces and bracelets.",
     variants: [{ label: "8mm" }, { label: "10mm" }, { label: "12mm" }],
@@ -226,6 +235,7 @@ export const products: Product[] = [
     id: "spring-lock",
     category: "components",
     title: "Spring Lock",
+    alsoCalled: ["Spring Ring Clasp"],
     description:
       "925 sterling silver spring locks (spring ring clasps) for finishing chains and bracelets.",
     variants: [{ label: "5mm" }, { label: "5.5mm" }, { label: "6mm" }, { label: "7mm" }],
@@ -253,7 +263,8 @@ export const products: Product[] = [
   {
     id: "mangal-sootra-chain",
     category: "chains",
-    title: "Mangal Sootra Chain (MS Chain)",
+    title: "Mangalsutra Chain (MS Chain)",
+    alsoCalled: ["Black Beads Chain", "Mangal Sootra Chain"],
     description:
       "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Sold by weight.",
     variants: [
@@ -263,13 +274,14 @@ export const products: Product[] = [
       { label: "3mm", spec: "Black stone size" },
     ],
     images: images("chains", "mangal-sootra-chain", 2),
-    alt: "Silver mangal sootra chain with black beads",
+    alt: "Silver mangalsutra chain with black beads",
   },
   {
     id: "adjustable-chain",
     category: "chains",
     alsoIn925: true,
     title: "Adjustable Chain",
+    alsoCalled: ["Extension Chain", "Extender Chain"],
     description:
       "Silver adjustable chain (extension chain) with round links, for an adjustable finished length. Sold by weight.",
     images: images("chains", "adjustable-chain", 2),
@@ -376,6 +388,7 @@ export const products: Product[] = [
     category: "chains",
     alsoIn925: true,
     title: "Rassa Chain",
+    alsoCalled: ["Rope Chain"],
     description:
       "Rassa chain (rope chain) in silver with a twisted link. Sold by weight.",
     images: images("chains", "rassa-chain", 2),
@@ -451,6 +464,23 @@ export function productPurity(product: Product): string {
     return "90 and 92.5 (925) purity, diamond cutting in 92.5 only";
   }
   return product.alsoIn925 ? "Available in 90 and 92.5 (925) purity" : "90 purity";
+}
+
+/**
+ * Title plus the name buyers search for, e.g. "Ear Push (Earring Backs)".
+ * Replaces any bracketed note already in the title, so there is only one.
+ */
+export function productHeading(product: Product): string {
+  if (!product.alsoCalled) return product.title;
+  return `${product.title.replace(/ \(.*\)$/, "")} (${product.alsoCalled[0]})`;
+}
+
+/** Whether a catalogue search matches the product's title or another name for it. */
+export function matchesSearch(product: Product, search: string): boolean {
+  const term = search.trim().toLowerCase();
+  return [product.title, ...(product.alsoCalled ?? [])].some((name) =>
+    name.toLowerCase().includes(term)
+  );
 }
 
 /** One-line size summary for cards, e.g. "3mm · 4mm · 5mm". */

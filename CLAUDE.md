@@ -26,7 +26,7 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 3. Ear Hook (Rawa/Spring) — one standard size, no custom sizes
 4. Ear Push — 4mm to 8mm
 5. Mogra Wire (Dot Wire) — 28 and 30 gauge; length not known
-6. Rudraksh Cap — simple and jaali wala, 4mm to 8mm
+6. Rudraksha Cap (spelling changed from "Rudraksh" 2026-12-24, id stays `rudraksh-cap`) — simple and jaali wala, 4mm to 8mm
 7. Jump Ring — open and soldered, 4/5/6mm
 8. Ashtpelu — 2mm to 4mm, faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
 9. Fourpehlu — 2mm to 4mm (added 2026-12-19)
@@ -39,7 +39,7 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 **Silver Chain** (19):
 
 1. Ball Chain — ball size 4/5/6/7mm
-2. Mangal Sootra Chain (MS Chain) — black stone 2/2.3/2.7/3mm
+2. Mangalsutra Chain (MS Chain) (was "Mangal Sootra", id stays `mangal-sootra-chain`) — black stone 2/2.3/2.7/3mm
 3. Adjustable Chain
 4. Snake Chain — round and flat
 5. Curb Chain (was "Curve Chain"; renamed 2026-12-19 when the client's "Curb guffing" photos confirmed it, id is now `curb-chain`)
@@ -109,6 +109,8 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 
 ## Content style rules
+
+- **Buyers' names (2026-12-24)**: the trade name stays the product `title`; names buyers type into Google go in `alsoCalled` in `products.ts`. The first one joins the product page heading and Google title. Only add real synonyms. Ashtpelu = "ashtapailu" is waiting on the client's confirmation.
 
 - **No em dashes (—) anywhere in shipped content or metadata** (confirmed 2026-08-10): not in page copy, not in meta titles/descriptions, not in OpenGraph/Twitter card text, not in FAQ or product copy. Applies to real site content and to the homepage mockups being iterated in this phase. Use a period, comma, colon, or a middle dot (`·`, already used as a separator in title templates, e.g. `src/lib/seo.ts` and `layout.tsx`) instead. Code comments are unaffected, this is about text a visitor or a search engine actually sees.
 

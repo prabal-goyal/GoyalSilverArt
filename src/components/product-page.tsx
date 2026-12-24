@@ -12,6 +12,7 @@ import {
   CATEGORY_META,
   type Product,
   getRelatedProducts,
+  productHeading,
   productPath,
   productPurity,
 } from "@/lib/products";
@@ -47,7 +48,7 @@ export function ProductPage({ product }: { product: Product }) {
               {CATEGORY_LABEL[product.category]} · {productPurity(product)}
             </p>
             <h1 className="mt-2 mb-4 text-[clamp(28px,2.8vw,36px)] leading-[1.12]">
-              {product.title}
+              {productHeading(product)}
             </h1>
             <p className="max-w-[60ch] text-[15.5px] text-muted-foreground">{product.description}</p>
 

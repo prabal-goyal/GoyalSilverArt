@@ -5,7 +5,7 @@ import { useState } from "react";
 
 import { ProductGrid } from "@/components/product-grid";
 import { Input } from "@/components/ui/input";
-import type { Product, ProductCategory } from "@/lib/products";
+import { type Product, type ProductCategory, matchesSearch } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 type Filter = "all" | ProductCategory;
@@ -21,13 +21,12 @@ export function Catalogue({ products }: { products: Product[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
 
-  const search = query.trim().toLowerCase();
   const hiddenIds = new Set(
     products
       .filter(
         (product) =>
           (filter !== "all" && product.category !== filter) ||
-          !product.title.toLowerCase().includes(search)
+          !matchesSearch(product, query)
       )
       .map((product) => product.id)
   );
