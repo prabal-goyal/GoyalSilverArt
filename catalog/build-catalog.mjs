@@ -219,7 +219,7 @@ function indexPage(entries) {
     ${omMark()}
     <div class="page-body">
       <h1 class="index-title">Our Items</h1>
-      <p class="index-intro">Components are 925 sterling silver. All chains come in 90 purity, and some are also available in 92.5 (925), as marked on their page. Everything is sold by weight, and parcel orders start at 50 grams. Message us the item name and size on WhatsApp for current rates.</p>
+      <p class="index-intro">Components are 925 sterling silver. Most chains come in 90 purity, and some are also available in 92.5 (925), as marked on their page. Everything is sold by weight, and parcel orders start at 50 grams. Message us the item name and size on WhatsApp for current rates.</p>
       <div class="index-columns">${groups.join("")}</div>
     </div>
     ${footer(2)}

@@ -70,7 +70,7 @@ export function productPageMetadata(product: Product): Metadata {
   // "Silver Wire" already starts with the word the title adds.
   const name = productHeading(product).replace(/^Silver /, "");
   return pageMetadata({
-    // Every chain comes in 90 purity and only some also in 925, so only components carry "925" in the title.
+    // Chains are mostly 90 purity and only some also come in 925, so only components carry "925" in the title.
     title: `${product.category === "components" ? "925 " : ""}Silver ${name} Wholesale`,
     description: withTail.length <= MAX_DESCRIPTION_LENGTH ? withTail : base,
     path: productPath(product),

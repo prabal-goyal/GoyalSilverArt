@@ -27,8 +27,10 @@ export interface Product {
   /** Kinds the item comes in, e.g. open and soldered jump rings. */
   types?: string[];
   variants?: ProductVariant[];
-  /** Chains only: every chain comes in 90 purity; set this if it also comes in 92.5 (925). */
+  /** Chains only: chains come in 90 purity unless purityVaries; set this if it also comes in 92.5 (925). */
   alsoIn925?: true;
+  /** Purity changes with the stock available, so no figure is shown. */
+  purityVaries?: true;
   /** Chains also made in a diamond cutting version, which comes in 92.5 (925) only. */
   hasDiamondCutting?: true;
   images: string[];
@@ -71,11 +73,11 @@ export const CATEGORY_META: Record<ProductCategory, CategoryMeta> = {
     heading: "Silver Chain, Wholesale in 90 and 92.5 Purity",
     metaTitle: "Silver Chain Wholesale, 90 and 92.5 Purity",
     description:
-      "Wholesale silver chain from Jaipur in 90 and 92.5 purity, sold by weight: ball, box, snake, curb, figaro, anchor, rope and mangalsutra chain and trade designs.",
+      "Wholesale silver chain from Jaipur: ball, box, snake, curb, figaro, anchor, rope, mangalsutra and trade designs. Most in 90 purity, some also in 92.5.",
     guide: {
       heading: "Buying silver chain wholesale",
       paragraphs: [
-        "All our chain designs come in 90 purity silver. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
+        "Our chain designs come in 90 purity silver, except mangalsutra chain, where the purity depends on availability. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order. All chain is sold by weight. Alongside the classic styles (ball, box, snake, curb, anchor, figaro, fox and rope chain) we stock designs known in the Jaipur trade by their market names, such as Sitara, Gori and Hardik chain.",
         "We supply jewellery manufacturers, wholesalers, retailers and workshops across India. Send the design, size and weight you need on WhatsApp and we reply with a quote.",
       ],
     },
@@ -265,10 +267,11 @@ export const products: Product[] = [
   {
     id: "mangal-sootra-chain",
     category: "chains",
+    purityVaries: true,
     title: "Mangalsutra Chain (MS Chain)",
     alsoCalled: ["Black Beads Chain", "Mangal Sootra Chain"],
     description:
-      "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Sold by weight.",
+      "Silver mangalsutra chain (MS chain) with black beads, for mangalsutra makers. Purity depends on availability. Sold by weight.",
     variants: [
       { label: "2mm", spec: "Black stone size" },
       { label: "2.3mm", spec: "Black stone size" },
@@ -462,6 +465,7 @@ export const CATEGORY_LABEL: Record<ProductCategory, string> = {
 /** Purity line shown with each product, on the site and in the PDF catalogue. */
 export function productPurity(product: Product): string {
   if (product.category === "components") return "925 sterling silver";
+  if (product.purityVaries) return "Purity depends on availability";
   if (product.hasDiamondCutting) {
     return "90 and 92.5 (925) purity, diamond cutting in 92.5 only";
   }

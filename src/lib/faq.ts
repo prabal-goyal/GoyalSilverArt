@@ -33,7 +33,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What purity is your silver?",
     answer:
-      "Our components are 925 sterling silver. All our chain designs come in 90 purity. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order.",
+      "Our components are 925 sterling silver. Our chain designs come in 90 purity, except mangalsutra chain, where the purity depends on availability. Anchor, adjustable, ball, box, curb, Motia, rassa and Sitara chain are also available in 92.5 (925 sterling). The diamond cutting versions of anchor and curb chain come in 92.5 only. Tell us which purity you need when you order.",
   },
   {
     question: "Is 925 silver the same as 92.5 silver?",

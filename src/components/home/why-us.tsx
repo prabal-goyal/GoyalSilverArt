@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 const reasons = [
   {
     title: "Clear purity",
-    text: "Components in 925 sterling silver. Chains in 90 purity, with 8 designs also in 92.5.",
+    text: "Components in 925 sterling silver. Most chains in 90 purity, with 8 designs also in 92.5.",
     icon: null,
   },
   {
