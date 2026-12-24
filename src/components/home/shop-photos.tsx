@@ -43,7 +43,7 @@ export function ShopPhotos({ headingLevel: Heading }: ShopPhotosProps) {
           render={<Link href={mapsLink} target="_blank" rel="noopener noreferrer" />}
         >
           <MapPinIcon data-icon="inline-start" />
-          Find us on the map
+          Get directions
         </Button>
       </div>
       <div className="grid grid-cols-2 gap-5 max-[520px]:grid-cols-1">

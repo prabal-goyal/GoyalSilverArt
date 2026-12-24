@@ -100,7 +100,7 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
         </span>
       </Link>
       <Link
-        href={whatsappLink(productWhatsappMessage(product.title))}
+        href={whatsappLink(productWhatsappMessage(product))}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Enquire about ${product.title} on WhatsApp`}
@@ -108,7 +108,7 @@ export function ProductCard({ product, onSelect, hidden, anchor = true }: Produc
       >
         <span className="inline-flex items-center gap-1.5">
           <WhatsappIcon className="size-3.5" />
-          Enquire<span className="max-[560px]:hidden"> on WhatsApp</span>
+          Enquire
         </span>
         <ArrowRightIcon aria-hidden="true" className="size-3.5" />
       </Link>

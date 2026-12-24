@@ -39,7 +39,7 @@ export function Hero() {
           <div className="flex flex-wrap gap-3">
             <WhatsappCtaButton
               size="lg"
-              label="Get a quote on WhatsApp"
+              label="Get a quote"
               className="max-[520px]:w-full"
             />
             <Button
@@ -49,7 +49,7 @@ export function Hero() {
               nativeButton={false}
               render={<Link href="/#catalogue" />}
             >
-              Browse the catalogue
+              View catalogue
               <ArrowRightIcon data-icon="inline-end" />
             </Button>
           </div>

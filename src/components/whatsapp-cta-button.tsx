@@ -14,7 +14,7 @@ interface WhatsappCtaButtonProps extends VariantProps<typeof buttonVariants> {
 /** Click-to-chat WhatsApp button: the primary contact CTA used everywhere on the site. */
 export function WhatsappCtaButton({
   message = defaultWhatsappMessage,
-  label = "Chat on WhatsApp",
+  label = "WhatsApp us",
   variant = "default",
   size = "default",
   className,

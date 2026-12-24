@@ -1,5 +1,7 @@
 // Central place for business info the client can hand-edit later — real values only, no TODOs.
 
+import type { Product } from "@/lib/products";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -71,11 +73,32 @@ export function whatsappLink(message?: string): string {
 
 /** Default prefilled message for generic (non-product) WhatsApp CTAs. */
 export const defaultWhatsappMessage =
-  "Hi, I'm interested in your silver jewellery components and chains. Please share details.";
+  "Hi, I'd like a quote for silver components or chain.\n\nItem:\nSize:\nQuantity:\nCity:";
 
-/** Prefilled WhatsApp message for one product. */
-export function productWhatsappMessage(productTitle: string): string {
-  return `Hi, I'm interested in ${productTitle}. Please share sizes, purity, availability and rate.`;
+/** Blank lines for the buyer to fill in, asking only what applies to the product. */
+function orderDetailLines(product: Product): string[] {
+  return [
+    ...(product.types ? [`Type (${product.types.join(" or ")}):`] : []),
+    "Size:",
+    ...(product.alsoIn925 ? ["Purity (90 or 92.5):"] : []),
+    ...(product.hasDiamondCutting ? ["Diamond cutting, 92.5 only (yes or no):"] : []),
+    "Quantity:",
+    "City:",
+  ];
+}
+
+/** Prefilled WhatsApp message asking for a quote on one product. */
+export function productWhatsappMessage(product: Product): string {
+  return [`Hi, I'd like a quote for ${product.title}.`, "", ...orderDetailLines(product)].join("\n");
+}
+
+/** Prefilled WhatsApp message asking for a sample. It asks the price because samples are paid. */
+export function sampleWhatsappMessage(product: Product): string {
+  return [
+    `Hi, I'd like a sample of ${product.title}. Please share the price and availability.`,
+    "",
+    ...orderDetailLines(product),
+  ].join("\n");
 }
 
 /** The shop on Google Maps (link supplied by the client). */

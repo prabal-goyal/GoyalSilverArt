@@ -43,7 +43,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Can you send samples?",
     answer:
-      "Yes, samples can be sent. Message us on WhatsApp with the items you want to see.",
+      "Yes, we can send paid samples. Message us on WhatsApp with the items you want to see and we will share the sample price.",
   },
   {
     question: "Can I ask for a custom size or design?",

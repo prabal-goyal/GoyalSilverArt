@@ -70,7 +70,7 @@ function ProductLightboxBody({ product, onOpenChange }: ProductLightboxBodyProps
           }}
           className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-ruby underline-offset-4 hover:underline"
         >
-          View full product details
+          View full details
           <ArrowRightIcon aria-hidden="true" className="size-4" />
         </Link>
       </div>

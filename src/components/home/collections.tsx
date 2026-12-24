@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 
 import { SectionHeading, Wrap, sectionPadding } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
-import { getProductsByCategory, products } from "@/lib/products";
+import { getProductsByCategory } from "@/lib/products";
 
 const collections = [
   {
@@ -35,7 +35,7 @@ export function Collections() {
           lede="Two product lines: 925 findings to finish a piece, and chain in 90 and 92.5 purity to hang it on."
         >
           <Button variant="outline" nativeButton={false} render={<Link href="/#catalogue" />}>
-            See all {products.length} products
+            View all products
             <ArrowRightIcon data-icon="inline-end" />
           </Button>
         </SectionHeading>

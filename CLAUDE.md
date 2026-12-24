@@ -72,7 +72,7 @@ Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client'
 - **Purity** (confirmed 2026-12-22): components are 925 sterling. Every chain comes in 90 purity; Anchor, Adjustable, Motia, Rassa, Box, Curb, Sitara and Ball Chain are **also** available in 92.5 (925). The diamond cutting versions of Anchor and Curb Chain are 92.5 (925) **only**, never 90 (`hasDiamondCutting`). Set per product with `alsoIn925` in `products.ts`, shown through `productPurity()`. Never call the other chains "925" or "sterling" in copy (product text, alts, titles, PDF catalogue).
 - **Diamond cutting** (2026-12-22): Anchor and Curb Chain also come in a diamond cutting version. Client wants one product each, with the normal name plus "(Also in Diamond Cutting)", not separate products. Don't call the normal version "plain".
 - **Social**: IndiaMART listing only, no other social profiles to link
-- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders, less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns, hallmarking or GST invoices (don't promise an invoice; buyers confirm on enquiry). Delivery: most places in India, subject to the logistics company, confirmed on enquiry, so never promise "anywhere in India". Custom lengths of chain are available.
+- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders, less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent and are **paid** (2026-12-24), said in the FAQ only, never on buttons, and never call them free; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns, hallmarking or GST invoices (don't promise an invoice; buyers confirm on enquiry). Delivery: most places in India, subject to the logistics company, confirmed on enquiry, so never promise "anywhere in India". Custom lengths of chain are available.
 - **About copy (raw)**: established 2024; works with multiple clients across India; GST-registered; wholesale supplier.
 - **Product descriptions**: placeholder one-liners for v1 (not full per-product copy)
 
@@ -109,6 +109,8 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 
 ## Content style rules
+
+- **Button text (client, 2026-12-24)**: short and inviting, two or three words ("Get a quote", "Request a sample", "Call us"). No phone numbers, prices, conditions or off-putting words like "paid" on buttons.
 
 - **Buyers' names (2026-12-24)**: the trade name stays the product `title`; names buyers type into Google go in `alsoCalled` in `products.ts`. The first one joins the product page heading and Google title. Only add real synonyms. Ashtpelu = "ashtapailu" is waiting on the client's confirmation.
 

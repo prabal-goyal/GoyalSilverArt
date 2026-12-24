@@ -58,7 +58,7 @@ export function PdfCatalogueBanner() {
       <WhatsappCtaButton
         variant="secondary"
         size="lg"
-        label="Request the PDF"
+        label="Get the catalogue"
         message="Hi, please send me your PDF catalogue of silver components and chains."
       />
     </div>
