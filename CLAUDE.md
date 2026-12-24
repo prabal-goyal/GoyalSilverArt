@@ -28,12 +28,12 @@ One catalog card per product (not per size variant); sizes/variants listed withi
 5. Mogra Wire (Dot Wire) — 28 and 30 gauge; length not known
 6. Rudraksha Cap (spelling changed from "Rudraksh" 2026-12-24, id stays `rudraksh-cap`) — simple and jaali wala, 4mm to 8mm
 7. Jump Ring — open and soldered, 4/5/6mm
-8. Ashtpelu — 2mm to 4mm, faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
+8. Ashtpelu (same bead as "ashtapailu", confirmed 2026-12-24) — 2mm to 4mm, faceted/octagonal-cut silver bead (confirmed via reference photo `images/ashtpelu.jpeg`)
 9. Fourpehlu — 2mm to 4mm (added 2026-12-19)
 10. Fish Lock (Imported) — 8/10/12mm only (added 2026-12-19)
 11. Lobster Lock — 8/10/12mm (added 2026-12-19)
 12. Spring Lock — 5/5.5/6/7mm (added 2026-12-19)
-13. Silver Wire (client calls it "Wire"; added 2026-12-22). **Open question**: client wrote "20, 22, 24, 26, 28, 30 mm", almost certainly gauge; they are confirming with their father. Don't publish until then
+13. Silver Wire (client calls it "Wire"; added 2026-12-22) — 20/22/24/26/28/30 gauge (gauge, not mm, confirmed 2026-12-24)
 14. Bombay Screw — 5mm to 9.5mm in 0.5mm steps (added 2026-12-22)
 
 **Silver Chain** (19):
@@ -72,7 +72,7 @@ Items 8-18 (chains) and 9-12 (components) were added 2026-12-19 from the client'
 - **Purity** (confirmed 2026-12-22): components are 925 sterling. Every chain comes in 90 purity; Anchor, Adjustable, Motia, Rassa, Box, Curb, Sitara and Ball Chain are **also** available in 92.5 (925). The diamond cutting versions of Anchor and Curb Chain are 92.5 (925) **only**, never 90 (`hasDiamondCutting`). Set per product with `alsoIn925` in `products.ts`, shown through `productPurity()`. Never call the other chains "925" or "sterling" in copy (product text, alts, titles, PDF catalogue).
 - **Diamond cutting** (2026-12-22): Anchor and Curb Chain also come in a diamond cutting version. Client wants one product each, with the normal name plus "(Also in Diamond Cutting)", not separate products. Don't call the normal version "plain".
 - **Social**: IndiaMART listing only, no other social profiles to link
-- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders, less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent and are **paid** (2026-12-24), said in the FAQ only, never on buttons, and never call them free; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns, hallmarking or GST invoices (don't promise an invoice; buyers confirm on enquiry). Delivery: most places in India, subject to the logistics company, confirmed on enquiry, so never promise "anywhere in India". Custom lengths of chain are available.
+- **Ordering facts** (confirmed 2026-12-22): 50 gram minimum for parcel orders (does not apply to samples, 2026-12-24), less is fine when buying at the shop; rate = labour charge for the item + silver price at time of purchase; samples can be sent and are **paid** (2026-12-24), said in the FAQ only, never on buttons, and never call them free; making/dispatch time and custom sizes/designs depend on availability, confirmed on enquiry; shop open Monday to Saturday, 11 AM to 7:30 PM. Client chose not to publish anything on delivery charges, payment terms, returns, hallmarking or GST invoices (don't promise an invoice; buyers confirm on enquiry). Delivery: most places in India, subject to the logistics company, confirmed on enquiry, so never promise "anywhere in India". Orders from abroad are welcome (2026-12-24), with rate and delivery confirmed on enquiry; don't promise shipping terms, duties or countries. Custom lengths of chain are available.
 - **About copy (raw)**: established 2024; works with multiple clients across India; GST-registered; wholesale supplier.
 - **Product descriptions**: placeholder one-liners for v1 (not full per-product copy)
 
@@ -112,7 +112,7 @@ A catalog + inquiry website for the business — **not e-commerce**. No cart, no
 
 - **Button text (client, 2026-12-24)**: short and inviting, two or three words ("Get a quote", "Request a sample", "Call us"). No phone numbers, prices, conditions or off-putting words like "paid" on buttons.
 
-- **Buyers' names (2026-12-24)**: the trade name stays the product `title`; names buyers type into Google go in `alsoCalled` in `products.ts`. The first one joins the product page heading and Google title. Only add real synonyms. Ashtpelu = "ashtapailu" is waiting on the client's confirmation.
+- **Buyers' names (2026-12-24)**: the trade name stays the product `title`; names buyers type into Google go in `alsoCalled` in `products.ts`. The first one joins the product page heading and Google title. Only add real synonyms.
 
 - **No em dashes (—) anywhere in shipped content or metadata** (confirmed 2026-08-10): not in page copy, not in meta titles/descriptions, not in OpenGraph/Twitter card text, not in FAQ or product copy. Applies to real site content and to the homepage mockups being iterated in this phase. Use a period, comma, colon, or a middle dot (`·`, already used as a separator in title templates, e.g. `src/lib/seo.ts` and `layout.tsx`) instead. Code comments are unaffected, this is about text a visitor or a search engine actually sees.
 

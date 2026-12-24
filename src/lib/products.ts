@@ -165,6 +165,7 @@ export const products: Product[] = [
     title: "Silver Wire",
     description:
       "925 sterling silver wire in coils, for jewellery making. Sold by weight.",
+    variants: [{ label: "20 – 30 gauge", spec: "20, 22, 24, 26, 28 and 30" }],
     images: images("components", "silver-wire", 2),
     alt: "925 sterling silver wire coils",
   },
@@ -194,6 +195,7 @@ export const products: Product[] = [
     id: "ashtpelu",
     category: "components",
     title: "Ashtpelu",
+    alsoCalled: ["Ashtapailu"],
     description:
       "Ashtpelu: faceted, octagonal-cut 925 sterling silver beads for stringing and bead jewellery.",
     variants: [{ label: "2mm – 4mm" }],

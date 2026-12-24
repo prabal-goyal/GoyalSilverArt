@@ -23,8 +23,8 @@ const reasons = [
     ),
   },
   {
-    title: "Pan-India supply",
-    text: "Parcels sent by courier to most places in India, confirmed when you enquire.",
+    title: "Across India and abroad",
+    text: "Parcels sent by courier to most places in India. Orders from abroad are welcome too, with delivery confirmed when you enquire.",
     icon: (
       <>
         <path d="M4 12h20v16H4zM24 18h7l5 5v5H24z" strokeLinejoin="round" />

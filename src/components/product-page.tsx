@@ -58,7 +58,8 @@ export function ProductPage({ product }: { product: Product }) {
             <h2 className="mt-8 text-xl">How to order</h2>
             <p className="mt-3 max-w-[60ch] text-[16px] text-muted-foreground">
               Priced by weight. Send the size and quantity you need on
-              WhatsApp or by phone and we reply with a quote. Parcel orders start at 50 grams.
+              WhatsApp or by phone and we reply with a quote. Parcel orders start at 50 grams;
+              samples can be smaller.
             </p>
 
             <ProductContactButtons product={product} className="mt-6 max-w-md" />

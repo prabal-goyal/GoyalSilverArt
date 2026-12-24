@@ -20,7 +20,7 @@ const enquiryChecklist = [
   "The product name, or a photo if it is a design we do not list",
   "The size you need: diameter in mm, wire gauge or chain thickness",
   "The quantity, by weight or by number of pieces",
-  "The city the order is going to",
+  "The city the order is going to, and the country if it is outside India",
 ];
 
 export default function HowToOrderPage() {
@@ -67,8 +67,8 @@ export default function HowToOrderPage() {
             <div>
               <h2 className="text-[clamp(22px,2.2vw,26px)]">Who we supply</h2>
               <p className="mt-4 text-[15.5px] text-muted-foreground">
-                Jewellery manufacturers, wholesalers, retailers and workshops across India, and
-                individual customers too. Parcel orders start at 50 grams; you can buy less at our
+                Jewellery manufacturers, wholesalers, retailers and workshops across India and
+                abroad, and individual customers too. Parcel orders start at 50 grams; you can buy less at our
                 Johari Bazar shop. Our GSTIN is{" "}
                 <span className="font-mono text-[14px]">{siteConfig.gstNumber}</span>. Prefer
                 email to WhatsApp?{" "}

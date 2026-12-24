@@ -1,5 +1,5 @@
 // FAQ shown on the home and contact pages. Answers confirmed by the client on
-// 2026-12-22. They chose not to cover delivery charges, payment terms, returns,
+// 2026-12-22 and 2026-12-24. They chose not to cover delivery charges, payment terms, returns,
 // hallmarking or GST invoices, so don't add answers on those without asking.
 
 import { siteConfig } from "@/lib/site-config";
@@ -19,6 +19,11 @@ export const faqs: FaqItem[] = [
     question: "What is the minimum order?",
     answer:
       "For orders sent by parcel, the minimum is 50 grams. If you buy at our shop in Johari Bazar, you can take less.",
+  },
+  {
+    question: "Do you take orders from outside India?",
+    answer:
+      "Yes, orders from abroad are welcome. Send us the items, quantity and your country on WhatsApp, and we will confirm the rate and delivery to your location.",
   },
   {
     question: "How are prices worked out?",
@@ -43,7 +48,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Can you send samples?",
     answer:
-      "Yes, we can send paid samples. Message us on WhatsApp with the items you want to see and we will share the sample price.",
+      "Yes, we can send paid samples. Message us on WhatsApp with the items you want to see and we will share the sample price. The 50 gram minimum does not apply to samples.",
   },
   {
     question: "Can I ask for a custom size or design?",
